@@ -1,10 +1,10 @@
 import nodemailer from "nodemailer";
 
-// Sends mail through the company's own Locaweb mailbox over SMTP — no third-party mail
+// Sends mail through the company's own Google Workspace mailbox (smtp.gmail.com) — no third-party mail
 // service. Configured with SMTP_HOST, SMTP_PORT, SMTP_USER (the full address, which is also
-// the From address) and SMTP_PASS.
+// the From address) and SMTP_PASS (a Google App Password, not the account password).
 //
-// Failures are logged under one of four labels so a Locaweb-side problem can be told apart
+// Failures are logged under one of four labels so a Google-side problem can be told apart
 // from a code bug at a glance in the Vercel logs:
 //   SMTP NOT CONFIGURED · SMTP AUTH PROBLEM · SMTP CONNECTION PROBLEM · SMTP REJECTED MESSAGE
 // Anything else is logged as "MAIL SEND FAILED (not an SMTP auth/connection problem)".
@@ -90,21 +90,21 @@ export async function sendMail(msg: MailMessage): Promise<MailResult> {
     if (err.code === "EAUTH" || (err.responseCode && AUTH_RESPONSE_CODES.has(err.responseCode))) {
       console.error(
         `[mail] SMTP AUTH PROBLEM (${msg.context}) — ${cfg.host} rejected the login for ${cfg.user}: ${detail}. ` +
-          "Check SMTP_USER / SMTP_PASS and that SMTP sending is enabled for this mailbox in Locaweb. Not a code bug."
+          "Check SMTP_USER / SMTP_PASS. SMTP_PASS must be a Google App Password (needs 2-Step Verification on that account). Not a code bug."
       );
       return { ok: false, error: `smtp_auth: ${detail}` };
     }
     if ((err.code && CONNECTION_CODES.has(err.code)) || err.command === "CONN") {
       console.error(
         `[mail] SMTP CONNECTION PROBLEM (${msg.context}) — couldn't connect to ${cfg.host}:${cfg.port}: ${detail}. ` +
-          "Check SMTP_HOST / SMTP_PORT, or Locaweb may be blocking connections from Vercel. Not a code bug."
+          "Check SMTP_HOST / SMTP_PORT (smtp.gmail.com / 465). Not a code bug."
       );
       return { ok: false, error: `smtp_connection: ${detail}` };
     }
     if (err.responseCode) {
       console.error(
         `[mail] SMTP REJECTED MESSAGE (${msg.context}) — ${cfg.host} logged in fine but refused the message: ${detail}. ` +
-          "Usually a Locaweb sending limit or policy, not a code bug."
+          "Usually a Gmail sending limit or policy, not a code bug."
       );
       return { ok: false, error: `smtp_rejected: ${detail}` };
     }
