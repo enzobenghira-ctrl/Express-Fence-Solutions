@@ -1,8 +1,13 @@
 import nodemailer from "nodemailer";
 
 // Sends mail through the company's own Google Workspace mailbox (smtp.gmail.com) — no third-party mail
-// service. Configured with SMTP_HOST, SMTP_PORT, SMTP_USER (the full address, which is also
-// the From address) and SMTP_PASS (a Google App Password, not the account password).
+// service. Configured with SMTP_HOST, SMTP_PORT, SMTP_USER (the mailbox that logs in, e.g.
+// leads@), SMTP_PASS (that mailbox's Google App Password, not the account password) and
+// SMTP_FROM (the address every email shows as From, e.g. info@).
+//
+// SMTP_FROM must be a verified "Send mail as" address on the SMTP_USER mailbox (Gmail →
+// Settings → Accounts). If it isn't, Gmail doesn't refuse the message: it silently replaces
+// the From with SMTP_USER. So SMTP_FROM is required, never defaulted to the login mailbox.
 //
 // Failures are logged under one of four labels so a Google-side problem can be told apart
 // from a code bug at a glance in the Vercel logs:
@@ -49,11 +54,11 @@ interface SmtpError {
 }
 
 function smtpConfig() {
-  const { SMTP_HOST: host, SMTP_PORT: port, SMTP_USER: user, SMTP_PASS: pass } = process.env;
-  const missing = Object.entries({ SMTP_HOST: host, SMTP_PORT: port, SMTP_USER: user, SMTP_PASS: pass })
+  const { SMTP_HOST: host, SMTP_PORT: port, SMTP_USER: user, SMTP_PASS: pass, SMTP_FROM: from } = process.env;
+  const missing = Object.entries({ SMTP_HOST: host, SMTP_PORT: port, SMTP_USER: user, SMTP_PASS: pass, SMTP_FROM: from })
     .filter(([, v]) => !v)
     .map(([k]) => k);
-  return { host: host ?? "", port: Number(port), user: user ?? "", pass: pass ?? "", missing };
+  return { host: host ?? "", port: Number(port), user: user ?? "", pass: pass ?? "", from: from ?? "", missing };
 }
 
 export async function sendMail(msg: MailMessage): Promise<MailResult> {
@@ -75,7 +80,7 @@ export async function sendMail(msg: MailMessage): Promise<MailResult> {
 
   try {
     await transport.sendMail({
-      from: { name: FROM_NAME, address: cfg.user },
+      from: { name: FROM_NAME, address: cfg.from },
       to: msg.to,
       replyTo: msg.replyTo,
       subject: msg.subject,
