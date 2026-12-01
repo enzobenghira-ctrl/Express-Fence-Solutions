@@ -1,0 +1,66 @@
+# EFS brief — owner decisions (Dec 1, 2026)
+
+Answers to the open questions on [efs-website-brief.md](./efs-website-brief.md).
+**Where this file conflicts with the brief, this file wins.**
+
+## 0. Before Phase 1: lead email in production
+
+Status on 2026-12-01: **failing.**
+
+- The production SMTP_* variables were created on Oct 14 and point at Locaweb, whose mailboxes were deactivated Oct 22.
+- There is no SMTP_FROM.
+- The last production deploy was Oct 14.
+
+Ship `mail-from-info` first as Phase 0 and confirm a test lead lands in info@. Then start Phase 1.
+
+Build everything on top of `mail-from-info`. Phase work happens on branch `efs-optimization`, which is cut from it.
+
+## Conflicts
+
+- **Source of truth.** The brief is the newer source. CLAUDE-express-fence.md and Claude's notes are updated to match:
+  - no showroom
+  - no address
+  - no "World's #1 WPC Manufacturer"
+  - no "never needs painting or sealing"
+- **/projects#design.** A client-side script on /projects is fine. A URL fragment never reaches the server, so a 301 can't match it.
+- **Screens.** Approved as proposed:
+  - R → `options` screen
+  - W → "we'll call you within 24 hours"
+  - add `pro_review` (P4 + Verify)
+  - add `pro_spec_download` (P5)
+- **Tracking.**
+  - `/api/lead` returns `{ screen, eventId, qualified }`.
+  - GA4 logs the screen type. The bucket letter stays server-side only.
+  - The Qualified events fire in the browser (pixel + Google Ads) and through CAPI with the same eventId.
+- **Uploads.** Files upload directly from the browser to Vercel Blob. The lead email includes download links, not attachments.
+- **Scoring before prices arrive.**
+  - Load the draft zone minimums ($3k / $6k / $10k) and the 70% budget-gap threshold as env defaults.
+  - Until unit prices exist, use the top of the customer's budget range as the project value:
+    - budget top below the zone minimum → C
+    - product-only answers → S/S+ by path
+  - Mark those emails "estimate based on budget".
+  - Midpoints once prices exist: 300+ ft = 400 ft.
+  - Full outdoor package and container pool "need guidance" count as meeting the zone minimum and trigger A+.
+- **Phase order.**
+  - Hide the Builders & Developers nav link with the readiness gate until /builders exists.
+  - The Partners strip moves to Phase 4.
+- **/builders SEO title.** "Luxury Builder WPC Packages | Express Fence Solutions".
+- **Spec table.** Keep the current composition table live until real specs exist. Swap it per product as the data arrives; never leave a product page with neither.
+- **Paths and links.**
+  - Use `content/` instead of `/data/`.
+  - Architect links use `/pro?role=architect` everywhere.
+- **Email subject.** Use county instead of city (no ZIP→city table needed).
+
+## Questions
+
+- **Calendar.** Reuse the existing Google Calendar booking (BookingForm / TradeCallBooking) for A/A+ and P1/P2.
+- **Samples, spec-kit and pallet forms.** Keep them as they are.
+- **Thank-you pages.** Do conversions depend on those URLs?
+  - The site code fires no conversion when they load; every event fires on form submit.
+  - Any URL-based conversion rules would be set up inside Meta or Google Ads, which can't be checked from the repo.
+  - Either way, keep /thank-you-home and /thank-you-trade working as the final-screen routes (e.g. `/thank-you-home?screen=book`) so nothing breaks. The owner will move ad optimization to the Qualified events.
+- **/trade/apply?installer=1** → `/pro?role=contractor`.
+- **Google Business Profile.** The current link (`g.page/r/CYJgn-z3BeA1EBM`) is treated as the **old profile**: the brief says to show a profile link only "once EFS supplies the profile URL". Hide the link and reviews badge until the owner sends the new profile URL.
+- **Lighthouse.** Record mobile scores from the live site now as the baseline (taken 2026-12-01, before any change).
+- **Brief.** Saved as `docs/efs-website-brief.md` and committed.
+- **Prices.** The owner adds them directly in Vercel env vars when Phase 2 starts. Claude only names the variables and never asks for the values in chat.
