@@ -72,3 +72,6 @@ Build everything on top of `mail-from-info`. Phase work happens on branch `efs-o
   - no separate Trade Program header button
   - the extra fence-Miami claim rewording
 - **Benches** (2026-12-01): no /products index. In Phase 4, add an "Also available: WPC benches" link on the WPC product pages.
+- **Instant alert** (2026-12-01): skip Twilio for now; use Gmail notifications. The alert code stays in, off while the TWILIO_* vars are unset.
+- **Prices**: the owner adds them in Vercel later. Budget-based scoring is fine until then.
+- **Phase 0** confirmed 2026-12-01: the test lead arrived in the info@ inbox.

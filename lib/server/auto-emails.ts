@@ -93,7 +93,7 @@ const SIGNATURE = [SITE.name, `${SITE.phone.display} · ${SITE.email}`, SITE.pos
 export function autoEmailFor(bucket: Bucket, firstName: string): { subject: string; text: string; html: string } | null {
   const d = draftFor(bucket, firstName);
   if (!d) return null;
-  const text = [...d.paragraphs, "", ...SIGNATURE].join("\n\n");
+  const text = `${d.paragraphs.join("\n\n")}\n\n--\n${SIGNATURE.join("\n")}\n`;
   const html =
     d.paragraphs.map((p) => `<p style="font-family:sans-serif;font-size:15px;color:#1a1a1a;line-height:1.6;">${escapeHtml(p)}</p>`).join("") +
     `<p style="font-family:sans-serif;font-size:13px;color:#666;line-height:1.6;">${SIGNATURE.map(escapeHtml).join("<br>")}</p>`;

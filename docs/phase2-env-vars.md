@@ -50,9 +50,7 @@ Leave a variable unset until you have the number. Until every product a customer
 | `GOOGLE_SHEET_TAB` | Tab name | `Leads` |
 | `LEAD_PRIORITY_CC` | Who is copied on A, A+ and P1 lead emails | `mbraun@expressfencesolutions.com` |
 | `AUTO_EMAILS_ENABLED` | Set to `1` after EFS approves the draft auto-email copy in `lib/server/auto-emails.ts` | Off: no customer auto-emails |
-| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | Twilio account for the instant A, A+ and P1 alert | Alert skipped |
-| `TWILIO_FROM` | Sending number, e.g. `+13055550123`, or `whatsapp:+14155238886` | Alert skipped |
-| `LEAD_ALERT_TO` | Who gets the alert, comma-separated, e.g. `+13059679202` or `whatsapp:+13059679202` | Alert skipped |
+| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`, `LEAD_ALERT_TO` | **Not used for now** (owner, 2026-12-01: Gmail notifications on the A, A+ and P1 emails instead). The SMS/WhatsApp alert code stays in and is off while these are unset. | Alert skipped |
 | `LEAD_FILE_SECRET` | Optional key for the upload download links | Derived from `CRON_SECRET` |
 
 ## Google Ads conversion labels (public, so these are `NEXT_PUBLIC_`)
