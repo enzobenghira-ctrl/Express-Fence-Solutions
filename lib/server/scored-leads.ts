@@ -253,23 +253,8 @@ const ACTION: Partial<Record<Bucket, string>> = {
   VERIFY: "Check the company before anyone quotes.",
 };
 
-// TEMPORARY (owner request, 2026-12-01; remove right after the out-of-area test lead):
-// the owner can't see the service account's address anywhere else, and needs it to share
-// the lead Sheet. Out-of-area (D) leads only, team email only (never the customer
-// auto-email), and only a value shaped like a service-account email: anything else in the
-// variable is never echoed. GOOGLE_PRIVATE_KEY is not read here.
-const SERVICE_ACCOUNT_EMAIL_RE = /^[a-z0-9][a-z0-9-]*@[a-z0-9-]+\.iam\.gserviceaccount\.com$/i;
-function sheetShareRow(lead: ScoredLead): [string, string] | null {
-  if (lead.bucket !== "D") return null;
-  const raw = (process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL ?? "").trim();
-  if (SERVICE_ACCOUNT_EMAIL_RE.test(raw)) return ["Share the Sheet with", raw];
-  return ["Share the Sheet with", "(GOOGLE_SERVICE_ACCOUNT_EMAIL isn't a service-account address; not shown)"];
-}
-
 function teamEmailRows(lead: ScoredLead, retry: boolean): [string, string][] {
   const rows: [string, string][] = [];
-  const share = sheetShareRow(lead);
-  if (share) rows.push(share);
   if (retry) rows.push(["Originally submitted", `${new Date(lead.submittedAt).toLocaleString("en-US", { timeZone: "America/New_York", dateStyle: "medium", timeStyle: "short" })} ET`]);
   rows.push(["Bucket", bucketTag(lead)], ["Next step", ACTION[lead.bucket] ?? "—"]);
   if (lead.verifyReason) rows.push(["Why verify", lead.verifyReason]);
