@@ -17,7 +17,7 @@ import { SITE } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Book a Free In-Home Consultation — WPC Fences, Decks & Pergolas | Express Fence Solutions",
-  description: "Book a free in-home visit: we bring WPC samples, measure your property and build an exact quote. Serving Miami-Dade to Okeechobee, FL.",
+  description: "Book a free in-home visit: we bring WPC samples, measure your property and build an exact quote. Serving South Florida.",
   alternates: { canonical: `${SITE.url}/get-a-quote` },
 };
 

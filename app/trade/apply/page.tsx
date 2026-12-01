@@ -9,7 +9,7 @@ import { SITE } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Apply for a Trade Account | Express Fence Solutions",
-  description: `Apply for trade pricing on premium WPC fencing, decking, cladding, pergolas and gates. Serving contractors from ${SITE.serviceAreaShort}.`,
+  description: `Apply for trade pricing on premium WPC fencing, decking, cladding, pergolas and gates. Serving contractors across ${SITE.serviceAreaShort}.`,
   alternates: { canonical: `${SITE.url}/trade/apply` },
 };
 
@@ -31,7 +31,7 @@ export default function TradeApplyPage({ searchParams }: Props) {
           title="Apply for a trade account"
           subtitle="Trade pricing on premium WPC fencing, decking, cladding, pergolas and gates. Three short steps — then we'll set up your qualification call."
           image={{ src: "/images/gate-charcoal-single.jpg", alt: "Charcoal WPC gate with white aluminum frame on a South Florida home", position: "center 40%" }}
-          trustItems={["Trade pricing after approval", `Showroom in ${SITE.address.city}, FL`, `Serving ${SITE.serviceAreaShort}`]}
+          trustItems={["Trade pricing after approval", "Samples brought to your office or job site", `Serving ${SITE.serviceAreaShort}`]}
           aside={
             <MultiStepForm
               kind="trade_application" steps={LEAD_FORMS.trade_application.steps}

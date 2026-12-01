@@ -32,8 +32,9 @@ export interface ProductData {
   inHomeGrid: boolean;
 }
 
-const NO_UPKEEP = { title: "No painting or sealing", text: "Never needs painting, sealing or staining — an occasional rinse keeps it clean." };
-const NO_ROT = { title: "Won't rot or splinter", text: "Stands up to Florida's humidity and rain without the rot and splinters of wood." };
+// Defensible claims only (brief §3).
+const NO_UPKEEP = { title: "No painting or sealing", text: "No painting or sealing required. Low maintenance: an occasional rinse." };
+const NO_ROT = { title: "Resists rot and splintering", text: "Resists rot, warping and splintering in Florida's humidity and rain." };
 const FLORIDA = { title: "Made for Florida", text: "A good fit for sun, humidity and coastal salt air." };
 const ALU_NO_ROT = { title: "Won't rot or rust", text: "Aluminum doesn't rot like wood or rust like iron and steel." };
 const ALU_LOW_UPKEEP = { title: "Low upkeep", text: "No sanding or staining — an occasional rinse keeps it clean." };

@@ -9,7 +9,7 @@ interface Props {
   callHours: ReactNode | null;
 }
 
-const TRUST = ["Free in-home consultation", `Showroom in ${SITE.address.city}, FL`, `Serving ${SITE.serviceAreaShort}`];
+const TRUST = ["Free in-home consultation", "Samples brought to your home", `Serving ${SITE.serviceAreaShort}`];
 
 /** /get-a-quote hero: call first, WhatsApp second, online request third. */
 export default function BookingHero({ projectType, callHours }: Props) {

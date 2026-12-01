@@ -4,7 +4,7 @@
 // Source: U.S. Census Bureau, 2020 ZCTA-to-County Relationship File
 // https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt
 // A ZIP is listed when at least 25% of its land area lies in the six counties, under the
-// county holding most of that land. That keeps 34974 (Okeechobee — our showroom — partly in
+// county holding most of that land. That keeps 34974 (Okeechobee, partly in
 // Glades) and leaves out 33440 (Clewiston, Hendry) and 34141 (Ochopee, Collier), which only
 // clip the edge. Census ZCTAs track USPS ZIPs closely but not exactly; P.O.-box-only ZIPs
 // have no ZCTA.

@@ -3,7 +3,7 @@ import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import MetaPixel from "@/components/MetaPixel";
 import GoogleTag from "@/components/GoogleTag";
 import AttributionCapture from "@/components/funnel/AttributionCapture";
-import { DIRECTIONS_URL, SITE } from "@/lib/site-config";
+import { SITE } from "@/lib/site-config";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -23,10 +23,9 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://expressfencesolutions.com"),
-  title: "Express Fence Solutions — Premium WPC Fences, Pergolas & Decking | Miami-Dade to Okeechobee, FL",
-  description: `Family-owned fence company serving ${SITE.serviceArea}. Premium WPC composite fences, pergolas & gates. Free consultation.`,
-  keywords:
-    "WPC fence Miami, composite fence Florida, WPC pergola, WPC decking Miami, wood plastic composite fence, outdoor living Miami, Express Fence Solutions",
+  title: "Premium WPC Outdoor Systems | Express Fence Solutions",
+  description:
+    "Premium WPC outdoor systems for South Florida: fences, gates, pergolas, cladding and container pools. Supplied, delivered and installed.",
   openGraph: {
     title: "Express Fence Solutions — Premium WPC, built for Florida",
     description:
@@ -44,6 +43,7 @@ export const metadata: Metadata = {
   },
 };
 
+// Service-area business: no street address and no map link (brief §9).
 const schema = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
@@ -51,14 +51,6 @@ const schema = {
   name: SITE.legalName,
   logo: `${SITE.url}/images/logo.png`,
   image: `${SITE.url}/images/fence-waterway-turf.jpg`,
-  hasMap: DIRECTIONS_URL,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: SITE.address.street,
-    addressLocality: SITE.address.city,
-    addressRegion: SITE.address.region,
-    postalCode: SITE.address.postalCode,
-  },
   telephone: SITE.phone.e164,
   email: SITE.email,
   url: SITE.url,

@@ -5,6 +5,7 @@ import { getComposition } from "@/lib/composition-data";
 import { SITE } from "@/lib/site-config";
 import SiteShell from "@/components/funnel/SiteShell";
 import Hero from "@/components/funnel/Hero";
+import TrustStrip from "@/components/funnel/TrustStrip";
 import FeatureGrid from "@/components/funnel/FeatureGrid";
 import ProjectGallery from "@/components/funnel/ProjectGallery";
 import SpecTable, { visibleRows } from "@/components/funnel/SpecTable";
@@ -80,6 +81,7 @@ export default function ProductPage({ params }: Props) {
           subtitle={product.overview.join(" ")}
           image={{ src: product.heroImage, alt: product.alt }}
         />
+        <TrustStrip />
         <FeatureGrid eyebrow="Why homeowners choose it" title={`The benefits of ${product.name}`} items={product.benefits} background="background" />
         {product.gallery.length > 0 && <ProjectGallery eyebrow="Gallery" title={product.name} photos={product.gallery} />}
 

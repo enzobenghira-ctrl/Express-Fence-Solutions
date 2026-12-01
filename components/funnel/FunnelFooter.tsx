@@ -1,4 +1,4 @@
-import { DIRECTIONS_URL, SITE, formatAddress } from "@/lib/site-config";
+import { SITE } from "@/lib/site-config";
 
 /** Minimal footer for funnel pages: business details only, no navigation links. */
 export default function FunnelFooter() {
@@ -16,15 +16,12 @@ export default function FunnelFooter() {
       }}
     >
       <p>
-        {SITE.legalName} · Showroom: {formatAddress()} (
-        <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="efs-link" style={{ fontWeight: 600 }}>
-          directions
-        </a>
-        ) ·{" "}
+        {SITE.legalName} ·{" "}
         <a href={SITE.phone.href} className="efs-link" style={{ fontWeight: 600 }}>
           {SITE.phone.display}
         </a>
       </p>
+      <p>{SITE.serviceAreaLine}</p>
       <p>© {new Date().getFullYear()} {SITE.legalName}. All rights reserved.</p>
     </footer>
   );

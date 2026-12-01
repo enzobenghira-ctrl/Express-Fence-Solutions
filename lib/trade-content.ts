@@ -3,7 +3,6 @@
 
 import type { FAQItem } from "@/components/funnel/FAQ";
 import { todo, type Fact } from "@/lib/facts";
-import { DIRECTIONS_URL, formatAddress } from "@/lib/site-config";
 
 export const TRADE_REASONS = [
   {
@@ -16,13 +15,13 @@ export const TRADE_REASONS = [
   },
   {
     title: "Support",
-    text: "Samples, spec sheets and install guides for your bids, plus a showroom where your clients can see the product in person.",
+    text: "Samples, spec sheets and install guides for your bids, with samples brought to your office or job site.",
   },
 ];
 
 export const TRADE_STEPS = [
   { title: "Apply", text: "A short three-step application." },
-  { title: "Samples", text: "We bring samples to your qualification call, or visit the showroom." },
+  { title: "Samples", text: "We bring samples to your office or job site." },
   { title: "Trial order", text: "Place a first order and put the product to work on a real job." },
   { title: "Monthly allocation", text: "Reserve your share of every container at your tier's pricing." },
 ];
@@ -79,9 +78,13 @@ export const TRADE_PRODUCT_LINES: TradeProductLine[] = [
 export const TRADE_FAQS: FAQItem[] = [
   { question: "Is there a minimum order?", answer: todo("minimum order") },
   {
-    question: "Can I pick up, or do you deliver?",
-    answer: [`Pick up from our showroom at ${formatAddress()}.`, todo("delivery options, area and fees")],
-    link: { label: "Get directions", href: DIRECTIONS_URL, external: true },
+    // Brief §7 Trade: delivery terms replace the old pickup answer.
+    question: "Do you deliver?",
+    answer: [
+      "We deliver to job sites in Miami-Dade and Broward.",
+      todo("delivery terms for Miami-Dade and Broward"),
+      "Delivery to Palm Beach, Martin, St. Lucie and Okeechobee is quoted per order.",
+    ],
   },
   {
     question: "What are your lead times?",

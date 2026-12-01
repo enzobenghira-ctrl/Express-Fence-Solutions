@@ -12,14 +12,13 @@ import StickyBookCTA from "@/components/ui/StickyBookCTA";
 
 export const metadata: Metadata = {
   title: "Fence Installation Miami | WPC Composite Fence Company — Express Fence Solutions",
+  // Under 155 characters, no Okeechobee or absolute claims (brief §7).
   description:
-    "Fence installation across Miami-Dade, Broward and north to Okeechobee. Premium zero-maintenance WPC composite fencing. Family-owned, free in-person consultation.",
-  keywords:
-    "fence installation Miami, fence company Miami, WPC composite fence Miami-Dade, fence installation Broward County, composite fencing South Florida",
+    "WPC composite fence installation across Miami-Dade and Broward. No painting or sealing required. Family-owned, with a free in-home measurement.",
   openGraph: {
     title: "Fence Installation Miami | WPC Composite Fence Company — Express Fence Solutions",
     description:
-      "Fence installation across Miami-Dade, Broward and north to Okeechobee. Premium zero-maintenance WPC composite fencing. Family-owned, free in-person consultation.",
+      "WPC composite fence installation across Miami-Dade and Broward. No painting or sealing required. Family-owned, with a free in-home measurement.",
     url: "https://expressfencesolutions.com/fence-installation-miami",
     siteName: "Express Fence Solutions",
     images: [
@@ -39,7 +38,7 @@ export const metadata: Metadata = {
 
 export default function FenceInstallationMiamiPage() {
   return (
-    <SiteShell mobileBar="none">
+    <SiteShell mobileBar="none" contractorBanner={false}>
       <main>
         <FenceMiamiHero />
         <FenceMiamiWhyWPC />

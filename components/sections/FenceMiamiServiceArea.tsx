@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { MapPin } from "lucide-react";
-import { DIRECTIONS_URL, SITE } from "@/lib/site-config";
 
 // Miami-Dade and Broward communities — this page targets the Miami market.
 const cities = [
@@ -67,7 +66,7 @@ export default function FenceMiamiServiceArea() {
               marginBottom: 20,
             }}
           >
-            Fence Installation from Miami-Dade to Okeechobee
+            Fence installation across Miami-Dade and Broward
           </h2>
           <p
             style={{
@@ -79,11 +78,8 @@ export default function FenceMiamiServiceArea() {
               margin: "0 auto",
             }}
           >
-            We&apos;re a family-owned company installing across {SITE.serviceArea}, with our showroom at{" "}
-            {SITE.address.street}, {SITE.address.city}.{" "}
-            <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent-text)", fontWeight: 600 }}>
-              Get directions
-            </a>
+            We&apos;re a family-owned company installing fences across Miami-Dade and Broward. Samples brought to your
+            home, office or job site.
           </p>
         </motion.div>
 

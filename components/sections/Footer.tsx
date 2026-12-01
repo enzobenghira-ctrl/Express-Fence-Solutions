@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { trackEvent } from "@/lib/metaEvents";
-import { DIRECTIONS_URL, SITE, type NavLink } from "@/lib/site-config";
+import { SITE, type NavLink } from "@/lib/site-config";
 
 // Spec sheets live on the site (the old Google Drive catalog included pricing and is no longer linked).
 const SPEC_KIT = "/trade/spec-kit";
@@ -71,7 +71,7 @@ export default function Footer({ products, homeownerLinks, showSpecKit }: Props)
                 maxWidth: 240,
               }}
             >
-              Make your dream home a reality.
+              Premium WPC outdoor systems. Supplied, delivered, installed.
             </p>
             {showSpecKit && (
             <Link
@@ -170,23 +170,8 @@ export default function Footer({ products, homeownerLinks, showSpecKit }: Props)
               </a>
               <div style={{ display: "flex", alignItems: "flex-start", gap: 8, fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--white)", lineHeight: 1.5 }}>
                 <MapPin size={13} style={{ marginTop: 3, flexShrink: 0, color: "var(--accent)" }} />
-                <div>
-                  <p style={{ fontWeight: 600 }}>Showroom</p>
-                  <p>{SITE.address.street}</p>
-                  <p>{SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}</p>
-                  <a
-                    href={DIRECTIONS_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ color: "var(--accent)", fontWeight: 600, textDecoration: "none" }}
-                  >
-                    Get directions →
-                  </a>
-                </div>
+                <p>{SITE.serviceAreaLine}</p>
               </div>
-              <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 12, color: "rgba(250,250,247,0.75)", lineHeight: 1.5 }}>
-                Serving {SITE.serviceArea}
-              </p>
               <a
                 href="https://www.instagram.com/express_fence_solutions/"
                 target="_blank"

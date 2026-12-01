@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import SiteShell from "@/components/funnel/SiteShell";
 import Hero from "@/components/funnel/Hero";
+import TrustStrip from "@/components/funnel/TrustStrip";
 import ProcessSteps from "@/components/funnel/ProcessSteps";
 import ContainerScheduleCard from "@/components/funnel/ContainerScheduleCard";
 import TestimonialBlock from "@/components/funnel/TestimonialBlock";
@@ -20,7 +21,6 @@ import { TRADE_FAQS, TRADE_PRODUCT_LINES, TRADE_REASONS, TRADE_STEPS, TRADE_TIER
 export const metadata: Metadata = {
   title: "WPC Supplier Miami & South Florida — Trade Program | Express Fence Solutions",
   description: "Composite fence wholesale for Florida contractors: trade pricing on WPC fencing, decking, cladding, pergolas and gates. Apply for a trade account.",
-  keywords: "WPC supplier Miami, composite fence wholesale Florida, WPC trade pricing, composite decking supplier South Florida, contractor fence supplier",
   alternates: { canonical: `${SITE.url}/trade` },
 };
 
@@ -43,11 +43,12 @@ export default function TradePage() {
         <Hero
           eyebrow="Trade Program"
           title="Premium WPC supply for South Florida contractors"
-          subtitle={`Fencing, decking, cladding, pergolas and gates — supplied to the trade from our ${SITE.address.city} showroom, with trade pricing once your account is approved.`}
+          subtitle="Fencing, decking, cladding, pergolas and gates — supplied and delivered to the trade across South Florida, with trade pricing once your account is approved."
           image={{ src: "/images/fence-waterway-turf.jpg", alt: "Charcoal WPC privacy fence installed along a South Florida waterway" }}
           primary={APPLY}
           trustItems={["Trade pricing after approval", "Container allocation program", `Serving ${SITE.serviceAreaShort}`]}
         />
+        <TrustStrip />
 
         {/* 2. Three reasons */}
         <section className="efs-section" style={{ background: "var(--background)" }}>

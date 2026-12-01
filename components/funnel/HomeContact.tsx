@@ -1,7 +1,7 @@
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import FunnelButton from "@/components/funnel/FunnelButton";
 import PhoneLink from "@/components/funnel/PhoneLink";
-import { DIRECTIONS_URL, FUNNEL_ENTRY, SITE, formatAddress } from "@/lib/site-config";
+import { FUNNEL_ENTRY, SITE } from "@/lib/site-config";
 
 const row = { display: "flex", alignItems: "flex-start", gap: 12, fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--dark)" } as const;
 const icon = { color: "var(--accent-text)", flexShrink: 0, marginTop: 3 } as const;
@@ -13,7 +13,7 @@ export default function HomeContact() {
       <div className="efs-container" style={{ maxWidth: 900 }}>
         <div style={{ textAlign: "center", marginBottom: 40 }}>
           <span className="efs-eyebrow">Contact</span>
-          <h2 className="efs-h2">Call, message or visit the showroom</h2>
+          <h2 className="efs-h2">Call, message or email us</h2>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 20, marginBottom: 40 }}>
@@ -37,17 +37,8 @@ export default function HomeContact() {
           </div>
           <div style={row}>
             <MapPin size={18} style={icon} aria-hidden />
-            <div style={{ lineHeight: 1.6 }}>
-              <strong>Showroom</strong>
-              <br />
-              {formatAddress()}
-              <br />
-              <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="efs-link" style={{ fontWeight: 600, color: "var(--accent-text)" }}>
-                Get directions →
-              </a>
-              <br />
-              <span style={{ fontSize: 14, color: "var(--text-secondary)" }}>Serving {SITE.serviceArea}</span>
-            </div>
+            {/* Brief §7: showroom block removed; phone, WhatsApp, email and service-area text stay. */}
+            <p style={{ lineHeight: 1.6 }}>{SITE.serviceAreaLine}</p>
           </div>
         </div>
 

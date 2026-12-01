@@ -72,7 +72,8 @@ export default function Testimonials({ audience = "home" }: Props) {
           ))}
         </div>
 
-        {/* Google review CTA */}
+        {/* Google review CTA — hidden until the new service-area profile's URL is set in SITE. */}
+        {SITE.googleReviewUrl && (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -124,6 +125,7 @@ export default function Testimonials({ audience = "home" }: Props) {
             ⭐ Leave a Review
           </a>
         </motion.div>
+        )}
       </div>
     </section>
   );

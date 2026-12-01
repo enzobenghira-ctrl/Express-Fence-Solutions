@@ -7,8 +7,7 @@ import HomeLink from "@/components/funnel/HomeLink";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { trackEvent } from "@/lib/metaEvents";
-import { FUNNEL_ENTRY, MAIN_NAV, SITE, TRADE_NAV_CTA, type NavLink } from "@/lib/site-config";
-import FunnelButton from "@/components/funnel/FunnelButton";
+import { FUNNEL_ENTRY, SITE, type NavLink } from "@/lib/site-config";
 
 interface Props {
   /** Homepage only: the nav sits transparent over the full-bleed hero until scrolled. */
@@ -18,9 +17,13 @@ interface Props {
    * passed in so content data never ends up in this client bundle.
    */
   productNav: NavLink[];
+  /** Main links after Products, in brief §3 order, already filtered by SiteShell. */
+  mainNav: NavLink[];
+  /** "Contractor? Open a trade account" top banner (SiteShell turns it off on homeowner pages). */
+  contractorBanner?: boolean;
 }
 
-export default function SiteHeader({ transparent = false, productNav: PRODUCT_NAV }: Props) {
+export default function SiteHeader({ transparent = false, productNav: PRODUCT_NAV, mainNav: MAIN_NAV, contractorBanner = true }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
@@ -73,24 +76,26 @@ export default function SiteHeader({ transparent = false, productNav: PRODUCT_NA
         }}
       >
         {/* Contractor top bar */}
-        <div
-          style={{
-            height: "var(--topbar-h)",
-            background: "var(--dark)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "0 16px",
-            fontFamily: "var(--font-dm-sans)",
-            fontSize: 13,
-            color: "rgba(250,250,247,0.85)",
-            whiteSpace: "nowrap",
-          }}
-        >
-          <Link href={FUNNEL_ENTRY.tradeHub} className="topbar-link">
-            Contractor? <strong style={{ fontWeight: 700 }}>Open a trade account →</strong>
-          </Link>
-        </div>
+        {contractorBanner && (
+          <div
+            style={{
+              height: "var(--topbar-h)",
+              background: "var(--dark)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "0 16px",
+              fontFamily: "var(--font-dm-sans)",
+              fontSize: 13,
+              color: "rgba(250,250,247,0.85)",
+              whiteSpace: "nowrap",
+            }}
+          >
+            <Link href={FUNNEL_ENTRY.tradeHub} className="topbar-link">
+              Contractor? <strong style={{ fontWeight: 700 }}>Open a trade account →</strong>
+            </Link>
+          </div>
+        )}
 
         <nav
           aria-label="Main"
@@ -196,7 +201,8 @@ export default function SiteHeader({ transparent = false, productNav: PRODUCT_NA
               ))}
             </ul>
 
-            {/* Desktop right */}
+            {/* Desktop right: the phone number closes the nav (brief §3 order). The trade
+                entry is the "Contractors (Trade)" link above, so there's no separate button. */}
             <div className="hidden xl:flex" style={{ alignItems: "center", gap: 22, flexShrink: 0 }}>
               <a
                 href={SITE.phone.href}
@@ -207,9 +213,6 @@ export default function SiteHeader({ transparent = false, productNav: PRODUCT_NA
                 <Phone size={14} strokeWidth={2.5} style={{ color: "var(--accent)" }} aria-hidden />
                 {SITE.phone.display}
               </a>
-              <FunnelButton href={TRADE_NAV_CTA.href} size="sm" funnel="trade">
-                {TRADE_NAV_CTA.label}
-              </FunnelButton>
             </div>
 
             {/* Mobile burger */}
@@ -313,9 +316,6 @@ export default function SiteHeader({ transparent = false, productNav: PRODUCT_NA
             </nav>
 
             <div style={{ padding: 24, marginTop: "auto", display: "flex", flexDirection: "column", gap: 12 }}>
-              <FunnelButton href={TRADE_NAV_CTA.href} funnel="trade" block>
-                {TRADE_NAV_CTA.label}
-              </FunnelButton>
               <a
                 href={SITE.phone.href}
                 onClick={() => trackEvent("Contact", { method: "phone" })}

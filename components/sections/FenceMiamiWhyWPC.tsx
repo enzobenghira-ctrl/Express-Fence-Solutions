@@ -4,12 +4,13 @@ import { motion } from "framer-motion";
 
 const points = [
   {
-    title: "No Rot. No Termites.",
-    desc: "Unlike wood, WPC composite never rots, splinters, or feeds termites — the two things that kill wood fences in South Florida.",
+    title: "Resists Rot and Termites",
+    desc: "Unlike wood, WPC composite resists rot, warping, splintering and termites — the things that wear out wood fences in South Florida.",
   },
   {
-    title: "Zero Maintenance, Ever",
-    desc: "No painting, no sealing, no staining. Your fence looks the same in year ten as it did on installation day.",
+    // Brief §3: "Zero Maintenance, Ever" → "Low maintenance: an occasional rinse".
+    title: "Low Maintenance",
+    desc: "No painting or sealing required. Low maintenance: an occasional rinse keeps it clean.",
   },
   {
     title: "Made for the Climate",

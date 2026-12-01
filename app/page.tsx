@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import SiteShell from "@/components/funnel/SiteShell";
 import Hero from "@/components/funnel/Hero";
 import TrustBar from "@/components/funnel/TrustBar";
+import TrustStrip from "@/components/funnel/TrustStrip";
 import FunnelSplit from "@/components/funnel/FunnelSplit";
 import FeatureGrid from "@/components/funnel/FeatureGrid";
 import SpecTable, { visibleRows } from "@/components/funnel/SpecTable";
@@ -48,6 +49,8 @@ export default function Home() {
         <TrustBar
           items={["Trade pricing", "Container allocation program", todo("sample turnaround, e.g. samples in 48 hours"), todo("warranty, e.g. X-year warranty")]}
         />
+        {/* Brief §3 trust strip. Phase 4 moves the bar above into the hero's bullets (§7), leaving this one under the hero. */}
+        <TrustStrip />
 
         <FunnelSplit
           id="choose-your-path"

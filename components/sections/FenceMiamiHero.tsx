@@ -106,7 +106,7 @@ export default function FenceMiamiHero() {
               marginBottom: 32,
             }}
           >
-            Family-owned fence company serving Miami-Dade, Broward and north to Okeechobee — with a free in-person consultation and exact on-site measurement.
+            Family-owned fence company serving Miami-Dade and Broward — with a free in-person consultation and exact on-site measurement.
           </motion.p>
 
           <motion.div

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteShell from "@/components/funnel/SiteShell";
 import Hero from "@/components/funnel/Hero";
+import TrustStrip from "@/components/funnel/TrustStrip";
 import ProcessSteps from "@/components/funnel/ProcessSteps";
 import FeatureGrid from "@/components/funnel/FeatureGrid";
 import ProjectGallery from "@/components/funnel/ProjectGallery";
@@ -21,7 +22,7 @@ const QUOTE = { label: "Get a Home Quote", href: FUNNEL_ENTRY.homeQuote, funnel:
 
 export default function HomeownersPage() {
   return (
-    <SiteShell>
+    <SiteShell contractorBanner={false}>
       <main>
         <Hero
           eyebrow="For homeowners"
@@ -29,8 +30,9 @@ export default function HomeownersPage() {
           subtitle="Fences, gates, decks, pergolas and outdoor living — designed and installed for your home, with nothing to paint or seal afterward."
           image={{ src: "/images/fence-charcoal-white-frame.jpg", alt: "Charcoal WPC fence panels in a white aluminum frame" }}
           primary={QUOTE}
-          trustItems={["Free in-home consultation", `Showroom in ${SITE.address.city}, FL`, `Serving ${SITE.serviceAreaShort}`]}
+          trustItems={["Free in-home consultation", `Serving ${SITE.serviceAreaShort}`]}
         />
+        <TrustStrip />
 
         <section className="efs-section" style={{ background: "var(--background)" }}>
           <div className="efs-container">

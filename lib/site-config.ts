@@ -14,22 +14,23 @@ export const SITE = {
   },
   whatsapp: "https://wa.me/13059679202",
   email: "info@expressfencesolutions.com",
-  // Showroom & warehouse.
-  address: {
-    street: "8031 US-441",
-    city: "Okeechobee",
-    region: "FL",
-    postalCode: "34974",
-  },
+  // Service-area business: no showroom, warehouse or public address anywhere (brief §1/§3/§9).
   // South to north. Drives schema areaServed, service-area copy and the contact form's
   // location options. Keep in sync with SERVICE_ZIP_RANGES in lib/booking-config.ts.
   serviceCounties: ["Miami-Dade", "Broward", "Palm Beach", "Martin", "St. Lucie", "Okeechobee"],
-  serviceArea: "Miami-Dade, Broward, Palm Beach, Martin, St. Lucie & Okeechobee counties",
-  /** For badges and tight spaces where the full county list won't fit. */
-  serviceAreaShort: "Miami-Dade to Okeechobee, FL",
+  serviceArea: "Miami-Dade, Broward, Palm Beach, Martin, St. Lucie and Okeechobee counties",
+  /** For badges, titles and tight spaces where the full county list won't fit. */
+  serviceAreaShort: "South Florida",
+  /** Brief §3: the sentence that replaces every showroom mention. */
+  serviceAreaLine:
+    "Serving Miami-Dade, Broward, Palm Beach, Martin, St. Lucie and Okeechobee counties. Samples brought to your home, office or job site.",
+  positioning: "Premium WPC outdoor systems for South Florida. Supplied, delivered and installed.",
   instagram: "https://www.instagram.com/express_fence_solutions/",
-  googleBusinessProfile: "https://g.page/r/CYJgn-z3BeA1EBM",
-  googleReviewUrl: "https://g.page/r/CYJgn-z3BeA1EBM/review",
+  // The new service-area Google Business Profile. null until the owner sends its URL; while
+  // null, every profile link and the Google rating badge are hidden (decisions file).
+  // The old profile (g.page/r/CYJgn-z3BeA1EBM) must not be linked.
+  googleBusinessProfile: null as string | null,
+  googleReviewUrl: null as string | null,
 } as const;
 
 export const FUNNEL_ENTRY = {
@@ -43,10 +44,10 @@ export interface NavLink {
   href: string;
 }
 
-// Benches stay reachable at /products/benches but are intentionally off the main nav.
+// Benches and WPC decking stay live (/products/benches, /products/wpc-decking) but are off
+// the main nav and footer product columns (brief §3).
 export const PRODUCT_NAV: NavLink[] = [
   { label: "WPC Fencing", href: "/products/wpc-fencing" },
-  { label: "WPC Decking", href: "/products/wpc-decking" },
   { label: "WPC Cladding", href: "/products/wpc-cladding" },
   { label: "WPC Pergolas", href: "/products/wpc-pergolas" },
   { label: "WPC Gates", href: "/products/gates" },
@@ -56,17 +57,13 @@ export const PRODUCT_NAV: NavLink[] = [
   { label: "Container Pools", href: "/products/container-pools" },
 ];
 
+// Brief §3 nav order: Products (dropdown, rendered first by the header) · Projects ·
+// Builders & Developers · Contractors (Trade) · Homeowners · phone number (rendered last).
+// SiteShell drops links to pages that aren't ready yet (lib/content-readiness.ts), so
+// /builders stays hidden until the page exists.
 export const MAIN_NAV: NavLink[] = [
   { label: "Projects", href: "/projects" },
+  { label: "Builders & Developers", href: "/builders" },
+  { label: "Contractors (Trade)", href: FUNNEL_ENTRY.tradeHub },
   { label: "Homeowners", href: "/homeowners" },
 ];
-
-export const TRADE_NAV_CTA: NavLink = { label: "Trade Program", href: FUNNEL_ENTRY.tradeHub };
-
-export function formatAddress(): string {
-  const { street, city, region, postalCode } = SITE.address;
-  return `${street}, ${city}, ${region} ${postalCode}`;
-}
-
-/** Google Maps turn-by-turn directions to the showroom. */
-export const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(formatAddress())}`;

@@ -55,15 +55,20 @@ export default function ReviewCard({ review }: { review: GoogleReview }) {
         }}
       >
         <strong style={{ color: "var(--dark)", fontWeight: 700 }}>{review.name}</strong>
-        <a
-          href={SITE.googleBusinessProfile}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="efs-link"
-          style={{ fontSize: 12, fontWeight: 600, color: "var(--text-secondary)" }}
-        >
-          Google review ↗
-        </a>
+        {/* Links to the profile only once the new service-area profile's URL is set in SITE. */}
+        {SITE.googleBusinessProfile ? (
+          <a
+            href={SITE.googleBusinessProfile}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="efs-link"
+            style={{ fontSize: 12, fontWeight: 600, color: "var(--text-secondary)" }}
+          >
+            Google review ↗
+          </a>
+        ) : (
+          <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-secondary)" }}>Google review</span>
+        )}
       </figcaption>
     </figure>
   );

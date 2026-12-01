@@ -18,6 +18,9 @@ const READY: Record<string, boolean> = {
   "/trade/spec-kit": SPEC_KIT_FILES.some((f) => f.href),
   "/trade/container-schedule": SCHEDULE_READY,
   "/trade/certified-installer": INSTALLER_TERMS_READY,
+  // Not built yet (brief Phase 4). Keeps the "Builders & Developers" nav link hidden until
+  // the page exists; remove this line when app/builders/page.tsx ships.
+  "/builders": false,
 };
 
 /** False for gated pages. Accepts hrefs with a query or hash. */

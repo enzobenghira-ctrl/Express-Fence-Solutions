@@ -8,14 +8,16 @@ import { SITE } from "@/lib/site-config";
 export const HOME_STEPS = [
   { title: "Consult", text: "We bring real WPC samples, measure your property and talk through what you want." },
   { title: "Design", text: "We lay out the project and send you a detailed proposal." },
-  { title: "Install", text: "We build it — and you never paint, seal or stain it afterward." },
+  { title: "Install", text: "We build it — with no painting or sealing required afterward." },
 ];
 
+// Defensible claims only (brief §3): "No painting or sealing required", "Resists rot,
+// warping and splintering", "Low maintenance: an occasional rinse".
 export const WHY_WPC_FLORIDA = [
   { title: "Sun & heat", text: "No peeling paint or graying stain to redo every few years." },
-  { title: "Humidity & rain", text: "Won't rot, warp or splinter the way wood does in Florida's humidity." },
+  { title: "Humidity & rain", text: "Resists rot, warping and splintering in Florida's humidity." },
   { title: "Salt air", text: "A good fit for coastal homes, where salt air wears down wood and painted finishes." },
-  { title: "No painting, ever", text: "No painting, sealing or staining — an occasional rinse keeps it clean." },
+  { title: "No painting or sealing", text: "No painting or sealing required. Low maintenance: an occasional rinse." },
 ];
 
 export const HOME_FAQS: FAQItem[] = [
@@ -25,7 +27,7 @@ export const HOME_FAQS: FAQItem[] = [
   },
   {
     question: "Do you serve my area?",
-    answer: `We install across ${SITE.serviceArea}. Outside that area? Request a quote anyway and we'll tell you how we can help.`,
+    answer: `We install across ${SITE.serviceArea}.`,
   },
   {
     question: "What happens at the consultation?",
@@ -35,7 +37,7 @@ export const HOME_FAQS: FAQItem[] = [
   { question: "Is there a warranty?", answer: todo("warranty length and terms") },
   {
     question: "Is WPC really low maintenance?",
-    answer: "Yes. It never needs painting, sealing or staining — an occasional rinse with a hose keeps it clean.",
+    answer: "Yes. No painting or sealing required. Low maintenance: an occasional rinse with a hose keeps it clean.",
   },
 ];
 

@@ -5,18 +5,18 @@ import FunnelSplit from "@/components/funnel/FunnelSplit";
 import PhoneLink from "@/components/funnel/PhoneLink";
 import { TodoNote } from "@/components/funnel/FactText";
 import { SHOW_TODOS } from "@/lib/facts";
-import { DIRECTIONS_URL, FUNNEL_ENTRY, SITE, formatAddress } from "@/lib/site-config";
+import { FUNNEL_ENTRY, SITE } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "About Us — Family-Owned WPC Supplier & Installer | Express Fence Solutions",
-  description: `Express Fence Solutions is a family-owned WPC supplier and installer with a showroom in ${SITE.address.city}, FL, serving ${SITE.serviceAreaShort}.`,
+  description: `Express Fence Solutions is a family-owned WPC supplier and installer serving ${SITE.serviceArea}.`,
   alternates: { canonical: `${SITE.url}/about` },
 };
 
 const body = { fontFamily: "var(--font-dm-sans)", fontSize: 16, lineHeight: 1.75, color: "var(--text-secondary)" } as const;
 const h2 = { fontSize: "clamp(30px, 4vw, 42px)", marginBottom: 16 } as const;
 
-// Shared page: the trust story (family, showroom, warehouse), then both funnels.
+// Shared page: the trust story (family, we come to you), then both funnels.
 export default function AboutPage() {
   return (
     <SiteShell>
@@ -24,7 +24,7 @@ export default function AboutPage() {
         <Hero
           eyebrow="About us"
           title="A family business built around WPC"
-          subtitle="We supply premium WPC to contractors and design and install it for homeowners — from our showroom in Okeechobee."
+          subtitle="We supply premium WPC to contractors and design and install it for homeowners across South Florida."
         />
 
         <section className="efs-section" style={{ background: "var(--background)" }}>
@@ -42,38 +42,23 @@ export default function AboutPage() {
             )}
 
             <div>
+              {/* Brief §7 About: "Visit the showroom" → "We come to you". */}
               <h2 className="efs-h2" style={h2}>
-                Visit the showroom
+                We come to you
               </h2>
               <p style={body}>
-                See and touch the products in person at {formatAddress()}.{" "}
-                <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="efs-link" style={{ fontWeight: 600, color: "var(--accent-text)" }}>
-                  Get directions →
-                </a>
+                Samples brought to your home, office or job site, anywhere across {SITE.serviceArea}.
               </p>
               <p style={{ ...body, marginTop: 12 }}>
-                {SHOW_TODOS && (
-                  <>
-                    Hours: <TodoNote>showroom hours</TodoNote> ·{" "}
-                  </>
-                )}
                 Call <PhoneLink className="efs-link" style={{ fontWeight: 600 }} />
               </p>
-              {SHOW_TODOS && (
-                <p style={{ ...body, marginTop: 12 }}>
-                  <TodoNote>real showroom photos</TodoNote>
-                </p>
-              )}
             </div>
 
             <div>
               <h2 className="efs-h2" style={h2}>
                 Stock you can count on
               </h2>
-              <p style={body}>
-                In-stock items ship now, and our trade partners reserve their share of each incoming container.{" "}
-                <TodoNote>warehouse details and photos</TodoNote>
-              </p>
+              <p style={body}>In-stock items ship now, and our trade partners reserve their share of each incoming container.</p>
             </div>
           </div>
         </section>
