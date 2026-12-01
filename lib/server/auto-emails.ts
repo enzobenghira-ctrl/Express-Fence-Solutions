@@ -1,9 +1,8 @@
 import "server-only";
 
 // Customer auto-emails for buckets B, C, D, R, P3 and P5 (brief §6), sent from info@.
-// DRAFT COPY written by Claude for EFS to approve (brief §10). Nothing is sent until the
-// owner approves and sets AUTO_EMAILS_ENABLED=1; until then the team email notes
-// "Auto email: off (awaiting approval)". No prices, no promises beyond the brief's screens.
+// Copy approved by the owner on 2026-12-01, with their edits to C and P3. Sent only while
+// AUTO_EMAILS_ENABLED=1; otherwise the team email notes "Auto email: off". No prices.
 
 import { SPEC_KIT_FILES } from "@/lib/downloads";
 import { escapeHtml } from "@/lib/mailer";
@@ -38,7 +37,7 @@ function draftFor(bucket: Bucket, firstName: string): Draft | null {
         subject: "Your project request — Express Fence Solutions",
         paragraphs: [
           hi,
-          "Thanks for your request. We're not scheduling installs in your area this week. We'll reach out when a crew is booked nearby.",
+          "Thanks for your request. We don't have a crew scheduled in your area right now. We'll reach out when one is booked nearby.",
           "If you have your own installer, we can supply the product. Reply to this email and we'll help with specs and quantities.",
         ],
       };
@@ -62,10 +61,10 @@ function draftFor(bucket: Bucket, firstName: string): Draft | null {
       };
     case "P3":
       return {
-        subject: "Express Fence Solutions — spec package",
+        subject: "Your project — Express Fence Solutions",
         paragraphs: [
           hi,
-          "Thanks for reaching out about your project. We'll send our spec package and follow up when you're ready to bid.",
+          "Thanks for reaching out about your project. Marcelo, our co-owner, will follow up personally to learn more and send our specs.",
           "In the meantime, reply to this email with your plans or schedule and we'll make sure the package covers your scope.",
         ],
       };

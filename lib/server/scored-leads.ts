@@ -262,7 +262,7 @@ function teamEmailRows(lead: ScoredLead, retry: boolean): [string, string][] {
   rows.push(["Zone", lead.zone ? `Zone ${lead.zone}` : lead.kind === "home_quiz" ? "Out of area" : "—"], ["County", lead.county ?? "—"]);
   rows.push(...answerRows(lead), ...fileRows(lead));
   if (AUTO_EMAIL_BUCKETS.includes(lead.bucket)) {
-    rows.push(["Auto email", autoEmailsEnabled() ? "Sent to the customer (if they gave an email)" : "Off (awaiting approval of the draft copy)"]);
+    rows.push(["Auto email", autoEmailsEnabled() ? "Sent to the customer (if they gave an email)" : "Off (AUTO_EMAILS_ENABLED isn't set to 1)"]);
   }
   rows.push(...Object.entries(lead.attribution), ["Page", lead.pageUrl || "—"], ["Lead ID", lead.id]);
   return rows;
