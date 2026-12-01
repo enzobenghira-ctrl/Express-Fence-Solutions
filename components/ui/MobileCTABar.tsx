@@ -5,10 +5,11 @@ import { trackEvent } from "@/lib/metaEvents";
 import { trackFunnelClick } from "@/lib/analytics";
 import { FUNNEL_ENTRY, type Funnel } from "@/lib/site-config";
 
-// Trade pages must never show a homeowner CTA, so the third button follows the page's funnel.
+// Brief §3: "Get a Quote" opens the Homeowner Quiz on homeowner pages (a link to
+// /get-a-quote, which QuizLauncher opens as a modal) and the Pro form on trade pages.
 const FUNNEL_BUTTON: Record<Funnel, { label: string; href: string }> = {
   home: { label: "Get a Quote", href: FUNNEL_ENTRY.homeQuote },
-  trade: { label: "Apply", href: FUNNEL_ENTRY.tradeApply },
+  trade: { label: "Get a Quote", href: FUNNEL_ENTRY.tradeApply },
 };
 
 export default function MobileCTABar({ funnel = "home" }: { funnel?: Funnel }) {

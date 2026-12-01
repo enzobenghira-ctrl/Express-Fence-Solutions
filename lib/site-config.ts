@@ -35,7 +35,15 @@ export const SITE = {
 
 export const FUNNEL_ENTRY = {
   tradeHub: "/trade",
-  tradeApply: "/trade/apply",
+  /** Every trade/contractor CTA: the Pro form with the contractor branch preselected (brief §5). /trade/apply 301s here. */
+  tradeApply: "/pro?role=contractor",
+  /** Builder/developer CTAs ("Send your plans"). */
+  builderPlans: "/pro?role=developer",
+  /** Architect/designer CTAs (decisions file: /pro?role=architect everywhere). */
+  architect: "/pro?role=architect",
+  /** Role not known yet, e.g. "Install this for your clients?". */
+  pro: "/pro",
+  /** The Homeowner Quiz; links here open it in a modal (components/forms/QuizLauncher). */
   homeQuote: "/get-a-quote",
 } as const;
 

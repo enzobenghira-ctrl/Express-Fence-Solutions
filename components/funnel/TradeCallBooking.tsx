@@ -41,7 +41,7 @@ export default function TradeCallBooking() {
 
   useEffect(() => {
     const last = readLastLead();
-    if (last?.kind === "trade_application") {
+    if (last?.kind === "trade_application" || last?.kind === "pro") {
       setContact({
         name: last.contact.contactName ?? "",
         email: last.contact.email ?? "",

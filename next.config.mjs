@@ -21,8 +21,15 @@ const REDIRECTS = [
   // The combined aluminum page and /container-pools became separate product pages
   ["/products/aluminum", "/products/aluminum-fences"],
   ["/container-pools", "/products/container-pools"],
-  // Packages now live on /projects, with the package builder
+  // Packages now live on /projects
   ["/outdoor-living-packages", "/projects#packages"],
+];
+
+// Brief §7 / decisions file: the 3-step trade application became the Pro form. Query-specific
+// rules come first. (/projects#design → /get-a-quote is client-side: fragments never reach the server.)
+const QUERY_REDIRECTS = [
+  { source: "/trade/apply", has: [{ type: "query", key: "trade", value: "architect-designer" }], destination: "/pro?role=architect" },
+  { source: "/trade/apply", destination: "/pro?role=contractor" }, // also ?installer=1
 ];
 
 // {{TODO}} placeholders are visible on preview deployments and local builds, and removed
@@ -42,7 +49,10 @@ const nextConfig = {
   // Trailing slashes are stripped with a 301 by middleware.ts instead of Next's 308.
   skipTrailingSlashRedirect: true,
   async redirects() {
-    return REDIRECTS.map(([source, destination]) => ({ source, destination, statusCode: 301 }));
+    return [
+      ...QUERY_REDIRECTS.map((r) => ({ ...r, statusCode: 301 })),
+      ...REDIRECTS.map(([source, destination]) => ({ source, destination, statusCode: 301 })),
+    ];
   },
 };
 

@@ -74,10 +74,10 @@ export default function Home() {
               audience: "Architects & designers",
               title: "Specify WPC",
               text: "Spec sheets and install guides for your drawings and specs.",
-              // Until spec sheets are uploaded, architects apply with their trade type pre-selected.
+              // Until spec sheets are uploaded, architects go to the Pro form's architect branch.
               cta: isPageReady("/trade/spec-kit")
                 ? { label: "Get the spec kit", href: "/trade/spec-kit", funnel: "trade" }
-                : { label: "Get spec support", href: `${FUNNEL_ENTRY.tradeApply}?trade=architect-designer`, funnel: "trade" },
+                : { label: "Get spec support", href: FUNNEL_ENTRY.architect, funnel: "trade" },
             },
           ]}
         />

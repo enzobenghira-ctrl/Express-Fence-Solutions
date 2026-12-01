@@ -23,8 +23,8 @@ export default function ProductFunnelCTA({ productName, quoteType }: { productNa
         </div>
         <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, color: "rgba(250,250,247,0.8)", marginTop: 24 }}>
           Combine this with other products →{" "}
-          <Link href="/projects#design" style={{ color: "var(--white)", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>
-            Design your package
+          <Link href={`${FUNNEL_ENTRY.homeQuote}?product=full_package`} style={{ color: "var(--white)", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>
+            Plan a full outdoor package
           </Link>
         </p>
       </div>

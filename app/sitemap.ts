@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site-config";
 const PAGES: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: "/trade", priority: 0.9 },
-  { path: "/trade/apply", priority: 0.8 },
+  { path: "/pro", priority: 0.8 },
   { path: "/get-a-quote", priority: 0.8 },
   { path: "/homeowners", priority: 0.8 },
   { path: "/projects", priority: 0.7 },

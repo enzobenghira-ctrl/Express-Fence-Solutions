@@ -729,3 +729,47 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .efs-booking-bar-call { background: var(--dark); color: var(--white); }
 .efs-booking-bar-wa { background: var(--whatsapp); color: var(--dark); }
 .efs-booking-bar a:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+/* Homeowner Quiz + Pro form (components/forms/StepForm.tsx) — one question per screen,
+   large tap targets, mobile-first. Reuses the booking form's card (.efs-visit-form). */
+.efs-step-progress { height: 4px; border-radius: 2px; background: var(--border); margin-bottom: 22px; overflow: hidden; }
+.efs-step-progress span { display: block; height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.3s ease; }
+.efs-tap-list { display: flex; flex-direction: column; gap: 10px; }
+.efs-tap { position: relative; display: block; cursor: pointer; }
+.efs-tap input { position: absolute !important; opacity: 0 !important; width: 1px !important; height: 1px !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; }
+.efs-tap span {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 14px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--white);
+  font-family: var(--font-dm-sans), "DM Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--dark);
+  transition: border-color 0.15s, background 0.15s;
+}
+.efs-tap:hover span { border-color: var(--dark); }
+.efs-tap input:checked + span { border-color: var(--accent); background: var(--accent-light); color: var(--accent-text); }
+.efs-tap input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.efs-check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-family: var(--font-dm-sans), "DM Sans", sans-serif; font-size: 15px; line-height: 1.5; color: var(--dark); }
+.efs-check input { width: 20px !important; height: 20px !important; min-height: 0 !important; padding: 0 !important; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+.efs-step-secondary { display: block; margin: 14px auto 0; background: none; border: 0; font-family: var(--font-dm-sans), "DM Sans", sans-serif; font-size: 14px; font-weight: 600; color: var(--accent-text); text-decoration: underline; cursor: pointer; }
+.efs-upload-list { list-style: none; display: grid; gap: 6px; margin-bottom: 10px; }
+.efs-upload-list li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-family: var(--font-dm-sans), "DM Sans", sans-serif; font-size: 13px; color: var(--dark); }
+.efs-upload-list li span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.efs-upload-list li button { background: none; border: 0; padding: 4px; cursor: pointer; color: var(--text-secondary); display: inline-flex; }
+
+/* Quiz modal (components/forms/QuizLauncher.tsx): centered dialog on desktop, bottom sheet on phones. */
+.efs-quiz-modal { position: fixed; inset: 0; z-index: 200; background: rgba(28, 28, 26, 0.55); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.efs-quiz-modal-panel { width: 100%; max-width: 560px; max-height: calc(100vh - 48px); overflow-y: auto; background: var(--background); border-radius: 14px; padding: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25); }
+.efs-quiz-modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.efs-quiz-modal-head p { font-family: var(--font-dm-sans), "DM Sans", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); }
+.efs-quiz-modal-head button { background: none; border: 0; padding: 8px; margin: -8px; cursor: pointer; color: var(--dark); display: inline-flex; }
+@media (max-width: 640px) {
+  .efs-quiz-modal { padding: 0; align-items: flex-end; }
+  .efs-quiz-modal-panel { max-height: 94vh; border-radius: 16px 16px 0 0; padding: 14px 12px calc(14px + env(safe-area-inset-bottom)); }
+}

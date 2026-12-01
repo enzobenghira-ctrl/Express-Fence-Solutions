@@ -4,6 +4,7 @@ import MetaPixel from "@/components/MetaPixel";
 import GoogleTag from "@/components/GoogleTag";
 import AttributionCapture from "@/components/funnel/AttributionCapture";
 import ClickTracker from "@/components/funnel/ClickTracker";
+import QuizLauncher from "@/components/forms/QuizLauncher";
 import { SITE } from "@/lib/site-config";
 import "./globals.css";
 
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <GoogleTag />
         <AttributionCapture />
         <ClickTracker />
+        <QuizLauncher />
         {children}
       </body>
     </html>

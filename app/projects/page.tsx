@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import SiteShell from "@/components/funnel/SiteShell";
 import SectionTabs from "@/components/funnel/SectionTabs";
-import PackageDesigner, { CustomizePackageButton } from "@/components/funnel/PackageDesigner";
 import Hero from "@/components/funnel/Hero";
+import HashRedirect from "@/components/forms/HashRedirect";
 import FunnelImage from "@/components/funnel/FunnelImage";
 import FactText, { TodoNote } from "@/components/funnel/FactText";
 import { SHOW_TODOS, isTodo, isVisible } from "@/lib/facts";
 import FunnelLink from "@/components/funnel/FunnelLink";
 import { PROJECTS } from "@/lib/projects-data";
 import { PACKAGE_COMPONENTS, PACKAGES } from "@/content/packages";
-import { PACKAGE_STEPS, VISIBLE_PACKAGES, packageIsAvailable } from "@/lib/forms/package";
+import { VISIBLE_PACKAGES, packageIsAvailable } from "@/lib/forms/package";
 import { FUNNEL_ENTRY, SITE } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -22,14 +22,23 @@ export const metadata: Metadata = {
 const linkStyle = { fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 600, color: "var(--accent-text)" } as const;
 const bodyText = { fontFamily: "var(--font-dm-sans)", fontSize: 15, lineHeight: 1.6, color: "var(--text-secondary)" } as const;
 
+// Brief §7: the #design package builder is gone; "Customize this package" opens the
+// Homeowner Quiz with the package preselected, and old #design links go to /get-a-quote.
 const TABS = [
   { id: "projects", label: "Recent Projects" },
   { id: "packages", label: "Outdoor Living Packages" },
-  { id: "design", label: "Design Your Package" },
 ];
 
-// Visible packages only, so hidden ones never reach the page in production.
-const PACKAGE_NAMES = Object.fromEntries(VISIBLE_PACKAGES.map((p) => [p.slug, p.name]));
+// Card product label → the quiz's ?product= preselect.
+const QUIZ_PRODUCT: Record<string, string> = {
+  "WPC Fence": "fence",
+  "WPC Fence and Gate": "fence",
+  "WPC Gate": "gate",
+  "WPC Pergola": "pergola",
+  "WPC Pergola and Deck": "pergola",
+};
+const quoteHref = (product: string) => (QUIZ_PRODUCT[product] ? `${FUNNEL_ENTRY.homeQuote}?product=${QUIZ_PRODUCT[product]}` : FUNNEL_ENTRY.homeQuote);
+
 const unavailableParts = (slug: string) =>
   PACKAGES.find((p) => p.slug === slug)!
     .includes.filter((i) => i.component && !PACKAGE_COMPONENTS.find((c) => c.id === i.component)?.available)
@@ -45,6 +54,7 @@ export default function ProjectsPage() {
           title="Real installs, real homes"
           subtitle="Recent WPC projects — every project photo is a real job — and outdoor living packages you can make your own."
         />
+        <HashRedirect hash="#design" to={FUNNEL_ENTRY.homeQuote} />
         <SectionTabs items={TABS} />
         <section id="projects" className="efs-section efs-tab-target" style={{ background: "var(--background)" }}>
           <div className="efs-container" style={{ textAlign: "center", marginBottom: 40 }}>
@@ -77,13 +87,13 @@ export default function ProjectsPage() {
                   )}
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px", marginTop: 6 }}>
                     {p.tag !== "Trade" && (
-                      <FunnelLink href={FUNNEL_ENTRY.homeQuote} funnel="home" style={linkStyle}>
+                      <FunnelLink href={quoteHref(p.product)} funnel="home" style={linkStyle}>
                         Want this? Get a Quote →
                       </FunnelLink>
                     )}
                     {p.tag !== "Residential" && (
-                      <FunnelLink href={FUNNEL_ENTRY.tradeApply} funnel="trade" style={linkStyle}>
-                        Install this for your clients? Apply →
+                      <FunnelLink href={FUNNEL_ENTRY.pro} funnel="trade" style={linkStyle}>
+                        Install this for your clients? →
                       </FunnelLink>
                     )}
                   </div>
@@ -100,7 +110,7 @@ export default function ProjectsPage() {
               <h2 className="efs-h2" style={{ marginBottom: 14 }}>
                 Start from a package
               </h2>
-              <p style={bodyText}>Parts that work well together, designed and installed as one project. Pick one to customize, or start from scratch below.</p>
+              <p style={bodyText}>Parts that work well together, designed and installed as one project. Pick one to customize, or tell us about your own mix.</p>
             </div>
             <div className="efs-pkg-grid">
               {VISIBLE_PACKAGES.map((p) => (
@@ -126,7 +136,9 @@ export default function ProjectsPage() {
                     </ul>
                     {!packageIsAvailable(p) && <TodoNote>{`hidden in production until confirmed: ${unavailableParts(p.slug).join(", ")}`}</TodoNote>}
                     <div style={{ marginTop: "auto", paddingTop: 8 }}>
-                      <CustomizePackageButton slug={p.slug} name={p.name} />
+                      <a href={`${FUNNEL_ENTRY.homeQuote}?package=${p.slug}`} className="efs-btn efs-btn--secondary efs-btn--sm" aria-label={`Customize the ${p.name} package`}>
+                        Customize this package
+                      </a>
                     </div>
                   </div>
                 </article>
@@ -135,18 +147,6 @@ export default function ProjectsPage() {
           </div>
         </section>
 
-        <section id="design" className="efs-section efs-tab-target" style={{ background: "var(--background)" }}>
-          <div style={{ maxWidth: 720, margin: "0 auto" }}>
-            <div style={{ textAlign: "center", marginBottom: 32 }}>
-              <span className="efs-eyebrow">Design your package</span>
-              <h2 className="efs-h2" style={{ marginBottom: 14 }}>
-                Build it your way
-              </h2>
-              <p style={bodyText}>Choose a starting point, adjust each part, and we&apos;ll follow up to plan your design consultation.</p>
-            </div>
-            <PackageDesigner steps={PACKAGE_STEPS} packageNames={PACKAGE_NAMES} />
-          </div>
-        </section>
       </main>
     </SiteShell>
   );

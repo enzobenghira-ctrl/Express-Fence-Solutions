@@ -1,8 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import BookingForm from "@/components/booking/BookingForm";
+import LazyQuiz from "@/components/forms/LazyQuiz";
 
+// Brief §7: the booking form is replaced by the Homeowner Quiz (fence preselected). The
+// quiz loads when this section scrolls near the viewport.
 export default function FenceMiamiBookingSection() {
   return (
     <section id="book-form" className="section-mobile" style={{ background: "var(--background)", padding: "100px 32px" }}>
@@ -39,10 +41,10 @@ export default function FenceMiamiBookingSection() {
               marginBottom: 16,
             }}
           >
-            Book Your Free Fence Consultation
+            Get Your Free Fence Quote
           </h2>
           <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 13, color: "var(--text-secondary)" }}>
-            Takes 60 seconds · We bring real WPC samples &amp; measure on the spot
+            A few quick questions · Free in-home measurement · We bring real WPC samples
           </p>
         </motion.div>
 
@@ -52,7 +54,7 @@ export default function FenceMiamiBookingSection() {
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
         >
-          <BookingForm />
+          <LazyQuiz initial={{ products: ["fence"], preselectProduct: "fence" }} />
         </motion.div>
 
         <motion.p

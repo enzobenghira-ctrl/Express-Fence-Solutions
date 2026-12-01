@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   robots: robotsFor("/trade/certified-installer"),
 };
 
-const APPLY_HREF = `${FUNNEL_ENTRY.tradeApply}?installer=1`;
+// Decisions file: /trade/apply?installer=1 → /pro?role=contractor.
+const APPLY_HREF = FUNNEL_ENTRY.tradeApply;
 
 export default function CertifiedInstallerPage() {
   return (

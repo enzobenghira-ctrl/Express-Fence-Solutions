@@ -32,8 +32,8 @@ export default function HomeNextStep({ calendarUrl }: { calendarUrl?: string }) 
 
   if (lead === undefined) return <div style={{ minHeight: 420 }} aria-busy="true" />;
 
-  // Quote requests and package requests are both homeowner leads.
-  const homeLead = lead?.kind === "home_quote" || lead?.kind === "package" ? lead : null;
+  // Quiz, quote and package requests are all homeowner leads.
+  const homeLead = lead?.kind === "home_quiz" || lead?.kind === "home_quote" || lead?.kind === "package" ? lead : null;
 
   if (homeLead?.route === "partner_referral") {
     return (
