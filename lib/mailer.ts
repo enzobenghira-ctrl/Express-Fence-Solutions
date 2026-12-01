@@ -18,8 +18,12 @@ const FROM_NAME = "Express Fence Solutions";
 
 export interface MailMessage {
   to: string;
+  /** e.g. the owner on A/A+/P1 leads (brief §6). */
+  cc?: string;
   subject: string;
   html: string;
+  /** Plain-text alternative (customer-facing emails). */
+  text?: string;
   replyTo?: string;
   attachments?: { filename: string; content: Buffer }[];
   /** Shown in log lines, e.g. "lead 1234". */
@@ -82,9 +86,11 @@ export async function sendMail(msg: MailMessage): Promise<MailResult> {
     await transport.sendMail({
       from: { name: FROM_NAME, address: cfg.from },
       to: msg.to,
+      cc: msg.cc,
       replyTo: msg.replyTo,
       subject: msg.subject,
       html: msg.html,
+      text: msg.text,
       attachments: msg.attachments,
     });
     return { ok: true };

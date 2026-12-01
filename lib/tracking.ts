@@ -2,7 +2,7 @@
 // Each event goes to: Meta pixel + Conversions API (same event id → counted once),
 // GA4, and — for the two lead events — a Google Ads conversion when its label is set.
 
-import { trackEvent, type MetaUserData } from "@/lib/metaEvents";
+import { trackEvent, trackPixelOnly, type MetaUserData } from "@/lib/metaEvents";
 import type { LeadKind } from "@/lib/forms/registry";
 import type { FormValues } from "@/lib/forms/schema";
 
@@ -78,4 +78,54 @@ export function trackLeadSubmitted(
   // Standard "Lead" alongside during the switchover, so existing Meta campaigns keep their signal.
   const name = LEAD_NAME[kind];
   if (name) trackEvent("Lead", { content_name: name, content_category: funnel, ...params }, userData, eventId);
+}
+
+// ---------------------------------------------------------------- Quiz / Pro form (brief §6)
+// GA4 gets the funnel steps and the final screen type (never the bucket letter — decisions
+// file). The Qualified events go to the browser pixel + Google Ads here; /api/lead already
+// sent them through the Conversions API with the same eventId, so Meta counts each once.
+
+export type ScoredForm = "quiz" | "pro";
+
+export interface ScoredLeadResult {
+  screen: string;
+  eventId: string;
+  qualified: boolean;
+}
+
+const ADS_QUALIFIED_LABEL: Record<ScoredForm, string | undefined> = {
+  quiz: process.env.NEXT_PUBLIC_GOOGLE_ADS_LABEL_QUALIFIED_HOME,
+  pro: process.env.NEXT_PUBLIC_GOOGLE_ADS_LABEL_QUALIFIED_PRO,
+};
+const QUALIFIED_EVENT: Record<ScoredForm, string> = { quiz: "QualifiedHomeownerLead", pro: "QualifiedProLead" };
+
+/** quiz_start / pro_start — call once, on the first answer. */
+export function trackFormStart(form: ScoredForm): void {
+  gtagEvent(form === "quiz" ? "quiz_start" : "pro_start", {});
+}
+
+/** quiz_step / pro_step — call on each step, with its number (1-based). */
+export function trackFormStep(form: ScoredForm, step: number, stepName?: string): void {
+  gtagEvent(form === "quiz" ? "quiz_step" : "pro_step", { step, step_name: stepName });
+}
+
+/** lead_submitted on every submit; the Qualified event only when /api/lead says so. */
+export function trackScoredLead(form: ScoredForm, result: ScoredLeadResult): void {
+  gtagEvent("lead_submitted", { form, screen: result.screen, event_id: result.eventId });
+  if (!result.qualified) return;
+  trackPixelOnly(QUALIFIED_EVENT[form], { content_category: form === "quiz" ? "home" : "trade" }, result.eventId);
+  const label = ADS_QUALIFIED_LABEL[form];
+  if (ADS_ID && label) gtagEvent("conversion", { send_to: `${ADS_ID}/${label}`, transaction_id: result.eventId });
+}
+
+const ADS_CLICK_LABEL = {
+  call: process.env.NEXT_PUBLIC_GOOGLE_ADS_LABEL_CLICK_CALL,
+  whatsapp: process.env.NEXT_PUBLIC_GOOGLE_ADS_LABEL_CLICK_WHATSAPP,
+};
+
+/** click_call / click_whatsapp to GA4, plus a Google Ads conversion when its label is set. */
+export function trackContactClick(kind: "call" | "whatsapp", params: Record<string, unknown> = {}): void {
+  gtagEvent(kind === "call" ? "click_call" : "click_whatsapp", params);
+  const label = ADS_CLICK_LABEL[kind];
+  if (ADS_ID && label) gtagEvent("conversion", { send_to: `${ADS_ID}/${label}` });
 }

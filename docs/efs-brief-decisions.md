@@ -64,3 +64,11 @@ Build everything on top of `mail-from-info`. Phase work happens on branch `efs-o
 - **Lighthouse.** Record mobile scores from the live site now as the baseline (taken 2026-12-01, before any change).
 - **Brief.** Saved as `docs/efs-website-brief.md` and committed.
 - **Prices.** The owner adds them directly in Vercel env vars when Phase 2 starts. Claude only names the variables and never asks for the values in chat.
+
+## Later decisions
+
+- **Phase 1** approved 2026-12-01, judgment calls included:
+  - "South Florida" as the short service-area label
+  - no separate Trade Program header button
+  - the extra fence-Miami claim rewording
+- **Benches** (2026-12-01): no /products index. In Phase 4, add an "Also available: WPC benches" link on the WPC product pages.

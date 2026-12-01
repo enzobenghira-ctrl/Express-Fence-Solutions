@@ -11,6 +11,11 @@ import { recordDelivery, saveLead, storePrivate } from "@/lib/lead-store";
 import { computeRoute } from "@/lib/lead-routing";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { SITE } from "@/lib/site-config";
+import { QUIZ_KIND } from "@/lib/forms/quiz";
+import { PRO_KIND } from "@/lib/forms/pro";
+import { capiContextFrom } from "@/lib/server/meta-capi";
+import { deliverScoredLead, scoreLead, type ScoredKind } from "@/lib/server/scored-leads";
+import { validatePro, validateQuiz } from "@/lib/server/validate-leads";
 
 // Single endpoint for every lead form. Never lose a lead: it's saved to the private Blob
 // store first (lib/lead-store.ts), then emailed to the company inbox and, if one is set,
@@ -58,6 +63,47 @@ async function takePhoto(lead: Lead): Promise<Buffer | null> {
   return jpeg;
 }
 
+/**
+ * Homeowner Quiz and Pro form (brief §6): validated and scored server-side. The browser gets
+ * back only { screen, eventId, qualified, delivered } — never a bucket letter, an estimate or
+ * a threshold (decisions file). `delivered: false` lets the final screen add the
+ * "call us if you don't hear from us" line; the lead itself is safe in Blob and retried.
+ */
+async function handleScoredLead(req: Request, body: Record<string, unknown>) {
+  const kind = body.kind as ScoredKind;
+  const elapsedMs = typeof body.elapsedMs === "number" ? body.elapsedMs : 0;
+  if (cleanString(body.hp, 200) || elapsedMs < MIN_FILL_MS) {
+    console.warn(`[lead] Dropped likely spam (${kind}): honeypot=${Boolean(body.hp)} elapsedMs=${elapsedMs}`);
+    // Same shape as a real answer, so bots learn nothing; a plain "thanks" screen.
+    return NextResponse.json({ screen: "options", eventId: crypto.randomUUID(), qualified: false, delivered: true });
+  }
+
+  const { values, errors } = kind === QUIZ_KIND ? validateQuiz(body.values) : validatePro(body.values);
+  const firstError = Object.values(errors)[0];
+  if (firstError) return NextResponse.json({ error: firstError, fields: errors }, { status: 400 });
+
+  const pageUrl = cleanString(body.pageUrl, 500);
+  const lead = await scoreLead({
+    id: cleanString(body.eventId, 100).replace(/[^A-Za-z0-9-]/g, "") || crypto.randomUUID(),
+    kind,
+    values,
+    attribution: pickStrings(body.attribution, BOOKING_ATTRIBUTION_KEYS, 500),
+    pageUrl,
+  });
+
+  const saved = await saveLead(`${kind}-${lead.id}`, lead);
+  const attempts = await deliverScoredLead(lead, capiContextFrom(req, pageUrl));
+  const delivered = attempts.some((a) => a.channel === "email" && a.ok);
+  await recordDelivery(saved, delivered ? "delivered" : "failed", attempts);
+  if (!delivered) {
+    console.error(
+      `[lead] UNDELIVERED LEAD ${lead.id} — ${saved.url ? `saved at ${saved.path}; the retry job will re-send it` : "NOT SAVED to Blob either; recover it from this log line"}:`,
+      JSON.stringify(lead)
+    );
+  }
+  return NextResponse.json({ screen: lead.screen, eventId: lead.id, qualified: lead.qualified, delivered });
+}
+
 export async function POST(req: Request) {
   if (!rateLimit(`lead:${clientIp(req)}`, 8, 10 * 60 * 1000)) {
     return NextResponse.json({ error: "Too many submissions — please wait a few minutes." }, { status: 429 });
@@ -69,6 +115,8 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
+
+  if (body.kind === QUIZ_KIND || body.kind === PRO_KIND) return handleScoredLead(req, body);
 
   if (!isLeadKind(body.kind)) {
     return NextResponse.json({ error: "Unknown form." }, { status: 400 });

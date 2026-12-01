@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { deliverLead, emailConsultation, emailTradeCall, type ConsultationLead, type Lead, type TradeCallLead } from "@/lib/lead-delivery";
 import { clearFailedMarker, listFailedLeads, loadLead, readPrivate, recordDelivery } from "@/lib/lead-store";
+import { deliverScoredLead, type ScoredLead } from "@/lib/server/scored-leads";
 
 // Vercel Cron (vercel.json) re-sends every lead whose delivery failed, with "[RETRY]" in the
 // subject, and updates its record. Vercel calls it with "Authorization: Bearer $CRON_SECRET";
@@ -9,7 +10,7 @@ import { clearFailedMarker, listFailedLeads, loadLead, readPrivate, recordDelive
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
-type StoredLead = Lead | ConsultationLead | TradeCallLead;
+type StoredLead = Lead | ConsultationLead | TradeCallLead | ScoredLead;
 
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
@@ -35,14 +36,17 @@ export async function GET(req: Request) {
     const previous = saved.record.delivery.attempts;
     const onCalendar = previous.some((a) => a.channel === "calendar" && a.ok);
     let attempts;
-    if (lead.kind === "consultation") {
+    if (lead.kind === "home_quiz" || lead.kind === "pro") {
+      attempts = await deliverScoredLead(lead, null, true); // team email only
+    } else if (lead.kind === "consultation") {
       attempts = [await emailConsultation(lead, onCalendar, true)];
     } else if (lead.kind === "trade_call") {
       attempts = [await emailTradeCall(lead, onCalendar, true)];
     } else {
-      const photo = lead.photoUrl ? await readPrivate(lead.photoUrl) : null;
+      const legacy = lead as Lead; // the original /api/lead forms
+      const photo = legacy.photoUrl ? await readPrivate(legacy.photoUrl) : null;
       const crmAccepted = previous.some((a) => a.channel === "crm" && a.ok);
-      attempts = await deliverLead(lead, photo, true, crmAccepted);
+      attempts = await deliverLead(legacy, photo, true, crmAccepted);
     }
 
     // Only the inbox email counts: a lead the CRM or calendar accepted is retried until it is emailed too.

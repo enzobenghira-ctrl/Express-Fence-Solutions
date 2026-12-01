@@ -49,6 +49,16 @@ export interface MetaUserData {
 // must use fbq("trackCustom") or the pixel rejects it as non-standard.
 const STANDARD_EVENTS = new Set(["PageView", "ViewContent", "Lead", "Schedule", "Contact", "CompleteRegistration", "SubmitApplication"]);
 
+/**
+ * Browser pixel only, no /api/meta-capi call: for events the server already sent through the
+ * Conversions API with this same eventId (the Qualified lead events from /api/lead).
+ */
+export function trackPixelOnly(eventName: string, params: MetaEventParams, eventId: string): void {
+  if (typeof window !== "undefined" && typeof window.fbq === "function") {
+    window.fbq(STANDARD_EVENTS.has(eventName) ? "track" : "trackCustom", eventName, params, { eventID: eventId });
+  }
+}
+
 export function trackEvent(
   eventName: string,
   params: MetaEventParams = {},
