@@ -8,10 +8,23 @@ import type { ProductData } from "@/lib/products-data";
 import { SITE } from "@/lib/site-config";
 import { PRODUCT_WARRANTY, WARRANTY_CLAIM } from "@/lib/warranty-content";
 
+/** Singular wording for the price question, e.g. "How much does a WPC fence cost?" */
+const COST_SUBJECT: Record<string, string> = {
+  "wpc-fencing": "a WPC fence",
+  "wpc-pergolas": "a WPC pergola",
+  "wpc-cladding": "WPC cladding",
+  "wpc-decking": "WPC decking",
+  gates: "a WPC gate",
+  benches: "a WPC bench",
+  "aluminum-fences": "an aluminum fence",
+  "aluminum-gates": "an aluminum gate",
+  "aluminum-pergolas": "an aluminum pergola",
+  "container-pools": "a container pool",
+};
+
 export function productFaqs(p: ProductData): FAQItem[] {
-  const name = p.name.toLowerCase();
   const price: FAQItem = {
-    question: `How much does ${name} cost?`,
+    question: COST_SUBJECT[p.slug] ? `How much does ${COST_SUBJECT[p.slug]} cost?` : `How much does ${p.name} cost?`,
     answer:
       "We don't publish prices: every project is different. Homeowners get a quote after a free in-home measurement; builders and contractors get a package quote from their plans or a trade price sheet after approval.",
   };
