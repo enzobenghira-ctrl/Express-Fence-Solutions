@@ -6,6 +6,7 @@ import type { FAQItem } from "@/components/funnel/FAQ";
 import { todo } from "@/lib/facts";
 import type { ProductData } from "@/lib/products-data";
 import { SITE } from "@/lib/site-config";
+import { PRODUCT_WARRANTY, WARRANTY_CLAIM } from "@/lib/warranty-content";
 
 export function productFaqs(p: ProductData): FAQItem[] {
   const name = p.name.toLowerCase();
@@ -18,7 +19,12 @@ export function productFaqs(p: ProductData): FAQItem[] {
     question: "Do you install, or supply only?",
     answer: `Both. We install across ${SITE.serviceArea}, and we supply the product to contractors and builders who install it themselves.`,
   };
-  const warranty: FAQItem = { question: "Is there a warranty?", answer: todo(`${p.name} warranty length and terms`) };
+  // Only products with a confirmed manufacturer warranty answer this; the rest stay a TODO
+  // (hidden in production) until EFS confirms one.
+  const w = PRODUCT_WARRANTY[p.slug];
+  const warranty: FAQItem = w
+    ? { question: "Is there a warranty?", answer: `Yes. ${w.name}: ${w.terms} It doesn't cover installation workmanship or aluminum components. ${WARRANTY_CLAIM}`, link: { label: "Warranty details", href: "/warranty" } }
+    : { question: "Is there a warranty?", answer: todo(`${p.name} warranty length and terms`) };
 
   if (p.line === "wpc") {
     return [

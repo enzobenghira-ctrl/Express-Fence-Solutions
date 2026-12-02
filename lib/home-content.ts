@@ -4,6 +4,7 @@
 import type { FAQItem } from "@/components/funnel/FAQ";
 import { todo, type Fact } from "@/lib/facts";
 import { SITE } from "@/lib/site-config";
+import { WARRANTY_FAQ_ANSWER } from "@/lib/warranty-content";
 
 // Brief §7 Homeowners: duration and detail per step — [TODO: EFS to confirm].
 export const HOME_STEPS: { title: string; text: string; detail?: Fact }[] = [
@@ -50,7 +51,7 @@ export const HOME_FAQS: FAQItem[] = [
     answer: "We bring real WPC samples, measure your property and talk through design options, then send you a detailed proposal.",
   },
   { question: "How long does installation take?", answer: todo("typical installation times") },
-  { question: "Is there a warranty?", answer: todo("warranty length and terms") },
+  { question: "Is there a warranty?", answer: WARRANTY_FAQ_ANSWER, link: { label: "Warranty details", href: "/warranty" } },
   { question: "Do you handle permits?", answer: todo("permits: who pulls them, and what it costs the homeowner") },
   { question: "Can you help with HOA approval?", answer: todo("HOA approval: what EFS provides (drawings, specs, paperwork)") },
   { question: "Do you offer financing?", answer: todo("financing — only if offered; otherwise remove this question") },

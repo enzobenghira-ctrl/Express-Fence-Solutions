@@ -10,7 +10,7 @@ import { CaseStudyTeaser } from "@/components/funnel/CaseStudy";
 import { FEATURED_CASE_STUDY } from "@/content/partners";
 import FunnelSplit from "@/components/funnel/FunnelSplit";
 import FeatureGrid from "@/components/funnel/FeatureGrid";
-import SpecTable, { visibleRows } from "@/components/funnel/SpecTable";
+import SpecTable from "@/components/funnel/SpecTable";
 import ProjectGallery from "@/components/funnel/ProjectGallery";
 import { isPageReady } from "@/lib/content-readiness";
 import { productsData } from "@/lib/products-data";
@@ -18,7 +18,8 @@ import FunnelButton from "@/components/funnel/FunnelButton";
 import HomeContact from "@/components/funnel/HomeContact";
 import Products from "@/components/sections/Products";
 import Testimonials from "@/components/sections/Testimonials";
-import { todo } from "@/lib/facts";
+import { isVisible, todo } from "@/lib/facts";
+import { TRUST_WARRANTY } from "@/lib/warranty-content";
 import { WHY_WPC_FLORIDA } from "@/lib/home-content";
 import { FUNNEL_ENTRY, SITE } from "@/lib/site-config";
 import { HOME_TRADE_REASONS } from "@/lib/trade-content";
@@ -32,11 +33,13 @@ export const metadata: Metadata = pageMeta({
 
 const HOME_GRID = ["wpc-fencing", "wpc-pergolas", "wpc-cladding", "container-pools", "gates"];
 
+const CERTIFICATIONS = todo("certifications / Florida Product Approval");
+
 const QUALITY_PROOF = [
   { label: "Composition", value: todo("composition from the supplier spec sheet") },
-  { label: "Warranty", value: todo("warranty length and terms") },
-  { label: "Certifications", value: todo("certifications / Florida Product Approval") },
-  { label: "Manufacturer", value: todo("manufacturer name, if it can be published") },
+  { label: "Warranty", value: `${TRUST_WARRANTY}; 10 years (hollow) or 15 years (solid) on WPC decking` },
+  { label: "Certifications", value: CERTIFICATIONS },
+  // Owner decision 2026-12-02: never name the manufacturer on the site.
 ];
 
 // Shared page: its one job is routing each visitor into the right funnel.
@@ -107,7 +110,8 @@ export default function Home() {
         />
 
         <FeatureGrid eyebrow="Why our WPC" title="Made for Florida's heat, humidity and salt air" items={WHY_WPC_FLORIDA} />
-        {visibleRows(QUALITY_PROOF).length > 0 && (
+        {/* The section's point is proof: it appears once certifications are in, not for the warranty alone. */}
+        {isVisible(CERTIFICATIONS) && (
           <section className="efs-section" style={{ background: "var(--surface)", paddingTop: 0 }}>
             <div style={{ maxWidth: 820, margin: "0 auto" }}>
               <SpecTable title="Quality you can check" caption="Express Fence Solutions WPC quality details" rows={QUALITY_PROOF} />

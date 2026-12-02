@@ -19,7 +19,7 @@ import FAQ from "@/components/funnel/FAQ";
 import FactText from "@/components/funnel/FactText";
 import { isPageReady } from "@/lib/content-readiness";
 import { productFaqs } from "@/lib/product-faqs";
-import { WARRANTY_YEARS } from "@/lib/warranty-content";
+import { PRODUCT_WARRANTY } from "@/lib/warranty-content";
 import { todo } from "@/lib/facts";
 import ProductFunnelCTA from "@/components/funnel/ProductFunnelCTA";
 import ProductViewTracker from "@/components/funnel/ProductViewTracker";
@@ -126,17 +126,18 @@ export default function ProductPage({ params }: Props) {
                   )}
                 </p>
               )}
-              {/* Brief §3: "Backed by a [N]-year warranty" where the warranty page exists. */}
-              {isPageReady("/warranty") && isVisible(WARRANTY_YEARS) ? (
+              {/* Brief §3: the product's own manufacturer warranty line, linking to /warranty. Products
+                  without a confirmed warranty show nothing (a TODO on previews). */}
+              {PRODUCT_WARRANTY[product.slug] ? (
                 <p style={{ ...linkStyle, marginTop: 16 }}>
                   <Link href="/warranty" className="efs-link" style={linkStyle}>
-                    Backed by a <FactText value={WARRANTY_YEARS} />-year warranty →
+                    {PRODUCT_WARRANTY[product.slug].short} →
                   </Link>
                 </p>
               ) : (
                 SHOW_TODOS && (
                   <p style={{ marginTop: 16 }}>
-                    <TodoNote>"Backed by a [warranty years]-year warranty" link to /warranty (appears once the terms are in)</TodoNote>
+                    <TodoNote>{`${product.name} warranty: none confirmed yet (owner, 2026-12-02)`}</TodoNote>
                   </p>
                 )
               )}

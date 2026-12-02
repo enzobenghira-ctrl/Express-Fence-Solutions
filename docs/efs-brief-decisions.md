@@ -88,6 +88,13 @@ Build everything on top of `mail-from-info`. Phase work happens on branch `efs-o
   - The "How can we help?" cards stay as they are.
   - **Exception: the sticky mobile bar keeps all three.** "Get a Quote" is the solid primary button; Call and WhatsApp are compact icon buttons with short labels, so the bar reads as one main action plus two quick contacts. (The floating WhatsApp bubble is hidden on phones, so this bar is WhatsApp's only place there.)
 
+- **Trust facts and warranty** (2026-12-02):
+  - Trust strip: "Family-owned since 2023" and "10-year manufacturer warranty on WPC fences & pergolas". No license, insurance, COI or projects-completed claims anywhere.
+  - Manufacturer warranties: WPC fence boards and pergolas, 10-year limited, covering manufacturing defects when installed per the manufacturer's instructions under normal service conditions. WPC decking, 10 years on hollow and 15 years on solid flooring, under normal conditions and as designed. Cladding, gates and the other products have no warranty claim yet.
+  - Always say "manufacturer warranty". It covers manufacturing defects, not installation workmanship or aluminum components.
+  - Claims: "Contact EFS and we'll handle the claim with the manufacturer."
+  - **Never name the suppliers or manufacturers on the site**, in this repo, or in spec sheets we publish (strip their branding first).
+
 ## Parked
 
 - **Lead Google Sheet** (parked 2026-12-01):

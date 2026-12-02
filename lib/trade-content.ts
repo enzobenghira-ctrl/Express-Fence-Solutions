@@ -116,7 +116,7 @@ export const TRADE_FAQS: FAQItem[] = [
 ];
 
 export const INSTALLER_FAQS: FAQItem[] = [
-  { question: "Who can join the network?", answer: todo("installer requirements (license, insurance, experience)") },
+  { question: "Who can join the network?", answer: todo("installer requirements") },
   { question: "How are jobs assigned?", answer: todo("how referrals are assigned") },
   {
     question: "What kind of jobs are referred?",

@@ -4,6 +4,7 @@
 import type { FAQItem } from "@/components/funnel/FAQ";
 import { todo } from "@/lib/facts";
 import { SITE } from "@/lib/site-config";
+import { WARRANTY_FAQ_ANSWER } from "@/lib/warranty-content";
 
 export const BUILDER_BENEFITS = [
   { title: "Takeoff and package quote in 48–72 hours", text: "Send your plans and we'll return a takeoff and a package quote for the full outdoor scope." },
@@ -30,8 +31,7 @@ export const BUILDER_FAQS: FAQItem[] = [
     question: "Can you supply only, or supply and install?",
     answer: `Both. We can supply the full package for your own crews, or supply and install it with ours across ${SITE.serviceArea}.`,
   },
-  { question: "What warranty do you offer?", answer: todo("warranty length and terms") },
-  { question: "Can you provide insurance certificates?", answer: "Yes. Certificates of insurance (COI) are available on request." },
+  { question: "What warranty do you offer?", answer: WARRANTY_FAQ_ANSWER, link: { label: "Warranty details", href: "/warranty" } },
   {
     question: "What's your service area?",
     answer: `We install across ${SITE.serviceArea}. Outside that area, we can supply the product by arrangement.`,

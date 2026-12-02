@@ -6,16 +6,10 @@ Groups are ordered by impact on builder and homeowner conversions, highest first
 
 ## 1. Sitewide trust facts (homepage, /builders, /trade, /homeowners, every product page, /about)
 
-Today the trust strip under each hero shows only "Family-owned".
-
-- [ ] **Years in business.** Unlocks: "__ years in business" in the trust strip, and on /about.
-- [ ] **License number, and confirmation of insurance.** Unlocks: "Licensed & insured · Lic. #…" in the trust strip, and on /about.
-- [ ] **Warranty: years, coverage, exclusions, and how to claim.** Unlocks:
-  - "__-year warranty" in the trust strip
-  - the "Backed by a __-year warranty" link on every product page
-  - the warranty answer in the /builders, /homeowners and product FAQs
-  - the /warranty page, now unlisted, with its footer link
-- [ ] **Number of projects completed.** Unlocks: "__ projects completed" in the trust strip.
+- [x] **Year started: 2023** (received 2026-12-02). Shows "Family-owned since 2023" in the trust strip and on /about.
+- [x] **Manufacturer warranties** (received 2026-12-02) for WPC fence boards, pergolas and decking. Shows in the trust strip, on those three product pages, in the FAQs and on /warranty.
+- License, insurance and projects completed: dropped by the owner on 2026-12-02. Don't add them back.
+- [ ] **Warranty for cladding, gates and the other products,** if any. Unlocks: their warranty line, spec row and FAQ answer. Until then they make no warranty claim.
 
 ## 2. /builders (the main builder page)
 
@@ -69,7 +63,7 @@ Today the trust strip under each hero shows only "Family-owned".
 
   Unlocks: the aluminum product spec tables and color FAQ answers.
 - [ ] **Container pools:** sizes, what's included, how a pool pairs with fence, decking and pergola, timeline from order to swimming, finishes, upgrades, and site or permit requirements. Unlocks: the full container pool page, its spec table and its FAQs.
-- [ ] **Homepage "Quality you can check":** certifications or Florida Product Approval, and the manufacturer's name only if it can be published. Unlocks: that homepage section.
+- [ ] **Homepage "Quality you can check":** certifications or Florida Product Approval. Unlocks: that homepage section, which also shows the warranty. The manufacturer is never named (owner, 2026-12-02).
 - [ ] **Installation guide PDFs.** Unlocks: "Installation guide: Download PDF" on product pages.
 
 ## 6. /projects and /fence-installation-miami

@@ -5,6 +5,7 @@
 import { todo, type Fact } from "@/lib/facts";
 import type { SpecRow } from "@/components/funnel/SpecTable";
 import { getComposition } from "@/lib/composition-data";
+import { PRODUCT_WARRANTY } from "@/lib/warranty-content";
 
 export type ProductLine = "wpc" | "aluminum" | "pool";
 
@@ -42,10 +43,12 @@ const ALU_NO_ROT = { title: "Won't rot or rust", text: "Aluminum doesn't rot lik
 const ALU_LOW_UPKEEP = { title: "Low upkeep", text: "No sanding or staining — an occasional rinse keeps it clean." };
 
 const WARRANTY: SpecRow = { label: "Warranty", value: todo("warranty length and terms") };
+/** Spec-table warranty row: the confirmed manufacturer warranty, or a TODO for products without one. */
+const warrantyRow = (slug: string): SpecRow => (PRODUCT_WARRANTY[slug] ? { label: "Warranty", value: PRODUCT_WARRANTY[slug].short } : WARRANTY);
 
 /** Spec table rows. WPC products all show the blueprint's rows, filled in from the supplier spec sheet. */
 export function specRows({ slug, name, specs }: ProductData): SpecRow[] {
-  if (specs) return specs;
+  if (specs) return specs.map((r) => (r === WARRANTY ? warrantyRow(slug) : r));
   const t = (what: string): Fact => todo(`${name} ${what}`);
   const composition = getComposition(slug);
   return [
@@ -60,7 +63,7 @@ export function specRows({ slug, name, specs }: ProductData): SpecRow[] {
     },
     { label: "Post / support system", value: t("post or support system") },
     { label: "Pallet quantity", value: t("pallet quantity") },
-    WARRANTY,
+    warrantyRow(slug),
   ];
 }
 

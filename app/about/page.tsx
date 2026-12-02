@@ -16,11 +16,8 @@ export const metadata: Metadata = pageMeta({
   path: "/about",
 });
 
-// Brief §7 About: years in business, licensing and insurance, team names and roles — [TODO].
-const COMPANY_FACTS = [
-  todo("years in business"),
-  todo("license # and insurance (e.g. 'Licensed and insured — Lic. #…')"),
-];
+// Brief §7 About: team names and roles — [TODO]. Owner decision 2026-12-02: "Family-owned
+// since 2023" (in the hero); no license or insurance claims.
 const TEAM = [todo("team names and roles, e.g. 'Marcelo — co-owner'")];
 
 const body = { fontFamily: "var(--font-dm-sans)", fontSize: 16, lineHeight: 1.75, color: "var(--text-secondary)" } as const;
@@ -34,7 +31,7 @@ export default function AboutPage() {
         <Hero
           eyebrow="About us"
           title="A family business built around WPC"
-          subtitle="We supply premium WPC to contractors and design and install it for homeowners across South Florida."
+          subtitle="Family-owned since 2023. We supply premium WPC to contractors and design and install it for homeowners across South Florida."
         />
 
         <section className="efs-section" style={{ background: "var(--background)" }}>
@@ -64,13 +61,13 @@ export default function AboutPage() {
               </p>
             </div>
 
-            {visibleFacts([...COMPANY_FACTS, ...TEAM]).length > 0 && (
+            {visibleFacts(TEAM).length > 0 && (
               <div>
                 <h2 className="efs-h2" style={h2}>
-                  The company and the team
+                  The team
                 </h2>
                 <ul style={{ ...body, listStyle: "none", display: "grid", gap: 8 }}>
-                  {visibleFacts([...COMPANY_FACTS, ...TEAM]).map((f, i) => (
+                  {visibleFacts(TEAM).map((f, i) => (
                     <li key={i}>
                       <FactText value={f} />
                     </li>
