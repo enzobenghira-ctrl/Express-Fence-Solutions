@@ -23,10 +23,12 @@ interface Props {
   /** Link lists are built by SiteShell (server): gated pages removed, and no homeowner CTA on trade pages. */
   products: NavLink[];
   homeownerLinks: NavLink[];
+  /** Extra Company links, already filtered to ready pages by SiteShell (e.g. /builders, /warranty). */
+  companyExtra?: NavLink[];
   showSpecKit: boolean;
 }
 
-export default function Footer({ products, homeownerLinks, showSpecKit }: Props) {
+export default function Footer({ products, homeownerLinks, showSpecKit, companyExtra = [] }: Props) {
   return (
     <footer
       style={{
@@ -142,7 +144,7 @@ export default function Footer({ products, homeownerLinks, showSpecKit }: Props)
               Company
             </p>
             <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
-              {company.map(c => (
+              {[...company, ...companyExtra].map(c => (
                 <li key={c.label}>
                   <Link
                     href={c.href}

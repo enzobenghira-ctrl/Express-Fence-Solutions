@@ -7,6 +7,8 @@ import schedule from "@/content/container-schedule.json";
 import { isTodo } from "@/lib/facts";
 import { SPEC_KIT_FILES } from "@/lib/downloads";
 import { INSTALLER_FAQS } from "@/lib/trade-content";
+import { COMPARISON_READY } from "@/lib/wpc-comparison";
+import { WARRANTY_READY } from "@/lib/warranty-content";
 
 /** The Certified Installer program is ready once its terms (the installer FAQ answers) are all confirmed. */
 const INSTALLER_TERMS_READY = INSTALLER_FAQS.every((f) => !(Array.isArray(f.answer) ? f.answer : [f.answer]).some(isTodo));
@@ -18,9 +20,9 @@ const READY: Record<string, boolean> = {
   "/trade/spec-kit": SPEC_KIT_FILES.some((f) => f.href),
   "/trade/container-schedule": SCHEDULE_READY,
   "/trade/certified-installer": INSTALLER_TERMS_READY,
-  // Not built yet (brief Phase 4). Keeps the "Builders & Developers" nav link hidden until
-  // the page exists; remove this line when app/builders/page.tsx ships.
-  "/builders": false,
+  // Brief §7 pages whose content is all EFS-supplied: unlisted until it's filled in.
+  "/why-our-wpc": COMPARISON_READY,
+  "/warranty": WARRANTY_READY,
 };
 
 /** False for gated pages. Accepts hrefs with a query or hash. */

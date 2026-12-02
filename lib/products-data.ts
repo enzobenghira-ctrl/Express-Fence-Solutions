@@ -155,7 +155,7 @@ export const productsData: ProductData[] = [
       { src: "/images/decking-dark-grey-pond.webp", alt: "Dark grey WPC decking beside a pond" },
     ],
     installGuide: null,
-    inHomeGrid: true,
+    inHomeGrid: false,
   },
   {
     slug: "gates",
@@ -338,7 +338,7 @@ export const productsData: ProductData[] = [
       WARRANTY,
     ],
     installGuide: null,
-    inHomeGrid: false,
+    inHomeGrid: true,
   },
 ];
 

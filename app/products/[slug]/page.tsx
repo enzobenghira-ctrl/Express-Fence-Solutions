@@ -12,13 +12,34 @@ import SpecTable, { visibleRows } from "@/components/funnel/SpecTable";
 import MaterialComposition from "@/components/funnel/MaterialComposition";
 import WpcMaterialGuide from "@/components/funnel/WpcMaterialGuide";
 import { TodoNote } from "@/components/funnel/FactText";
-import { SHOW_TODOS } from "@/lib/facts";
+import { SHOW_TODOS, isVisible } from "@/lib/facts";
+import Link from "next/link";
+import FAQ from "@/components/funnel/FAQ";
+import FactText from "@/components/funnel/FactText";
+import { isPageReady } from "@/lib/content-readiness";
+import { productFaqs } from "@/lib/product-faqs";
+import { WARRANTY_YEARS } from "@/lib/warranty-content";
+import { todo } from "@/lib/facts";
 import ProductFunnelCTA from "@/components/funnel/ProductFunnelCTA";
 import ProductViewTracker from "@/components/funnel/ProductViewTracker";
 
 interface Props {
   params: { slug: string };
 }
+
+// Brief §7: one "Download spec sheet (PDF)" per product, in public/specs/ ([TODO: files]).
+// Set a product's path (e.g. "/specs/wpc-fencing.pdf") once its PDF is uploaded.
+const SPEC_SHEET: Record<string, string | null> = {};
+
+// Brief §7: the container pools page grows from one line to a full page — content waits on EFS.
+const POOL_SECTIONS = [
+  { title: "Sizes", body: todo("container pool sizes") },
+  { title: "What's included", body: todo("what a container pool package includes") },
+  { title: "Pairs with your fence and pergola", body: todo("how the pool pairs with WPC fence, decking and pergola") },
+  { title: "Timeline", body: todo("container pool timeline, from order to swimming") },
+];
+
+const linkStyle = { fontFamily: "var(--font-dm-sans)", fontSize: 15, fontWeight: 600, color: "var(--accent-text)" } as const;
 
 // /get-a-quote project type for each product, so "Get a Home Quote" arrives pre-selected.
 const QUOTE_TYPE: Record<string, string> = {
@@ -92,6 +113,31 @@ export default function ProductPage({ params }: Props) {
               {isWpc && <MaterialComposition productName={product.name} composition={composition} />}
               {composition && <WpcMaterialGuide productName={product.name} composition={composition} />}
               <SpecTable title="Specifications" caption={`${product.name} specifications`} rows={specRows(product)} />
+              {(SPEC_SHEET[product.slug] || SHOW_TODOS) && (
+                <p style={{ marginTop: 20 }}>
+                  {SPEC_SHEET[product.slug] ? (
+                    <a href={SPEC_SHEET[product.slug]!} download className="efs-btn efs-btn--secondary efs-btn--sm" style={{ background: "var(--white)" }}>
+                      Download spec sheet (PDF)
+                    </a>
+                  ) : (
+                    <TodoNote>{`spec sheet PDF for ${product.name} in public/specs/`}</TodoNote>
+                  )}
+                </p>
+              )}
+              {/* Brief §3: "Backed by a [N]-year warranty" where the warranty page exists. */}
+              {isPageReady("/warranty") && isVisible(WARRANTY_YEARS) ? (
+                <p style={{ ...linkStyle, marginTop: 16 }}>
+                  <Link href="/warranty" className="efs-link" style={linkStyle}>
+                    Backed by a <FactText value={WARRANTY_YEARS} />-year warranty →
+                  </Link>
+                </p>
+              ) : (
+                SHOW_TODOS && (
+                  <p style={{ marginTop: 16 }}>
+                    <TodoNote>"Backed by a [warranty years]-year warranty" link to /warranty (appears once the terms are in)</TodoNote>
+                  </p>
+                )
+              )}
               {(product.installGuide || SHOW_TODOS) && (
                 <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--text-secondary)", marginTop: 20 }}>
                   Installation guide:{" "}
@@ -106,6 +152,48 @@ export default function ProductPage({ params }: Props) {
               )}
             </div>
           </section>
+        )}
+
+        {product.slug === "container-pools" && (SHOW_TODOS || POOL_SECTIONS.some((s) => isVisible(s.body))) && (
+          <section className="efs-section" style={{ background: "var(--background)" }}>
+            <div style={{ maxWidth: 820, margin: "0 auto", display: "grid", gap: 28 }}>
+              {POOL_SECTIONS.filter((s) => isVisible(s.body)).map((s) => (
+                <div key={s.title}>
+                  <h2 className="efs-h2" style={{ fontSize: "clamp(26px, 3.5vw, 34px)", marginBottom: 8 }}>
+                    {s.title}
+                  </h2>
+                  <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, lineHeight: 1.7, color: "var(--text-secondary)" }}>
+                    <FactText value={s.body} />
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <FAQ eyebrow="Questions" title={`${product.name} FAQ`} items={productFaqs(product)} />
+
+        {/* Owner decision: benches stay off the nav; the WPC pages point to them instead of a /products index. */}
+        {((product.line === "wpc" && product.slug !== "benches") || isPageReady("/why-our-wpc")) && (
+          <p style={{ textAlign: "center", padding: "0 20px 40px", fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--text-secondary)" }}>
+            {product.line === "wpc" && product.slug !== "benches" && (
+              <>
+                Also available:{" "}
+                <Link href="/products/benches" className="efs-link" style={linkStyle}>
+                  WPC benches
+                </Link>
+              </>
+            )}
+            {/* Brief §7: /why-our-wpc is linked from every product page once it has content. */}
+            {isPageReady("/why-our-wpc") && (
+              <>
+                {product.line === "wpc" && product.slug !== "benches" && " · "}
+                <Link href="/why-our-wpc" className="efs-link" style={linkStyle}>
+                  How our WPC compares with other materials
+                </Link>
+              </>
+            )}
+          </p>
         )}
 
         <ProductFunnelCTA productName={product.name} quoteType={QUOTE_TYPE[product.slug]} />

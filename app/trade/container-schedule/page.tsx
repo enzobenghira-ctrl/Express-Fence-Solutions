@@ -32,7 +32,7 @@ export default function ContainerSchedulePage({ searchParams }: Props) {
           eyebrow="Container schedule"
           title="Reserve space on the next container"
           subtitle="In-stock items ship now. Larger orders ship on the next container — trade partners reserve pallets ahead of arrival."
-          primary={{ label: "Apply to reserve", href: FUNNEL_ENTRY.tradeApply }}
+          primary={{ label: "Open a trade account", href: FUNNEL_ENTRY.tradeApply }}
           aside={<ContainerScheduleCard />}
         />
 
@@ -42,7 +42,7 @@ export default function ContainerSchedulePage({ searchParams }: Props) {
               <span className="efs-eyebrow">Existing partners</span>
               <h2 className="efs-h2">Reserve pallets</h2>
               <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, color: "var(--text-secondary)", marginTop: 12 }}>
-                Not a partner yet? Apply first — reservations are confirmed for approved trade accounts.
+                Not a partner yet? Open a trade account first — reservations are confirmed for approved trade accounts.
               </p>
             </div>
             {sent ? (

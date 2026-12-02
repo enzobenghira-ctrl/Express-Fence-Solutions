@@ -1,6 +1,11 @@
+import FactText from "@/components/funnel/FactText";
+import { isVisible, type Fact } from "@/lib/facts";
+
 export interface ProcessStep {
   title: string;
   text?: string;
+  /** Duration or detail EFS still has to confirm: a {{TODO}} on previews, omitted in production until set. */
+  detail?: Fact;
 }
 
 interface Props {
@@ -54,6 +59,11 @@ export default function ProcessSteps({ id, eyebrow, title, steps, background = "
               {s.text && (
                 <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, lineHeight: 1.65, color: "var(--text-secondary)" }}>
                   {s.text}
+                </p>
+              )}
+              {s.detail !== undefined && isVisible(s.detail) && (
+                <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 600, lineHeight: 1.6, color: "var(--dark)", marginTop: 8 }}>
+                  <FactText value={s.detail} />
                 </p>
               )}
             </li>

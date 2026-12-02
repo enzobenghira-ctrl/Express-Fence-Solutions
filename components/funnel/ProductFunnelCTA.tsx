@@ -11,14 +11,15 @@ export default function ProductFunnelCTA({ productName, quoteType }: { productNa
           Ready for {productName}?
         </h2>
         <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "rgba(250,250,247,0.8)", marginBottom: 28 }}>
-          Homeowners: get a free quote. Contractors: trade pricing available — open an account.
+          Homeowners: get a free quote. Builders and contractors: tell us about your project or open a trade account.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
           <FunnelButton href={quoteType ? `${FUNNEL_ENTRY.homeQuote}?type=${quoteType}` : FUNNEL_ENTRY.homeQuote} funnel="home" variant="light">
             Get a Home Quote
           </FunnelButton>
-          <FunnelButton href={FUNNEL_ENTRY.tradeHub} funnel="trade" variant="outline-light">
-            Open a Trade Account
+          {/* Brief §7: the closing CTA keeps both paths — the homeowner quiz and /pro. */}
+          <FunnelButton href={FUNNEL_ENTRY.pro} funnel="trade" variant="outline-light">
+            For builders &amp; contractors
           </FunnelButton>
         </div>
         <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, color: "rgba(250,250,247,0.8)", marginTop: 24 }}>

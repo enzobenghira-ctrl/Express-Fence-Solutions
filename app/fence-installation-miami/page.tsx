@@ -8,15 +8,16 @@ import FenceMiamiOtherServices from "@/components/sections/FenceMiamiOtherServic
 import FenceMiamiServiceArea from "@/components/sections/FenceMiamiServiceArea";
 import FenceMiamiContactStrip from "@/components/sections/FenceMiamiContactStrip";
 import FenceMiamiBookingSection from "@/components/sections/FenceMiamiBookingSection";
+import FenceMiamiProjects from "@/components/sections/FenceMiamiProjects";
 import StickyBookCTA from "@/components/ui/StickyBookCTA";
 
 export const metadata: Metadata = {
-  title: "Fence Installation Miami | WPC Composite Fence Company — Express Fence Solutions",
+  title: "WPC Fence Installation in Miami | Express Fence Solutions",
   // Under 155 characters, no Okeechobee or absolute claims (brief §7).
   description:
     "WPC composite fence installation across Miami-Dade and Broward. No painting or sealing required. Family-owned, with a free in-home measurement.",
   openGraph: {
-    title: "Fence Installation Miami | WPC Composite Fence Company — Express Fence Solutions",
+    title: "WPC Fence Installation in Miami | Express Fence Solutions",
     description:
       "WPC composite fence installation across Miami-Dade and Broward. No painting or sealing required. Family-owned, with a free in-home measurement.",
     url: "https://expressfencesolutions.com/fence-installation-miami",
@@ -45,6 +46,7 @@ export default function FenceInstallationMiamiPage() {
         <FenceMiamiFinishes />
         <FenceMiamiOtherServices />
         <FenceMiamiServiceArea />
+        <FenceMiamiProjects />
         <Testimonials />
         <FenceMiamiContactStrip />
         <FenceMiamiBookingSection />

@@ -773,3 +773,31 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
   .efs-quiz-modal { padding: 0; align-items: flex-end; }
   .efs-quiz-modal-panel { max-height: 94vh; border-radius: 16px 16px 0 0; padding: 14px 12px calc(14px + env(safe-area-inset-bottom)); }
 }
+
+/* Phase 4 — /projects filter chips (components/funnel/ProjectFilterChips.tsx) */
+.efs-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
+.efs-chips button { font-family: var(--font-dm-sans), "DM Sans", sans-serif; font-size: 14px; font-weight: 600; padding: 9px 16px; min-height: 40px; border-radius: 100px; border: 1px solid var(--border-strong); background: var(--white); color: var(--dark); cursor: pointer; }
+.efs-chips button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-light); color: var(--accent-text); }
+.efs-proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.efs-proj-grid[data-filter="fences"] > article:not([data-cats~="fences"]),
+.efs-proj-grid[data-filter="gates"] > article:not([data-cats~="gates"]),
+.efs-proj-grid[data-filter="pergolas"] > article:not([data-cats~="pergolas"]),
+.efs-proj-grid[data-filter="cladding"] > article:not([data-cats~="cladding"]),
+.efs-proj-grid[data-filter="builder"] > article:not([data-cats~="builder"]) { display: none; }
+
+/* Phase 4 — Partners strip + case studies (components/funnel/PartnersStrip.tsx, CaseStudy.tsx) */
+.efs-partners { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 56px; }
+.efs-partners li { display: grid; justify-items: center; gap: 8px; }
+.efs-partners li p { font-family: var(--font-dm-sans), "DM Sans", sans-serif; font-size: 14px; color: var(--text-secondary); }
+.efs-partner { display: inline-flex; text-decoration: none; filter: grayscale(1); opacity: 0.75; transition: filter 0.2s, opacity 0.2s; }
+.efs-partner:hover, .efs-partner:focus-visible { filter: none; opacity: 1; }
+.efs-partner-mark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-dm-sans), "DM Sans", sans-serif; font-size: 20px; font-weight: 700; letter-spacing: 0.01em; color: var(--dark); }
+.efs-partner-mark em { font-family: var(--font-cormorant), serif; font-style: italic; font-weight: 500; font-size: 1.15em; }
+.efs-case-study { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: clamp(24px, 4vw, 36px); }
+.efs-case-study[data-featured] { border-color: var(--accent-border); }
+.efs-case-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 18px; }
+.efs-case-quote { margin-top: 20px; padding-left: 16px; border-left: 3px solid var(--accent); }
+.efs-case-quote p { font-family: var(--font-cormorant), serif; font-style: italic; font-size: 22px; line-height: 1.4; color: var(--dark); }
+.efs-case-quote cite { display: block; margin-top: 8px; font-family: var(--font-dm-sans), "DM Sans", sans-serif; font-size: 14px; font-style: normal; color: var(--text-secondary); }
+.efs-case-teaser { display: block; text-decoration: none; background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: clamp(22px, 4vw, 32px); transition: border-color 0.2s; }
+.efs-case-teaser:hover { border-color: var(--accent); }

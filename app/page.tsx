@@ -3,8 +3,10 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import SiteShell from "@/components/funnel/SiteShell";
 import Hero from "@/components/funnel/Hero";
-import TrustBar from "@/components/funnel/TrustBar";
 import TrustStrip from "@/components/funnel/TrustStrip";
+import PartnersStrip from "@/components/funnel/PartnersStrip";
+import { CaseStudyTeaser } from "@/components/funnel/CaseStudy";
+import { FEATURED_CASE_STUDY } from "@/content/partners";
 import FunnelSplit from "@/components/funnel/FunnelSplit";
 import FeatureGrid from "@/components/funnel/FeatureGrid";
 import SpecTable, { visibleRows } from "@/components/funnel/SpecTable";
@@ -27,6 +29,8 @@ export const metadata: Metadata = {
   alternates: { canonical: SITE.url },
 };
 
+const HOME_GRID = ["wpc-fencing", "wpc-pergolas", "wpc-cladding", "container-pools", "gates"];
+
 const QUALITY_PROOF = [
   { label: "Composition", value: todo("composition from the supplier spec sheet") },
   { label: "Warranty", value: todo("warranty length and terms") },
@@ -41,34 +45,35 @@ export default function Home() {
       <main>
         <Hero
           title="Premium WPC, built for Florida."
-          subtitle="Fencing, decking, cladding and pergola systems, supplied to contractors and installed for homeowners across South Florida."
+          subtitle="WPC fencing, pergolas, cladding and container pools for South Florida's builders, contractors and homeowners. Supplied, delivered and installed."
           image={{ src: "/images/fence-light-grey-decorative-patio.webp", alt: "Light grey WPC fence with a decorative laser-cut top panel around a patio lounge" }}
-          primary={{ label: "Open a Trade Account", href: FUNNEL_ENTRY.tradeHub, funnel: "trade" }}
-          secondary={{ label: "Get a Home Quote", href: FUNNEL_ENTRY.homeQuote, funnel: "home" }}
+          // Brief §7: three CTAs in audience order.
+          primary={{ label: "Builders & Developers", href: "/builders", funnel: "trade" }}
+          secondary={{ label: "Open a Trade Account", href: FUNNEL_ENTRY.tradeApply, funnel: "trade" }}
+          tertiary={{ label: "Get a Home Quote", href: FUNNEL_ENTRY.homeQuote, funnel: "home" }}
+          trustItems={["Trade pricing", "Container allocation", "Delivered to your job site"]}
         />
-        <TrustBar
-          items={["Trade pricing", "Container allocation program", todo("sample turnaround, e.g. samples in 48 hours"), todo("warranty, e.g. X-year warranty")]}
-        />
-        {/* Brief §3 trust strip. Phase 4 moves the bar above into the hero's bullets (§7), leaving this one under the hero. */}
+        {/* Brief §3 trust strip, under the hero. */}
         <TrustStrip />
 
         <FunnelSplit
           id="choose-your-path"
           eyebrow="Choose your path"
           title="How can we help?"
+          // Brief §7: Builders first, then Contractors, Architects & designers, Homeowners.
           paths={[
+            {
+              audience: "Builders & developers",
+              title: "One partner for the whole outdoor scope",
+              text: "Fencing, gates, pergolas, cladding and container pools, supplied and installed on your build schedule.",
+              cta: { label: "Send your plans", href: "/builders", funnel: "trade" },
+              featured: true,
+            },
             {
               audience: "Contractors",
               title: "Supply for your crews",
               text: "Trade pricing, samples and a reserved share of every container.",
               cta: { label: "Open a Trade Account", href: FUNNEL_ENTRY.tradeHub, funnel: "trade" },
-              featured: true,
-            },
-            {
-              audience: "Homeowners",
-              title: "Designed and installed for you",
-              text: "Fences, decks, pergolas and outdoor living, from a free consultation to the finished install.",
-              cta: { label: "Get a Home Quote", href: FUNNEL_ENTRY.homeQuote, funnel: "home" },
             },
             {
               audience: "Architects & designers",
@@ -79,18 +84,23 @@ export default function Home() {
                 ? { label: "Get the spec kit", href: "/trade/spec-kit", funnel: "trade" }
                 : { label: "Get spec support", href: FUNNEL_ENTRY.architect, funnel: "trade" },
             },
+            {
+              audience: "Homeowners",
+              title: "Designed and installed for you",
+              text: "Fences, gates, pergolas and outdoor living, from a free in-home measurement to the finished install.",
+              cta: { label: "Get a Home Quote", href: FUNNEL_ENTRY.homeQuote, funnel: "home" },
+            },
           ]}
         />
 
         <Products
-          products={productsData
-            .filter((p) => p.inHomeGrid)
+          // Brief §7: Container Pools takes WPC Decking's card (decking stays live at /products/wpc-decking).
+          products={HOME_GRID.map((slug) => productsData.find((p) => p.slug === slug)!)
             .map(({ slug, num, name, tagline, image, alt, bg, desc }) => ({ slug, num, name, tagline, image, alt, bg, desc }))}
           moreLinks={[
             { label: "Aluminum fences", href: "/products/aluminum-fences" },
             { label: "Aluminum gates", href: "/products/aluminum-gates" },
             { label: "Aluminum pergolas", href: "/products/aluminum-pergolas" },
-            { label: "Container pools", href: "/products/container-pools" },
             { label: "Outdoor living packages", href: "/projects#packages" },
           ].filter((l) => isPageReady(l.href))}
           showAluminumLink
@@ -129,6 +139,9 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Brief §7/§8: Partners strip above "Recent installs", plus the Blanco case-study teaser. */}
+        <PartnersStrip background="surface" />
+        <CaseStudyTeaser study={FEATURED_CASE_STUDY} />
         <ProjectGallery eyebrow="Real projects" title="Recent installs" />
         <div style={{ textAlign: "center", marginTop: -60, paddingBottom: 60 }}>
           <Link href="/projects" className="efs-link" style={{ fontFamily: "var(--font-dm-sans)", fontWeight: 600, color: "var(--accent-text)" }}>

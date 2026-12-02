@@ -24,7 +24,9 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE.url}/trade` },
 };
 
-const APPLY = { label: "Apply for a Trade Account", href: FUNNEL_ENTRY.tradeApply };
+// Brief §7: every "Apply" CTA becomes "Open a trade account" → the Pro form (contractor branch).
+const APPLY = { label: "Open a trade account", href: FUNNEL_ENTRY.tradeApply };
+const PRICING_PROMISE = "Pricing sheet within one business day of approval.";
 
 const cardStyle = {
   background: "var(--surface)",
@@ -49,6 +51,13 @@ export default function TradePage() {
           trustItems={["Trade pricing after approval", "Container allocation program", `Serving ${SITE.serviceAreaShort}`]}
         />
         <TrustStrip />
+        {/* Brief §7: who the program is for, with developers pointed to /builders. */}
+        <p style={{ ...bodyText, textAlign: "center", maxWidth: 720, margin: "32px auto 0", padding: "0 20px" }}>
+          For fence, pool and landscape contractors and general contractors. Developer or home builder?{" "}
+          <Link href="/builders" className="efs-link" style={{ color: "var(--accent-text)", fontWeight: 600 }}>
+            See our builder program →
+          </Link>
+        </p>
 
         {/* 2. Three reasons */}
         <section className="efs-section" style={{ background: "var(--background)" }}>
@@ -71,7 +80,7 @@ export default function TradePage() {
         </section>
 
         {/* 3. How it works */}
-        <ProcessSteps eyebrow="How it works" title="From application to monthly allocation" steps={TRADE_STEPS} />
+        <ProcessSteps eyebrow="How it works" title="From your account to monthly allocation" steps={TRADE_STEPS} />
 
         {/* 4. Pricing tiers */}
         <section id="tiers" className="efs-section" style={{ background: "var(--background)" }}>
@@ -183,8 +192,9 @@ export default function TradePage() {
             <h2 className="efs-h2" style={{ marginBottom: 16 }}>
               Ready to open a trade account?
             </h2>
-            <p style={{ ...bodyText, marginBottom: 28 }}>Three short steps. We&apos;ll follow up to set up your qualification call.</p>
+            <p style={{ ...bodyText, marginBottom: 28 }}>A few quick questions. We&apos;ll follow up to set up your account.</p>
             <FunnelButton href={APPLY.href}>{APPLY.label}</FunnelButton>
+            <p style={{ ...bodyText, fontSize: 14, marginTop: 14 }}>{PRICING_PROMISE}</p>
             <p style={{ ...bodyText, fontSize: 14, marginTop: 24 }}>
               Not ready yet?{" "}
               {isPageReady("/trade/spec-kit") && (

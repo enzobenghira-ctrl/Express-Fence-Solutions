@@ -12,8 +12,8 @@ const FUNNEL_BUTTON: Record<Funnel, { label: string; href: string }> = {
   trade: { label: "Get a Quote", href: FUNNEL_ENTRY.tradeApply },
 };
 
-export default function MobileCTABar({ funnel = "home" }: { funnel?: Funnel }) {
-  const cta = FUNNEL_BUTTON[funnel];
+export default function MobileCTABar({ funnel = "home", proHref }: { funnel?: Funnel; proHref?: string }) {
+  const cta = funnel === "trade" && proHref ? { ...FUNNEL_BUTTON.trade, href: proHref } : FUNNEL_BUTTON[funnel];
   return (
     <div
       style={{

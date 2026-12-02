@@ -1,0 +1,52 @@
+// Product-page FAQs (brief §7: 3–5 per product). Answers use only facts already on the site
+// or in the brief; anything EFS hasn't confirmed is a todo(...), shown on previews and left
+// out in production (the FAQ component drops unanswered questions).
+
+import type { FAQItem } from "@/components/funnel/FAQ";
+import { todo } from "@/lib/facts";
+import type { ProductData } from "@/lib/products-data";
+import { SITE } from "@/lib/site-config";
+
+export function productFaqs(p: ProductData): FAQItem[] {
+  const name = p.name.toLowerCase();
+  const price: FAQItem = {
+    question: `How much does ${name} cost?`,
+    answer:
+      "We don't publish prices: every project is different. Homeowners get a quote after a free in-home measurement; builders and contractors get a package quote from their plans or a trade price sheet after approval.",
+  };
+  const supplyInstall: FAQItem = {
+    question: "Do you install, or supply only?",
+    answer: `Both. We install across ${SITE.serviceArea}, and we supply the product to contractors and builders who install it themselves.`,
+  };
+  const warranty: FAQItem = { question: "Is there a warranty?", answer: todo(`${p.name} warranty length and terms`) };
+
+  if (p.line === "wpc") {
+    return [
+      price,
+      supplyInstall,
+      {
+        question: "How do I maintain it?",
+        answer: "No painting or sealing required. Low maintenance: an occasional rinse with a hose keeps it clean.",
+      },
+      { question: "What colors and finishes are available?", answer: todo(`${p.name} named colors and finishes`) },
+      warranty,
+    ];
+  }
+  if (p.line === "aluminum") {
+    return [
+      price,
+      supplyInstall,
+      { question: "How do I maintain it?", answer: "No sanding or staining — an occasional rinse keeps it clean." },
+      { question: "What colors are available?", answer: todo(`${p.name} powder-coat colors`) },
+      warranty,
+    ];
+  }
+  // Container pools
+  return [
+    price,
+    { question: "What sizes are available?", answer: todo("container pool sizes") },
+    { question: "What's included?", answer: todo("what a container pool package includes") },
+    { question: "How long does it take?", answer: todo("container pool timeline, from order to swimming") },
+    warranty,
+  ];
+}

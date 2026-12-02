@@ -9,7 +9,10 @@ import ProjectGallery from "@/components/funnel/ProjectGallery";
 import TestimonialBlock from "@/components/funnel/TestimonialBlock";
 import FAQ from "@/components/funnel/FAQ";
 import FunnelButton from "@/components/funnel/FunnelButton";
-import { HOME_FAQS, HOME_PROJECTS, HOME_STEPS, WHY_WPC_FLORIDA } from "@/lib/home-content";
+import FactText from "@/components/funnel/FactText";
+import { isPageReady } from "@/lib/content-readiness";
+import { isVisible } from "@/lib/facts";
+import { HOME_FAQS, HOME_PROJECTS, HOME_STEPS, PERMITS_LINE, WHY_WPC_FLORIDA } from "@/lib/home-content";
 import { FUNNEL_ENTRY, SITE } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -26,8 +29,8 @@ export default function HomeownersPage() {
       <main>
         <Hero
           eyebrow="For homeowners"
-          title="Premium WPC, built for Florida"
-          subtitle="Fences, gates, decks, pergolas and outdoor living — designed and installed for your home, with nothing to paint or seal afterward."
+          title="Your backyard, finished."
+          subtitle="WPC fences, gates, pergolas and outdoor living, designed and installed for South Florida homes. Free in-home measurement."
           image={{ src: "/images/fence-charcoal-white-frame.jpg", alt: "Charcoal WPC fence panels in a white aluminum frame" }}
           primary={QUOTE}
           trustItems={["Free in-home consultation", `Serving ${SITE.serviceAreaShort}`]}
@@ -58,7 +61,19 @@ export default function HomeownersPage() {
         </section>
 
         <ProcessSteps eyebrow="How it works" title="Consult, design, install" steps={HOME_STEPS} />
+        {isVisible(PERMITS_LINE) && (
+          <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 16, textAlign: "center", color: "var(--dark)", background: "var(--surface)", padding: "0 20px 56px", marginTop: -40 }}>
+            <FactText value={PERMITS_LINE} />
+          </p>
+        )}
         <FeatureGrid eyebrow="Why WPC for Florida" title="Made for heat, humidity and salt air" items={WHY_WPC_FLORIDA} background="background" />
+        {isPageReady("/why-our-wpc") && (
+          <p style={{ textAlign: "center", marginTop: -48, paddingBottom: 48 }}>
+            <Link href="/why-our-wpc" className="efs-link" style={{ fontFamily: "var(--font-dm-sans)", fontWeight: 600, color: "var(--accent-text)" }}>
+              How our WPC compares with other materials →
+            </Link>
+          </p>
+        )}
         <ProjectGallery />
         <TestimonialBlock audience="home" eyebrow="Google reviews" title="What homeowners say" />
         <FAQ eyebrow="Questions" items={HOME_FAQS} />

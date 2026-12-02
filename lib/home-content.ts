@@ -5,11 +5,27 @@ import type { FAQItem } from "@/components/funnel/FAQ";
 import { todo, type Fact } from "@/lib/facts";
 import { SITE } from "@/lib/site-config";
 
-export const HOME_STEPS = [
-  { title: "Consult", text: "We bring real WPC samples, measure your property and talk through what you want." },
-  { title: "Design", text: "We lay out the project and send you a detailed proposal." },
-  { title: "Install", text: "We build it — with no painting or sealing required afterward." },
+// Brief §7 Homeowners: duration and detail per step — [TODO: EFS to confirm].
+export const HOME_STEPS: { title: string; text: string; detail?: Fact }[] = [
+  {
+    title: "Consult",
+    text: "We bring real WPC samples, measure your property and talk through what you want.",
+    detail: todo("confirm: measurement visit, about 1 hour"),
+  },
+  {
+    title: "Design",
+    text: "We lay out the project and send you an itemized proposal.",
+    detail: todo("proposal turnaround, e.g. within N days"),
+  },
+  {
+    title: "Install",
+    text: "We build it — with no painting or sealing required afterward.",
+    detail: todo("install lead time and deposit structure"),
+  },
 ];
+
+/** Brief §7: "We handle permits and HOA approval paperwork." [TODO: confirm] */
+export const PERMITS_LINE: Fact = todo("confirm: We handle permits and HOA approval paperwork.");
 
 // Defensible claims only (brief §3): "No painting or sealing required", "Resists rot,
 // warping and splintering", "Low maintenance: an occasional rinse".
@@ -35,6 +51,9 @@ export const HOME_FAQS: FAQItem[] = [
   },
   { question: "How long does installation take?", answer: todo("typical installation times") },
   { question: "Is there a warranty?", answer: todo("warranty length and terms") },
+  { question: "Do you handle permits?", answer: todo("permits: who pulls them, and what it costs the homeowner") },
+  { question: "Can you help with HOA approval?", answer: todo("HOA approval: what EFS provides (drawings, specs, paperwork)") },
+  { question: "Do you offer financing?", answer: todo("financing — only if offered; otherwise remove this question") },
   {
     question: "Is WPC really low maintenance?",
     answer: "Yes. No painting or sealing required. Low maintenance: an occasional rinse with a hose keeps it clean.",

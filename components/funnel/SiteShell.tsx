@@ -20,6 +20,8 @@ interface Props {
    * "trade" so they never show a homeowner CTA. "none" for pages with their own bar.
    */
   mobileBar?: "home" | "trade" | "none";
+  /** Trade pages: where the mobile bar's "Get a Quote" goes (default /pro?role=contractor; /builders uses the developer role). */
+  proHref?: string;
 }
 
 const HOMEOWNER_LINKS: NavLink[] = [
@@ -37,13 +39,19 @@ const productNav = PRODUCT_NAV.filter((l) => isPageReady(l.href));
 const footerProducts = productNav;
 const mainNav = MAIN_NAV.filter((l) => isPageReady(l.href));
 const homeownerLinks = HOMEOWNER_LINKS.filter((l) => isPageReady(l.href));
+// Brief §7: /warranty is linked from the footer (and /why-our-wpc alongside it) once each has content.
+const companyExtra: NavLink[] = [
+  { label: "Builders & Developers", href: "/builders" },
+  { label: "Why Our WPC", href: "/why-our-wpc" },
+  { label: "Warranty", href: "/warranty" },
+].filter((l) => isPageReady(l.href));
 
 // Without the banner, the fixed header is only the main nav, so pages offset by less.
 // --header-h is recomputed here because a var() inside :root's calc is resolved at :root.
 const NO_BANNER_VARS = { display: "contents", "--topbar-h": "0px", "--header-h": "var(--nav-h)" } as CSSProperties;
 
 /** Chrome for shared pages: top bar + nav, footer, WhatsApp, sticky mobile bar. Pages render their own <main>. */
-export default function SiteShell({ children, transparentHeader = false, contractorBanner = true, mobileBar = "home" }: Props) {
+export default function SiteShell({ children, transparentHeader = false, contractorBanner = true, mobileBar = "home", proHref }: Props) {
   const content = (
     <>
       <SiteHeader transparent={transparentHeader} productNav={productNav} mainNav={mainNav} contractorBanner={contractorBanner} />
@@ -53,9 +61,10 @@ export default function SiteShell({ children, transparentHeader = false, contrac
         // Trade pages never show the homeowner quote CTA.
         homeownerLinks={mobileBar === "trade" ? homeownerLinks.filter((l) => l.href !== "/get-a-quote") : homeownerLinks}
         showSpecKit={isPageReady("/trade/spec-kit")}
+        companyExtra={companyExtra}
       />
       <WhatsAppButton />
-      {mobileBar !== "none" && <MobileCTABar funnel={mobileBar} />}
+      {mobileBar !== "none" && <MobileCTABar funnel={mobileBar} proHref={proHref} />}
       <div className="mobile-bar-spacer" aria-hidden />
     </>
   );

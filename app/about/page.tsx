@@ -4,7 +4,9 @@ import Hero from "@/components/funnel/Hero";
 import FunnelSplit from "@/components/funnel/FunnelSplit";
 import PhoneLink from "@/components/funnel/PhoneLink";
 import { TodoNote } from "@/components/funnel/FactText";
-import { SHOW_TODOS } from "@/lib/facts";
+import { SHOW_TODOS, todo, visibleFacts } from "@/lib/facts";
+import FactText from "@/components/funnel/FactText";
+import PartnersStrip from "@/components/funnel/PartnersStrip";
 import { FUNNEL_ENTRY, SITE } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -12,6 +14,13 @@ export const metadata: Metadata = {
   description: `Express Fence Solutions is a family-owned WPC supplier and installer serving ${SITE.serviceArea}.`,
   alternates: { canonical: `${SITE.url}/about` },
 };
+
+// Brief §7 About: years in business, licensing and insurance, team names and roles — [TODO].
+const COMPANY_FACTS = [
+  todo("years in business"),
+  todo("license # and insurance (e.g. 'Licensed and insured — Lic. #…')"),
+];
+const TEAM = [todo("team names and roles, e.g. 'Marcelo — co-owner'")];
 
 const body = { fontFamily: "var(--font-dm-sans)", fontSize: 16, lineHeight: 1.75, color: "var(--text-secondary)" } as const;
 const h2 = { fontSize: "clamp(30px, 4vw, 42px)", marginBottom: 16 } as const;
@@ -54,6 +63,21 @@ export default function AboutPage() {
               </p>
             </div>
 
+            {visibleFacts([...COMPANY_FACTS, ...TEAM]).length > 0 && (
+              <div>
+                <h2 className="efs-h2" style={h2}>
+                  The company and the team
+                </h2>
+                <ul style={{ ...body, listStyle: "none", display: "grid", gap: 8 }}>
+                  {visibleFacts([...COMPANY_FACTS, ...TEAM]).map((f, i) => (
+                    <li key={i}>
+                      <FactText value={f} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             <div>
               <h2 className="efs-h2" style={h2}>
                 Stock you can count on
@@ -63,10 +87,18 @@ export default function AboutPage() {
           </div>
         </section>
 
+        <PartnersStrip background="surface" />
+
         <FunnelSplit
           eyebrow="Work with us"
           title="Where would you like to start?"
           paths={[
+            {
+              audience: "Builders & developers",
+              title: "Send your plans",
+              text: "One partner for the whole outdoor scope, on your build schedule.",
+              cta: { label: "Send your plans", href: "/builders", funnel: "trade" },
+            },
             {
               audience: "Homeowners",
               title: "Plan your project",

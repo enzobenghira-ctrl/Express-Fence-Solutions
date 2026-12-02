@@ -6,7 +6,9 @@ import Hero from "@/components/funnel/Hero";
 import HashRedirect from "@/components/forms/HashRedirect";
 import FunnelImage from "@/components/funnel/FunnelImage";
 import FactText, { TodoNote } from "@/components/funnel/FactText";
-import { SHOW_TODOS, isTodo, isVisible } from "@/lib/facts";
+import { SHOW_TODOS, isVisible } from "@/lib/facts";
+import ProjectFilterChips, { type Chip } from "@/components/funnel/ProjectFilterChips";
+import { REAL_INSTALL_PHOTOS } from "@/lib/images";
 import FunnelLink from "@/components/funnel/FunnelLink";
 import { PROJECTS } from "@/lib/projects-data";
 import { PACKAGE_COMPONENTS, PACKAGES } from "@/content/packages";
@@ -37,6 +39,20 @@ const QUIZ_PRODUCT: Record<string, string> = {
   "WPC Pergola": "pergola",
   "WPC Pergola and Deck": "pergola",
 };
+// Brief §7 chips; a category with no projects yet is left out until it has one.
+const CHIP_LABELS: Chip[] = [
+  { id: "fences", label: "Fences" },
+  { id: "gates", label: "Gates" },
+  { id: "pergolas", label: "Pergolas" },
+  { id: "cladding", label: "Cladding" },
+  { id: "builder", label: "Builder projects" },
+];
+const CHIPS: Chip[] = [{ id: "all", label: "All" }, ...CHIP_LABELS.filter((c) => PROJECTS.some((p) => p.categories.includes(c.id as never)))];
+
+// Brief §7: package cards show an image only when it's a real install photo (today: Private
+// Oasis); the others are text-only until EFS supplies real photos.
+const REAL_SRCS = new Set(REAL_INSTALL_PHOTOS.map((p) => p.src));
+
 const quoteHref = (product: string) => (QUIZ_PRODUCT[product] ? `${FUNNEL_ENTRY.homeQuote}?product=${QUIZ_PRODUCT[product]}` : FUNNEL_ENTRY.homeQuote);
 
 const unavailableParts = (slug: string) =>
@@ -61,30 +77,36 @@ export default function ProjectsPage() {
             <span className="efs-eyebrow">Recent projects</span>
             <h2 className="efs-h2">Recent installs</h2>
           </div>
-          <div className="efs-container" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 24 }}>
+          <div className="efs-container">
+            <ProjectFilterChips chips={CHIPS} gridId="project-grid" />
+          </div>
+          <div id="project-grid" data-filter="all" className="efs-container efs-proj-grid">
             {PROJECTS.map((p) => (
-              <article key={p.photo.src} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 14, overflow: "hidden" }}>
+              <article key={p.photo.src} data-cats={p.categories.join(" ")} style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 14, overflow: "hidden" }}>
                 <div style={{ position: "relative", aspectRatio: "4 / 3" }}>
                   <FunnelImage src={p.photo.src} alt={p.photo.alt} fill sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: "cover" }} />
                 </div>
                 <div style={{ padding: "22px 22px 24px", display: "grid", gap: 8 }}>
-                  {(p.tag || SHOW_TODOS) && (
+                  {p.builder ? (
                     <span className="efs-eyebrow" style={{ marginBottom: 0 }}>
-                      {p.tag ?? <TodoNote>Residential or Trade</TodoNote>}
+                      Builder project · {p.builder}
                     </span>
+                  ) : (
+                    (p.tag || SHOW_TODOS) && (
+                      <span className="efs-eyebrow" style={{ marginBottom: 0 }}>
+                        {p.tag ?? <TodoNote>Residential, Trade or Builder project (and builder name, if permitted)</TodoNote>}
+                      </span>
+                    )
                   )}
-                  {/* Until the owner names a project, its product is the heading. */}
+                  {/* Brief §7 caption: "City · scope". The city waits on EFS, so production shows the scope alone. */}
                   <h2 style={{ fontFamily: "var(--font-dm-sans)", fontSize: 18, fontWeight: 700, color: "var(--dark)" }}>
-                    {isTodo(p.title) && !SHOW_TODOS ? p.product : <FactText value={p.title} />}
+                    {isVisible(p.city) && (
+                      <>
+                        <FactText value={p.city} /> ·{" "}
+                      </>
+                    )}
+                    {p.product}
                   </h2>
-                  {(SHOW_TODOS || !isTodo(p.title)) && (
-                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, color: "var(--text-secondary)" }}>{p.product}</p>
-                  )}
-                  {isVisible(p.location) && (
-                    <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 14, color: "var(--text-secondary)" }}>
-                      <FactText value={p.location} />
-                    </p>
-                  )}
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px", marginTop: 6 }}>
                     {p.tag !== "Trade" && (
                       <FunnelLink href={quoteHref(p.product)} funnel="home" style={linkStyle}>
@@ -115,9 +137,11 @@ export default function ProjectsPage() {
             <div className="efs-pkg-grid">
               {VISIBLE_PACKAGES.map((p) => (
                 <article key={p.slug} className="efs-pkg-card">
-                  <div style={{ position: "relative", aspectRatio: "4 / 3" }}>
-                    <FunnelImage src={p.image.src} alt={p.image.alt} fill sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: "cover" }} />
-                  </div>
+                  {REAL_SRCS.has(p.image.src) && (
+                    <div style={{ position: "relative", aspectRatio: "4 / 3" }}>
+                      <FunnelImage src={p.image.src} alt={p.image.alt} fill sizes="(max-width: 768px) 100vw, 33vw" style={{ objectFit: "cover" }} />
+                    </div>
+                  )}
                   <div style={{ padding: "22px 22px 24px", display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
                     <h3 style={{ fontFamily: "var(--font-cormorant)", fontStyle: "italic", fontWeight: 400, fontSize: 30, lineHeight: 1.1, color: "var(--dark)" }}>
                       {p.name}

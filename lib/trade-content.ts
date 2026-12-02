@@ -20,9 +20,9 @@ export const TRADE_REASONS = [
 ];
 
 export const TRADE_STEPS = [
-  { title: "Apply", text: "A short three-step application." },
+  { title: "Open an account", text: "A few quick questions about your business." },
   { title: "Samples", text: "We bring samples to your office or job site." },
-  { title: "Trial order", text: "Place a first order and put the product to work on a real job." },
+  { title: "First project order", text: "Place a first order and put the product to work on a real job." },
   { title: "Monthly allocation", text: "Reserve your share of every container at your tier's pricing." },
 ];
 
