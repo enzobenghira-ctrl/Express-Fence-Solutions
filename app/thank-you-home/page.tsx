@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import FunnelShell from "@/components/funnel/FunnelShell";
 import HomeNextStep from "@/components/funnel/HomeNextStep";
 import LastLeadDeliveryNotice from "@/components/funnel/DeliveryFallbackNotice";
@@ -10,10 +11,12 @@ import { HOME_SCREENS, isHomeScreen } from "@/lib/forms/final-screens";
 import { OWNER_VIDEO_URL } from "@/lib/home-content";
 import { SITE } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Request received | Express Fence Solutions",
+export const metadata: Metadata = pageMeta({
+  title: "Your Next Step | Express Fence Solutions",
+  description: "Thanks for telling us about your project. Here's your next step with Express Fence Solutions.",
+  path: "/thank-you-home",
   robots: { index: false, follow: false },
-};
+});
 
 interface Props {
   searchParams: { screen?: string };

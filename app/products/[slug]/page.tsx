@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { getProductBySlug, productsData, specRows, type ProductLine } from "@/lib/products-data";
 import { getComposition } from "@/lib/composition-data";
 import { SITE } from "@/lib/site-config";
@@ -67,12 +68,13 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props): Metadata {
   const product = getProductBySlug(params.slug);
   if (!product) return {};
-  return {
-    title: `${product.name} — Supply & Installation in South Florida | Express Fence Solutions`,
+  // Brief §9: ≤ 60-character title, ≤ 155-character description, og/twitter from this page.
+  return pageMeta({
+    title: `${product.name} in South Florida | Express Fence Solutions`,
     description: `${product.desc} Installed for homeowners and supplied to contractors across ${SITE.serviceAreaShort}.`,
-    alternates: { canonical: `${SITE.url}/products/${product.slug}` },
-    openGraph: { title: `${product.name} | Express Fence Solutions`, description: product.desc, images: [{ url: product.heroImage }] },
-  };
+    path: `/products/${product.slug}`,
+    image: { url: product.heroImage, alt: product.heroAlt ?? product.alt },
+  });
 }
 
 export default function ProductPage({ params }: Props) {
@@ -100,7 +102,7 @@ export default function ProductPage({ params }: Props) {
           eyebrow={product.tagline}
           title={product.name}
           subtitle={product.overview.join(" ")}
-          image={{ src: product.heroImage, alt: product.alt }}
+          image={{ src: product.heroImage, alt: product.heroAlt ?? product.alt }}
         />
         <TrustStrip />
         <FeatureGrid eyebrow="Why homeowners choose it" title={`The benefits of ${product.name}`} items={product.benefits} background="background" />

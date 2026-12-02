@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import SiteShell from "@/components/funnel/SiteShell";
 import Hero from "@/components/funnel/Hero";
@@ -15,11 +16,12 @@ import { isVisible } from "@/lib/facts";
 import { HOME_FAQS, HOME_PROJECTS, HOME_STEPS, PERMITS_LINE, WHY_WPC_FLORIDA } from "@/lib/home-content";
 import { FUNNEL_ENTRY, SITE } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "WPC Fences, Decks & Pergolas for Your Home | Express Fence Solutions",
-  description: `Premium WPC fences, gates, decks, pergolas and outdoor living — designed and installed for homeowners across ${SITE.serviceAreaShort}. Free consultation.`,
-  alternates: { canonical: `${SITE.url}/homeowners` },
-};
+export const metadata: Metadata = pageMeta({
+  title: "WPC Fences & Pergolas for Homes | Express Fence Solutions",
+  description: "WPC fences, gates, pergolas and outdoor living, designed and installed for South Florida homes. Free in-home measurement.",
+  path: "/homeowners",
+  image: { url: "/images/fence-charcoal-white-frame.jpg", alt: "Charcoal WPC fence panels in a white aluminum frame" },
+});
 
 const QUOTE = { label: "Get a Home Quote", href: FUNNEL_ENTRY.homeQuote, funnel: "home" as const };
 

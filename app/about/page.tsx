@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import SiteShell from "@/components/funnel/SiteShell";
 import Hero from "@/components/funnel/Hero";
 import FunnelSplit from "@/components/funnel/FunnelSplit";
@@ -9,11 +10,11 @@ import FactText from "@/components/funnel/FactText";
 import PartnersStrip from "@/components/funnel/PartnersStrip";
 import { FUNNEL_ENTRY, SITE } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "About Us — Family-Owned WPC Supplier & Installer | Express Fence Solutions",
-  description: `Express Fence Solutions is a family-owned WPC supplier and installer serving ${SITE.serviceArea}.`,
-  alternates: { canonical: `${SITE.url}/about` },
-};
+export const metadata: Metadata = pageMeta({
+  title: "About Our Family Business | Express Fence Solutions",
+  description: "Express Fence Solutions is a family-owned WPC supplier and installer serving Miami-Dade, Broward, Palm Beach, Martin, St. Lucie and Okeechobee counties.",
+  path: "/about",
+});
 
 // Brief §7 About: years in business, licensing and insurance, team names and roles — [TODO].
 const COMPANY_FACTS = [

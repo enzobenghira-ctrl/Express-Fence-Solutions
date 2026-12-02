@@ -100,7 +100,7 @@ export default function Products({ products, moreLinks, showAluminumLink }: Prop
               marginBottom: 24,
             }}
           >
-            Five WPC product lines — Wood Plastic Composite looks like real wood, without the warping, rot or repainting.
+            WPC fencing, pergolas, cladding and gates, plus container pools. Wood plastic composite looks like real wood, resists warping and rot, and needs no repainting.
           </p>
           {showAluminumLink && (
           <Link

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import SiteShell from "@/components/funnel/SiteShell";
 import Hero from "@/components/funnel/Hero";
 import ProcessSteps from "@/components/funnel/ProcessSteps";
@@ -8,13 +9,12 @@ import { FUNNEL_ENTRY, SITE } from "@/lib/site-config";
 import { INSTALLER_FAQS } from "@/lib/trade-content";
 import { robotsFor } from "@/lib/content-readiness";
 
-export const metadata: Metadata = {
-  title: "Certified Installer Network — Get Homeowner WPC Jobs | Express Fence Solutions",
-  description: `Join our Certified Installer Network: we refer homeowner WPC fence, deck and pergola jobs to installers across ${SITE.serviceAreaShort}.`,
-  alternates: { canonical: `${SITE.url}/trade/certified-installer` },
-  // Unlisted + noindex until the program terms are confirmed (lib/content-readiness.ts).
+export const metadata: Metadata = pageMeta({
+  title: "Certified Installer Network | Express Fence Solutions",
+  description: "Join our Certified Installer Network: we refer homeowner WPC fence, deck and pergola jobs to installers across South Florida.",
+  path: "/trade/certified-installer",
   robots: robotsFor("/trade/certified-installer"),
-};
+});
 
 // Decisions file: /trade/apply?installer=1 → /pro?role=contractor.
 const APPLY_HREF = FUNNEL_ENTRY.tradeApply;
@@ -27,7 +27,7 @@ export default function CertifiedInstallerPage() {
           eyebrow="Certified Installer Network"
           title="We send you homeowner jobs"
           subtitle="Homeowner projects we don't install ourselves go to certified installers in our network. You do the install; we supply the WPC material."
-          image={{ src: "/images/gate-wood-black-miami.jpg", alt: "WPC gate installed on a South Florida home" }}
+          image={{ src: "/images/gate-wood-black-miami.jpg", alt: "Teak-look WPC gate in a black aluminum frame" }}
           primary={{ label: "Apply as an installer", href: APPLY_HREF }}
         />
         <ProcessSteps

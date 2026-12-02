@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import SiteShell from "@/components/funnel/SiteShell";
 import Hero from "@/components/funnel/Hero";
 import FactText from "@/components/funnel/FactText";
@@ -7,12 +8,12 @@ import { robotsFor } from "@/lib/content-readiness";
 import { FUNNEL_ENTRY, SITE } from "@/lib/site-config";
 import { COMPARISON, CRITERIA, MATERIALS } from "@/lib/wpc-comparison";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Why Our WPC | Express Fence Solutions",
   description: "How EFS WPC compares with standard composite, vinyl/PVC, wood and aluminum in South Florida's heat, humidity and salt air.",
-  alternates: { canonical: `${SITE.url}/why-our-wpc` },
+  path: "/why-our-wpc",
   robots: robotsFor("/why-our-wpc"),
-};
+});
 
 const cellStyle = { padding: "12px 14px", borderBottom: "1px solid var(--border)", fontFamily: "var(--font-dm-sans)", fontSize: 14, verticalAlign: "top" } as const;
 

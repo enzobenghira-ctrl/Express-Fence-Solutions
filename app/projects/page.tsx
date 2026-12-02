@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { Check } from "lucide-react";
 import SiteShell from "@/components/funnel/SiteShell";
 import SectionTabs from "@/components/funnel/SectionTabs";
@@ -15,11 +16,11 @@ import { PACKAGE_COMPONENTS, PACKAGES } from "@/content/packages";
 import { VISIBLE_PACKAGES, packageIsAvailable } from "@/lib/forms/package";
 import { FUNNEL_ENTRY, SITE } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Projects & Outdoor Living Packages | Express Fence Solutions",
-  description: `Real WPC fence, gate, deck and pergola projects across ${SITE.serviceAreaShort}, plus outdoor living packages you can design your own way.`,
-  alternates: { canonical: `${SITE.url}/projects` },
-};
+  description: "Real WPC fence, gate, deck and pergola projects across South Florida, plus outdoor living packages to start your own project from.",
+  path: "/projects",
+});
 
 const linkStyle = { fontFamily: "var(--font-dm-sans)", fontSize: 14, fontWeight: 600, color: "var(--accent-text)" } as const;
 const bodyText = { fontFamily: "var(--font-dm-sans)", fontSize: 15, lineHeight: 1.6, color: "var(--text-secondary)" } as const;

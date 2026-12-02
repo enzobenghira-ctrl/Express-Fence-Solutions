@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import SiteShell from "@/components/funnel/SiteShell";
 import Testimonials from "@/components/sections/Testimonials";
 import FenceMiamiHero from "@/components/sections/FenceMiamiHero";
@@ -11,31 +12,12 @@ import FenceMiamiBookingSection from "@/components/sections/FenceMiamiBookingSec
 import FenceMiamiProjects from "@/components/sections/FenceMiamiProjects";
 import StickyBookCTA from "@/components/ui/StickyBookCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "WPC Fence Installation in Miami | Express Fence Solutions",
-  // Under 155 characters, no Okeechobee or absolute claims (brief §7).
-  description:
-    "WPC composite fence installation across Miami-Dade and Broward. No painting or sealing required. Family-owned, with a free in-home measurement.",
-  openGraph: {
-    title: "WPC Fence Installation in Miami | Express Fence Solutions",
-    description:
-      "WPC composite fence installation across Miami-Dade and Broward. No painting or sealing required. Family-owned, with a free in-home measurement.",
-    url: "https://expressfencesolutions.com/fence-installation-miami",
-    siteName: "Express Fence Solutions",
-    images: [
-      {
-        url: "/images/fence-waterway-turf.jpg",
-        width: 1200,
-        height: 900,
-        alt: "dark grey WPC composite fence installation in a Miami waterfront backyard",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  alternates: { canonical: "https://expressfencesolutions.com/fence-installation-miami" },
-  robots: { index: true, follow: true },
-};
+  description: "WPC composite fence installation across Miami-Dade and Broward. No painting or sealing required. Family-owned, with a free in-home measurement.",
+  path: "/fence-installation-miami",
+  image: { url: "/images/fence-waterway-turf.jpg", alt: "Dark grey WPC composite fence in a South Florida waterfront backyard" },
+});
 
 export default function FenceInstallationMiamiPage() {
   return (

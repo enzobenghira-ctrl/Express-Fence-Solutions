@@ -21,6 +21,8 @@ export interface ProductData {
   bg: string;
   desc: string;
   heroImage: string;
+  /** Alt for heroImage when it's a different photo from `image` (falls back to `alt`). */
+  heroAlt?: string;
   overview: string[];
   benefits: { title: string; text: string }[];
   gallery: { src: string; alt: string }[];
@@ -72,10 +74,11 @@ export const productsData: ProductData[] = [
     image: "/images/fence-waterway-turf.jpg",
     alt: "Charcoal WPC privacy fence along a South Florida waterway",
     bg: "linear-gradient(135deg, #D4CFC0 0%, #BDB8A8 100%)",
-    desc: "Looks like wood — without the warping, rot or repainting.",
+    desc: "Looks like wood, resists warping and rot, and needs no repainting.",
     heroImage: "/images/fence-teak-long-hero.webp",
+    heroAlt: "Teak-brown WPC privacy fence around an outdoor bathtub in a tropical garden",
     overview: [
-      "WPC (wood plastic composite) fencing gives you the warm look of a wood fence without the upkeep. There's nothing to sand, stain or repaint.",
+      "WPC (wood plastic composite) fencing gives you the warm look of a wood fence with low upkeep: nothing to sand, stain or repaint.",
       "It's a strong fit for Florida yards, pool areas and waterfront homes, where wood fences weather quickly.",
     ],
     benefits: [NO_UPKEEP, NO_ROT, FLORIDA, { title: "Matching gates", text: "Pair it with a WPC gate in the same finish." }],
@@ -98,6 +101,7 @@ export const productsData: ProductData[] = [
     bg: "linear-gradient(135deg, #C8C2A8 0%, #B8B298 100%)",
     desc: "Shade and structure for your outdoor space — with nothing to seal or paint.",
     heroImage: "/images/pergola-key-west.jpeg",
+    heroAlt: "Wood-look WPC pergola over a waterfront paver patio with turf",
     overview: [
       "A WPC pergola turns a patio, deck or pool area into a shaded outdoor room.",
       "Like all our WPC products, it keeps its wood look without sealing, staining or repainting.",
@@ -120,7 +124,7 @@ export const productsData: ProductData[] = [
     image: "/images/wall-slat-interior.webp",
     alt: "WPC slat wall cladding",
     bg: "linear-gradient(135deg, #D8D0BC 0%, #C4BAA4 100%)",
-    desc: "A wood-slat look for exterior and interior walls — without the upkeep.",
+    desc: "A wood-slat look for exterior and interior walls, with low upkeep.",
     heroImage: "/images/wall-slat-interior.webp",
     overview: [
       "WPC cladding adds a warm wood-slat finish to facades, garden walls, outdoor kitchens and feature walls inside.",
@@ -145,6 +149,7 @@ export const productsData: ProductData[] = [
     bg: "linear-gradient(135deg, #C4C0B0 0%, #B0AC9C 100%)",
     desc: "A wood-look deck that stays good-looking — no sealing, no sanding.",
     heroImage: "/images/decking-dark-grey-hero.webp",
+    heroAlt: "Dark grey WPC decking beside a swimming pool",
     overview: [
       "WPC decking gives you the look of wood underfoot for decks, pool surrounds and walkways.",
       "There's no annual sealing or sanding, and no splinters for bare feet.",
@@ -168,6 +173,7 @@ export const productsData: ProductData[] = [
     bg: "linear-gradient(135deg, #CCB898 0%, #B8A080 100%)",
     desc: "Pedestrian and driveway gates to match your WPC fence.",
     heroImage: "/images/gate-dark-grey-sliding-hero.webp",
+    heroAlt: "Charcoal WPC fence and pedestrian gate in a white aluminum frame",
     overview: [
       "WPC gates pair a framed structure with WPC boards, so your entry matches your fence.",
       "Pedestrian and driveway gates are made to fit your opening.",
@@ -190,10 +196,11 @@ export const productsData: ProductData[] = [
     image: "/images/bench-wpc-outdoor.webp",
     alt: "WPC outdoor bench",
     bg: "linear-gradient(135deg, #C8C8B8 0%, #B4B4A4 100%)",
-    desc: "Splinter-free outdoor seating with nothing to oil or seal.",
+    desc: "Outdoor seating that resists splintering, with nothing to oil or seal.",
     heroImage: "/images/bench-teak-park-hero.webp",
+    heroAlt: "Teak-look WPC bench with a dark green frame beside a lawn",
     overview: ["WPC benches give you wood-look outdoor seating without annual oiling or sealing."],
-    benefits: [NO_UPKEEP, { title: "Splinter-free", text: "Smooth to sit on, season after season." }],
+    benefits: [NO_UPKEEP, { title: "Resists splintering", text: "Smooth to sit on, season after season." }],
     gallery: [
       { src: "/images/bench-wpc-outdoor.webp", alt: "WPC outdoor bench" },
       { src: "/images/bench-teak-closeup.webp", alt: "Teak-look WPC bench" },
@@ -293,7 +300,7 @@ export const productsData: ProductData[] = [
     gallery: [
       { src: "/images/aluminum-pergola-white-poolside.webp", alt: "White louvered aluminum pergola over a poolside dining area" },
       { src: "/images/aluminum-pergola-white-outdoor-kitchen.webp", alt: "White louvered aluminum pergola over an outdoor kitchen and dining area" },
-      { src: "/images/aluminum-pergola-black-patio.webp", alt: "Dark grey louvered aluminum pergola over a patio lounge" },
+      { src: "/images/aluminum-pergola-black-patio.webp", alt: "Black louvered aluminum pergola over a poolside patio lounge" },
     ],
     specs: [
       { label: "Sizes", value: todo("louvered pergola sizes") },

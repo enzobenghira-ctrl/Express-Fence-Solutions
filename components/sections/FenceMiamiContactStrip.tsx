@@ -1,5 +1,6 @@
 "use client";
 
+import { whatsAppHref } from "@/lib/whatsapp";
 import { Phone } from "lucide-react";
 import { motion } from "framer-motion";
 import { trackEvent } from "@/lib/metaEvents";
@@ -56,7 +57,7 @@ export default function FenceMiamiContactStrip() {
             (305) 967-9202
           </a>
           <a
-            href="https://wa.me/13059679202"
+            href={whatsAppHref("homeowner")}
             target="_blank"
             rel="noopener noreferrer"
             style={{

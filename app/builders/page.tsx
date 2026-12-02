@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import SiteShell from "@/components/funnel/SiteShell";
 import Hero from "@/components/funnel/Hero";
@@ -17,12 +18,12 @@ import { SHOW_TODOS, isVisible } from "@/lib/facts";
 import { WHY_WPC_FLORIDA } from "@/lib/home-content";
 import { FUNNEL_ENTRY, SITE } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  // Decisions file: shorter than the brief's suggestion so it stays under 60 characters.
+export const metadata: Metadata = pageMeta({
   title: "Luxury Builder WPC Packages | Express Fence Solutions",
   description: "WPC fencing, gates, pergolas, cladding and container pools for Miami's luxury builds, supplied and installed on your schedule. Send your plans.",
-  alternates: { canonical: `${SITE.url}/builders` },
-};
+  path: "/builders",
+  image: { url: "/images/fence-black-modern-home.jpg", alt: "Black horizontal WPC fence at a modern South Florida home" },
+});
 
 const SEND_PLANS = { label: "Send your plans", href: FUNNEL_ENTRY.builderPlans, funnel: "trade" as const };
 

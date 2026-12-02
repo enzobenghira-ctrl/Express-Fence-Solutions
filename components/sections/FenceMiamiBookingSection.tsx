@@ -1,5 +1,6 @@
 "use client";
 
+import { whatsAppHref } from "@/lib/whatsapp";
 import { motion } from "framer-motion";
 import LazyQuiz from "@/components/forms/LazyQuiz";
 
@@ -72,7 +73,7 @@ export default function FenceMiamiBookingSection() {
         >
           Prefer WhatsApp?{" "}
           <a
-            href="https://wa.me/13059679202"
+            href={whatsAppHref("homeowner")}
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: "#25D366", fontWeight: 700, textDecoration: "none" }}

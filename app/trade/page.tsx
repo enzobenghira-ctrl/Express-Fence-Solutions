@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import SiteShell from "@/components/funnel/SiteShell";
@@ -17,11 +18,12 @@ import { TodoNote } from "@/components/funnel/FactText";
 const INSTALLER_READY = isPageReady("/trade/certified-installer");
 import { TRADE_FAQS, TRADE_PRODUCT_LINES, TRADE_REASONS, TRADE_STEPS, TRADE_TIERS } from "@/lib/trade-content";
 
-export const metadata: Metadata = {
-  title: "WPC Supplier Miami & South Florida — Trade Program | Express Fence Solutions",
-  description: "Composite fence wholesale for Florida contractors: trade pricing on WPC fencing, decking, cladding, pergolas and gates. Apply for a trade account.",
-  alternates: { canonical: `${SITE.url}/trade` },
-};
+export const metadata: Metadata = pageMeta({
+  title: "WPC Trade Program for Contractors | Express Fence Solutions",
+  description: "Trade pricing on WPC fencing, gates, pergolas and cladding for South Florida fence, pool and landscape contractors. Open a trade account.",
+  path: "/trade",
+  image: { url: "/images/fence-waterway-turf.jpg", alt: "Charcoal WPC privacy fence installed along a South Florida waterway" },
+});
 
 // Brief §7: every "Apply" CTA becomes "Open a trade account" → the Pro form (contractor branch).
 const APPLY = { label: "Open a trade account", href: FUNNEL_ENTRY.tradeApply };

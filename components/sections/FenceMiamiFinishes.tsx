@@ -7,19 +7,19 @@ const finishes = [
   {
     name: "Teak",
     image: "/images/gate-wood-black-miami.jpg",
-    alt: "teak WPC composite fence and pedestrian gate installed at a Miami home",
+    alt: "Teak-look WPC fence and pedestrian gate in a black aluminum frame",
     desc: "Warm, natural wood tones with the depth of real teak. The classic choice for tropical landscaping and Mediterranean homes.",
   },
   {
     name: "Dark Grey",
     image: "/images/gate-charcoal-single.jpg",
-    alt: "dark grey WPC composite fence panels and gate installation in South Florida",
+    alt: "Charcoal WPC fence panels and gate in a white aluminum frame",
     desc: "A deep charcoal grey that pairs with modern architecture, white stucco, and black window frames. Our most requested finish.",
   },
   {
     name: "Antique Driftwood",
     image: "/images/fence-beige-miami.webp",
-    alt: "antique driftwood WPC composite fence in a Miami-Dade backyard with tropical landscaping",
+    alt: "Antique driftwood WPC composite fence in a backyard with tropical landscaping",
     desc: "A weathered, light-sand finish that brightens the yard and holds its color under the hardest South Florida sun.",
   },
 ];

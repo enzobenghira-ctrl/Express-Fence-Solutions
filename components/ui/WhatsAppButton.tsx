@@ -1,6 +1,13 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { whatsAppHrefForPath } from "@/lib/whatsapp";
+
 // Floating WhatsApp button (desktop). Animations are CSS (see .wa-float in globals.css)
 // so this site-wide button doesn't pull framer-motion onto every page.
 export default function WhatsAppButton() {
+  // Brief §9: page-specific prefilled text (lib/whatsapp.ts).
+  const href = whatsAppHrefForPath(usePathname() ?? "/");
   return (
     <div
       style={{
@@ -36,7 +43,7 @@ export default function WhatsAppButton() {
         </div>
 
         <a
-          href="https://wa.me/13059679202"
+          href={href}
           target="_blank"
           rel="noopener noreferrer"
           className="wa-float-link"

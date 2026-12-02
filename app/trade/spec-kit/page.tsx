@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import SiteShell from "@/components/funnel/SiteShell";
 import Hero from "@/components/funnel/Hero";
@@ -10,13 +11,12 @@ import { robotsFor } from "@/lib/content-readiness";
 import { SHOW_TODOS } from "@/lib/facts";
 import { FUNNEL_ENTRY, SITE } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "WPC Spec Kit — Spec Sheets & Install Guides | Express Fence Solutions",
+export const metadata: Metadata = pageMeta({
+  title: "WPC Spec Kit | Express Fence Solutions",
   description: "Download spec sheets and installation guides for WPC fencing, decking, cladding, pergolas and gates.",
-  alternates: { canonical: `${SITE.url}/trade/spec-kit` },
-  // Unlisted + noindex until at least one PDF is uploaded (lib/content-readiness.ts).
+  path: "/trade/spec-kit",
   robots: robotsFor("/trade/spec-kit"),
-};
+});
 
 interface Props {
   searchParams: { unlocked?: string };

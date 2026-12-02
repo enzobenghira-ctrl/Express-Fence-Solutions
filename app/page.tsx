@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import SiteShell from "@/components/funnel/SiteShell";
@@ -22,11 +23,12 @@ import { WHY_WPC_FLORIDA } from "@/lib/home-content";
 import { FUNNEL_ENTRY, SITE } from "@/lib/site-config";
 import { HOME_TRADE_REASONS } from "@/lib/trade-content";
 
-export const metadata: Metadata = {
-  title: "Premium WPC Fencing, Decking & Cladding Supplier | Miami & South Florida",
-  description: "South Florida's premium WPC supplier: fencing, decking, cladding, pergolas and gates — trade supply for contractors, installed for homeowners.",
-  alternates: { canonical: SITE.url },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Premium WPC Outdoor Systems | Express Fence Solutions",
+  description: "Premium WPC fences, gates, pergolas, cladding and container pools for South Florida builders, contractors and homeowners. Supplied and installed.",
+  path: "/",
+  image: { url: "/images/fence-light-grey-decorative-patio.webp", alt: "Light grey WPC fence with a decorative top panel around a patio lounge" },
+});
 
 const HOME_GRID = ["wpc-fencing", "wpc-pergolas", "wpc-cladding", "container-pools", "gates"];
 

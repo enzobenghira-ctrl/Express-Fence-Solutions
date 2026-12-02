@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import FunnelShell from "@/components/funnel/FunnelShell";
 import Hero from "@/components/funnel/Hero";
 import TestimonialBlock from "@/components/funnel/TestimonialBlock";
 import ProForm from "@/components/forms/ProForm";
 import { SITE } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Builders, Contractors & Architects | Express Fence Solutions",
   description: "Builders, developers, contractors and architects: tell us about your project or business and we'll follow up with the right next step.",
-  alternates: { canonical: `${SITE.url}/pro` },
-};
+  path: "/pro",
+});
 
 interface Props {
   searchParams: { role?: string };

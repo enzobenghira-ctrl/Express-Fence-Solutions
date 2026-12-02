@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import SiteShell from "@/components/funnel/SiteShell";
 import Hero from "@/components/funnel/Hero";
 import FactText from "@/components/funnel/FactText";
@@ -7,12 +8,12 @@ import { robotsFor } from "@/lib/content-readiness";
 import { SITE } from "@/lib/site-config";
 import { WARRANTY_SECTIONS } from "@/lib/warranty-content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Warranty | Express Fence Solutions",
   description: "What the Express Fence Solutions warranty covers, for how long, what it doesn't cover, and how to make a claim.",
-  alternates: { canonical: `${SITE.url}/warranty` },
+  path: "/warranty",
   robots: robotsFor("/warranty"),
-};
+});
 
 const body = { fontFamily: "var(--font-dm-sans)", fontSize: 16, lineHeight: 1.75, color: "var(--text-secondary)" } as const;
 

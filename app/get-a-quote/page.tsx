@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import FunnelShell from "@/components/funnel/FunnelShell";
 import TestimonialBlock from "@/components/funnel/TestimonialBlock";
 import ProcessSteps from "@/components/funnel/ProcessSteps";
@@ -16,11 +17,12 @@ import { CALL_HOURS, QUOTE_FAQS, WHY_IN_PERSON } from "@/lib/get-a-quote/content
 import { HOME_STEPS } from "@/lib/home-content";
 import { SITE } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Book a Free In-Home Consultation — WPC Fences, Decks & Pergolas | Express Fence Solutions",
-  description: "Book a free in-home visit: we bring WPC samples, measure your property and build an exact quote. Serving South Florida.",
-  alternates: { canonical: `${SITE.url}/get-a-quote` },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Get a Free Home Quote | Express Fence Solutions",
+  description: "Answer a few quick questions about your project. We bring WPC samples, measure your property and build an exact quote. Serving South Florida.",
+  path: "/get-a-quote",
+  image: { url: "/images/fence-black-modern-home.jpg", alt: "Black horizontal WPC fence at a modern South Florida home" },
+});
 
 interface Props {
   searchParams: { type?: string; product?: string; package?: string };

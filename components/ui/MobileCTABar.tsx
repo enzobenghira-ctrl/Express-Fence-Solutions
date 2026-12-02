@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { whatsAppHrefForPath } from "@/lib/whatsapp";
 import { MessageCircle, Phone } from "lucide-react";
 import { trackEvent } from "@/lib/metaEvents";
 import { trackFunnelClick } from "@/lib/analytics";
@@ -21,6 +23,7 @@ const FUNNEL_BUTTON: Record<Funnel, { label: string; href: string }> = {
  */
 export default function MobileCTABar({ funnel = "home", proHref }: { funnel?: Funnel; proHref?: string }) {
   const cta = funnel === "trade" && proHref ? { ...FUNNEL_BUTTON.trade, href: proHref } : FUNNEL_BUTTON[funnel];
+  const whatsapp = whatsAppHrefForPath(usePathname() ?? "/");
   return (
     // display lives in the class, not the style, or the inline style would override md:hidden
     <div className="efs-mobile-bar flex md:hidden">
@@ -28,7 +31,7 @@ export default function MobileCTABar({ funnel = "home", proHref }: { funnel?: Fu
         <Phone size={20} strokeWidth={2.2} aria-hidden style={{ color: "var(--accent-text)" }} />
         <span>Call</span>
       </a>
-      <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="efs-mobile-bar-quick" aria-label="Message us on WhatsApp">
+      <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="efs-mobile-bar-quick" aria-label="Message us on WhatsApp">
         <MessageCircle size={20} strokeWidth={2.2} aria-hidden style={{ color: "var(--whatsapp)" }} />
         <span>WhatsApp</span>
       </a>

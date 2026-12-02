@@ -2,6 +2,7 @@ import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import FunnelButton from "@/components/funnel/FunnelButton";
 import PhoneLink from "@/components/funnel/PhoneLink";
 import { FUNNEL_ENTRY, SITE } from "@/lib/site-config";
+import { whatsAppHref } from "@/lib/whatsapp";
 
 const row = { display: "flex", alignItems: "flex-start", gap: 12, fontFamily: "var(--font-dm-sans)", fontSize: 16, color: "var(--dark)" } as const;
 const icon = { color: "var(--accent-text)", flexShrink: 0, marginTop: 3 } as const;
@@ -24,7 +25,7 @@ export default function HomeContact() {
             </div>
             <div style={row}>
               <MessageCircle size={18} style={icon} aria-hidden />
-              <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="efs-link">
+              <a href={whatsAppHref("general")} target="_blank" rel="noopener noreferrer" className="efs-link">
                 Message us on WhatsApp
               </a>
             </div>

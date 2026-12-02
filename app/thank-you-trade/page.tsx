@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import FunnelShell from "@/components/funnel/FunnelShell";
 import CalendarEmbed from "@/components/funnel/CalendarEmbed";
 import TradeCallBooking from "@/components/funnel/TradeCallBooking";
@@ -9,10 +10,12 @@ import { SHOW_TODOS } from "@/lib/facts";
 import { PRO_SCREENS, isProScreen } from "@/lib/forms/final-screens";
 import { SITE } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Request received | Express Fence Solutions",
+export const metadata: Metadata = pageMeta({
+  title: "Request Received, Builders & Trade | Express Fence Solutions",
+  description: "Thanks for reaching out. Here's what happens next with your project or trade account.",
+  path: "/thank-you-trade",
   robots: { index: false, follow: false },
-};
+});
 
 interface Props {
   searchParams: { screen?: string };

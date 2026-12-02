@@ -53,7 +53,7 @@ export const REAL_INSTALL_PHOTOS = [
   { src: "/images/fence-black-modern-home.jpg", alt: "Black horizontal WPC fence at a modern home" },
   { src: "/images/fence-charcoal-white-frame.jpg", alt: "Charcoal WPC fence panels in a white aluminum frame" },
   { src: "/images/gate-charcoal-single.jpg", alt: "Charcoal WPC gate with white aluminum frame" },
-  { src: "/images/gate-wood-black-miami.jpg", alt: "Wood-look WPC gate with black frame" },
+  { src: "/images/gate-wood-black-miami.jpg", alt: "Teak-look WPC gate in a black aluminum frame" },
 ];
 
 export function isConceptImage(src: string): boolean {

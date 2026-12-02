@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import SiteShell from "@/components/funnel/SiteShell";
 import Hero from "@/components/funnel/Hero";
 import MultiStepForm from "@/components/funnel/MultiStepForm";
@@ -7,11 +8,11 @@ import Confirmation from "@/components/funnel/Confirmation";
 import LastLeadDeliveryNotice from "@/components/funnel/DeliveryFallbackNotice";
 import { SITE } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Request WPC Samples | Express Fence Solutions Trade",
-  description: "Request samples of WPC fencing, decking, cladding, pergolas and gates for your next bid.",
-  alternates: { canonical: `${SITE.url}/trade/samples` },
-};
+  description: "Request samples of WPC fencing, decking, cladding, pergolas and gates for your next bid, brought to your office or job site.",
+  path: "/trade/samples",
+});
 
 interface Props {
   searchParams: { sent?: string };
