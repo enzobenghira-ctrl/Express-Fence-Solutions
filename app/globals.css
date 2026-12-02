@@ -806,3 +806,7 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .efs-mobile-bar-quick { flex: 0 0 64px; height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--white); text-decoration: none; font-family: var(--font-dm-sans), "DM Sans", sans-serif; font-size: 11px; font-weight: 600; color: var(--dark); }
 .efs-mobile-bar-primary { flex: 1; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: var(--dark); color: var(--white); text-decoration: none; font-family: var(--font-dm-sans), "DM Sans", sans-serif; font-size: 16px; font-weight: 700; }
 .efs-mobile-bar-primary:active { background: var(--accent); }
+
+/* Hero background video (/projects): darkens every frame enough for the white copy. */
+.efs-hero-video-overlay { position: absolute; inset: 0; background: linear-gradient(105deg, rgba(10, 10, 10, 0.7) 0%, rgba(10, 10, 10, 0.5) 55%, rgba(10, 10, 10, 0.3) 100%); }
+@media (max-width: 767px) { .efs-hero-video-overlay { background: rgba(10, 10, 10, 0.56); } }

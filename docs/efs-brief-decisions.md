@@ -95,6 +95,7 @@ Build everything on top of `mail-from-info`. Phase work happens on branch `efs-o
   - Claims: "Contact us and we'll handle the claim with the manufacturer."
   - **Never name the suppliers or manufacturers on the site**, in this repo, or in spec sheets we publish (strip their branding first).
 - **No contractor top bar** (2026-12-02): the "Contractor? Open a trade account" bar above the nav is removed on every page. This overrides brief §3. Contractors still reach /trade from the nav, the homepage, the footer and /about.
+- **/projects hero video** (2026-12-02): a looping, muted drone video replaces the cream hero background, with the same eyebrow, heading and subtext, and the same hero height. Files in public/videos/: 1080p (desktop) and 720p (phones), each as WebM (VP9) and MP4 (H.264), with no audio, plus a poster frame. The loop fades its last second into its first. The video starts 2.5 s after the page loads. Reduced-motion, Data Saver and 2G visitors keep the poster. The 6.7 MB source isn't in the repo.
 
 ## Parked
 

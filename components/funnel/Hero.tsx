@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import FunnelImage from "@/components/funnel/FunnelImage";
 import FunnelButton, { type FunnelCTA } from "@/components/funnel/FunnelButton";
+import HeroVideo, { type HeroVideoConfig } from "@/components/funnel/HeroVideo";
 
 interface Props {
   eyebrow?: string;
@@ -8,6 +9,11 @@ interface Props {
   subtitle?: ReactNode;
   /** Shown full-bleed behind the copy with a dark overlay. Real photos only on funnel pages. */
   image?: { src: string; alt: string; position?: string };
+  /**
+   * Looping, muted, decorative background video (poster first) with a dark overlay.
+   * Unlike `image`, it keeps the hero at its content height.
+   */
+  video?: HeroVideoConfig;
   primary?: FunnelCTA;
   /** At most one primary and one secondary CTA (owner rule, 2026-12-01). */
   secondary?: FunnelCTA;
@@ -25,6 +31,7 @@ export default function Hero({
   title,
   subtitle,
   image,
+  video,
   primary,
   secondary,
   note,
@@ -32,14 +39,14 @@ export default function Hero({
   aside,
   offsetForHeader = true,
 }: Props) {
-  const onImage = Boolean(image);
+  const onImage = Boolean(image || video);
   const textColor = onImage ? "var(--white)" : "var(--dark)";
   const mutedColor = onImage ? "rgba(255,255,255,0.82)" : "var(--text-secondary)";
 
   const copy = (
     <div style={{ maxWidth: aside ? 560 : 640 }}>
       {eyebrow &&
-        (onImage ? (
+        (image ? (
           <span
             style={{
               display: "inline-flex",
@@ -59,7 +66,10 @@ export default function Hero({
             {eyebrow}
           </span>
         ) : (
-          <span className="efs-eyebrow">{eyebrow}</span>
+          // Over a video the eyebrow keeps its plain size (so the hero keeps its height), in light text.
+          <span className="efs-eyebrow" style={video ? { color: "rgba(255,255,255,0.88)" } : undefined}>
+            {eyebrow}
+          </span>
         ))}
 
       <h1
@@ -144,11 +154,18 @@ export default function Hero({
         position: "relative",
         overflow: "hidden",
         background: onImage ? "var(--dark)" : "var(--surface)",
-        minHeight: onImage && !aside ? "min(88vh, 780px)" : undefined,
+        minHeight: image && !aside ? "min(88vh, 780px)" : undefined,
         display: "flex",
         alignItems: "center",
       }}
     >
+      {video && (
+        <>
+          <HeroVideo {...video} />
+          <div aria-hidden className="efs-hero-video-overlay" />
+        </>
+      )}
+
       {image && (
         <>
           <FunnelImage

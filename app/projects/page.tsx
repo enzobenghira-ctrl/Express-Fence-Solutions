@@ -70,6 +70,11 @@ export default function ProjectsPage() {
           eyebrow="Projects"
           title="Real installs, real homes"
           subtitle="Recent WPC projects — every project photo is a real job — and outdoor living packages you can make your own."
+          video={{
+            poster: "/videos/projects-hero-poster.webp",
+            desktop: { webm: "/videos/projects-hero-1080.webm", mp4: "/videos/projects-hero-1080.mp4" },
+            mobile: { webm: "/videos/projects-hero-720.webm", mp4: "/videos/projects-hero-720.mp4" },
+          }}
         />
         <HashRedirect hash="#design" to={FUNNEL_ENTRY.homeQuote} />
         <SectionTabs items={TABS} />
