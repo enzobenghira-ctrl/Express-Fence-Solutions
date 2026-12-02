@@ -31,7 +31,15 @@ export default function HomeownersPage() {
       <main>
         <Hero
           eyebrow="For homeowners"
-          title="Your backyard, finished."
+          // Fixed line break: the headline is two lines before and after the web font loads, so the
+          // vertically centered hero doesn't jump when the font arrives (Lighthouse CLS, Phase 5 QA).
+          title={
+            <>
+              Your backyard,
+              <br />
+              finished.
+            </>
+          }
           subtitle="WPC fences, gates, pergolas and outdoor living, designed and installed for South Florida homes. Free in-home measurement."
           image={{ src: "/images/fence-charcoal-white-frame.jpg", alt: "Charcoal WPC fence panels in a white aluminum frame" }}
           primary={QUOTE}
