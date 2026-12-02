@@ -7,7 +7,7 @@ import HomeLink from "@/components/funnel/HomeLink";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { trackEvent } from "@/lib/metaEvents";
-import { FUNNEL_ENTRY, SITE, type NavLink } from "@/lib/site-config";
+import { SITE, type NavLink } from "@/lib/site-config";
 
 interface Props {
   /** Homepage only: the nav sits transparent over the full-bleed hero until scrolled. */
@@ -19,11 +19,9 @@ interface Props {
   productNav: NavLink[];
   /** Main links after Products, in brief §3 order, already filtered by SiteShell. */
   mainNav: NavLink[];
-  /** "Contractor? Open a trade account" top banner (SiteShell turns it off on homeowner pages). */
-  contractorBanner?: boolean;
 }
 
-export default function SiteHeader({ transparent = false, productNav: PRODUCT_NAV, mainNav: MAIN_NAV, contractorBanner = true }: Props) {
+export default function SiteHeader({ transparent = false, productNav: PRODUCT_NAV, mainNav: MAIN_NAV }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
@@ -71,32 +69,8 @@ export default function SiteHeader({ transparent = false, productNav: PRODUCT_NA
           left: 0,
           right: 0,
           zIndex: 50,
-          transform: scrolled ? "translateY(calc(-1 * var(--topbar-h)))" : "none",
-          transition: "transform 0.3s ease",
         }}
       >
-        {/* Contractor top bar */}
-        {contractorBanner && (
-          <div
-            style={{
-              height: "var(--topbar-h)",
-              background: "var(--dark)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: "0 16px",
-              fontFamily: "var(--font-dm-sans)",
-              fontSize: 13,
-              color: "rgba(250,250,247,0.85)",
-              whiteSpace: "nowrap",
-            }}
-          >
-            <Link href={FUNNEL_ENTRY.tradeHub} className="topbar-link">
-              Contractor? <strong style={{ fontWeight: 700 }}>Open a trade account →</strong>
-            </Link>
-          </div>
-        )}
-
         <nav
           aria-label="Main"
           style={{
@@ -247,7 +221,7 @@ export default function SiteHeader({ transparent = false, productNav: PRODUCT_NA
             className="site-mobile-menu"
             style={{
               position: "fixed",
-              top: scrolled ? "var(--nav-h)" : "var(--header-h)",
+              top: "var(--nav-h)",
               left: 0,
               right: 0,
               bottom: 0,

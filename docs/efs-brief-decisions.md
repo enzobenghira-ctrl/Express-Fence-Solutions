@@ -94,6 +94,7 @@ Build everything on top of `mail-from-info`. Phase work happens on branch `efs-o
   - Always say "manufacturer warranty". It covers manufacturing defects, not installation workmanship or aluminum components.
   - Claims: "Contact us and we'll handle the claim with the manufacturer."
   - **Never name the suppliers or manufacturers on the site**, in this repo, or in spec sheets we publish (strip their branding first).
+- **No contractor top bar** (2026-12-02): the "Contractor? Open a trade account" bar above the nav is removed on every page. This overrides brief §3. Contractors still reach /trade from the nav, the homepage, the footer and /about.
 
 ## Parked
 

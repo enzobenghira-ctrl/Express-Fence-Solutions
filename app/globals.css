@@ -21,10 +21,9 @@
   /* Darker gold for small text on light backgrounds — passes WCAG AA (5.4:1+). */
   --accent-text: #7A5C2E;
   --error: #c0392b;
-  /* Fixed site header = contractor top bar + main nav. Pages offset by --header-h. */
-  --topbar-h: 34px;
+  /* Fixed site header = the main nav (the contractor top bar was removed 2026-12-02). Pages offset by --header-h. */
   --nav-h: 72px;
-  --header-h: calc(var(--topbar-h) + var(--nav-h));
+  --header-h: var(--nav-h);
   --mobile-bar-h: 68px;
 }
 

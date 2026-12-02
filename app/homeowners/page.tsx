@@ -27,7 +27,7 @@ const QUOTE = { label: "Get a Home Quote", href: FUNNEL_ENTRY.homeQuote, funnel:
 
 export default function HomeownersPage() {
   return (
-    <SiteShell contractorBanner={false}>
+    <SiteShell>
       <main>
         <Hero
           eyebrow="For homeowners"

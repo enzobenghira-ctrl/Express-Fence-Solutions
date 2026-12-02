@@ -21,7 +21,7 @@ export const metadata: Metadata = pageMeta({
 
 export default function FenceInstallationMiamiPage() {
   return (
-    <SiteShell mobileBar="none" contractorBanner={false}>
+    <SiteShell mobileBar="none">
       <main>
         <FenceMiamiHero />
         <FenceMiamiWhyWPC />

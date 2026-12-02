@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import SiteHeader from "@/components/funnel/SiteHeader";
 import Footer from "@/components/sections/Footer";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
@@ -10,11 +10,6 @@ interface Props {
   children: ReactNode;
   /** Homepage only: header starts transparent over the hero. */
   transparentHeader?: boolean;
-  /**
-   * The "Contractor? Open a trade account" top banner. Brief §3: off on /homeowners,
-   * /get-a-quote and /fence-installation-miami; on everywhere else that uses this shell.
-   */
-  contractorBanner?: boolean;
   /**
    * Which funnel the sticky mobile bar's third button feeds. Trade pages must use
    * "trade" so they never show a homeowner CTA. "none" for pages with their own bar.
@@ -46,15 +41,11 @@ const companyExtra: NavLink[] = [
   { label: "Warranty", href: "/warranty" },
 ].filter((l) => isPageReady(l.href));
 
-// Without the banner, the fixed header is only the main nav, so pages offset by less.
-// --header-h is recomputed here because a var() inside :root's calc is resolved at :root.
-const NO_BANNER_VARS = { display: "contents", "--topbar-h": "0px", "--header-h": "var(--nav-h)" } as CSSProperties;
-
-/** Chrome for shared pages: top bar + nav, footer, WhatsApp, sticky mobile bar. Pages render their own <main>. */
-export default function SiteShell({ children, transparentHeader = false, contractorBanner = true, mobileBar = "home", proHref }: Props) {
-  const content = (
+/** Chrome for shared pages: nav, footer, WhatsApp, sticky mobile bar. Pages render their own <main>. */
+export default function SiteShell({ children, transparentHeader = false, mobileBar = "home", proHref }: Props) {
+  return (
     <>
-      <SiteHeader transparent={transparentHeader} productNav={productNav} mainNav={mainNav} contractorBanner={contractorBanner} />
+      <SiteHeader transparent={transparentHeader} productNav={productNav} mainNav={mainNav} />
       {children}
       <Footer
         products={footerProducts}
@@ -68,5 +59,4 @@ export default function SiteShell({ children, transparentHeader = false, contrac
       <div className="mobile-bar-spacer" aria-hidden />
     </>
   );
-  return contractorBanner ? content : <div style={NO_BANNER_VARS}>{content}</div>;
 }
