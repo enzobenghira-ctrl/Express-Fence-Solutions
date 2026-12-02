@@ -82,3 +82,14 @@ export const SECONDARY_CASE_STUDY: CaseStudy = {
 };
 
 export const partnerBySlug = (slug: string) => PARTNERS.find((p) => p.slug === slug)!;
+
+/**
+ * Looping video of partner work under the logos (homepage and /builders). The owner
+ * confirmed on 2026-12-02 that it is real footage of a real job, shown with no caption.
+ * The loop starts on the wide pergola shot, so it restarts on one of the edit's own cuts.
+ */
+export const PARTNERS_PROOF_VIDEO = {
+  poster: "/videos/partners-proof-poster.webp",
+  desktop: { webm: "/videos/partners-proof-desktop.webm", mp4: "/videos/partners-proof-desktop.mp4" },
+  mobile: { webm: "/videos/partners-proof-phone.webm", mp4: "/videos/partners-proof-phone.mp4" },
+};

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { PHONE_QUERY, REDUCED_MOTION_QUERY, wantsLessData } from "@/lib/video-prefs";
 
 export interface HeroVideoFiles {
   webm: string;
@@ -17,11 +18,9 @@ export interface HeroVideoConfig {
   mobile: HeroVideoFiles;
 }
 
-const PHONE = "(max-width: 767px)";
 // The poster is the loop's first frame, so a later start is invisible; it keeps the video
 // (download + decoder start-up) out of the way while the page is still settling.
 const START_AFTER_LOAD_MS = 2500;
-const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 /**
  * Decorative looping background video for the Hero. The poster image is what loads first
@@ -29,25 +28,19 @@ const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
  * loading, so it never competes with the page's own content. Visitors who ask for reduced
  * motion, or for less data (Data Saver, 2G), keep the poster and never download the video.
  */
-/** Data Saver on, or a 2G-class connection (Network Information API; absent in Safari). */
-function wantsLessData() {
-  const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  return Boolean(c?.saveData) || c?.effectiveType === "2g" || c?.effectiveType === "slow-2g";
-}
-
 export default function HeroVideo({ poster, desktop, mobile }: HeroVideoConfig) {
   const [files, setFiles] = useState<HeroVideoFiles | null>(null);
   const [playing, setPlaying] = useState(false);
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    const reduced = window.matchMedia(REDUCED_MOTION);
+    const reduced = window.matchMedia(REDUCED_MOTION_QUERY);
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     const start = () => {
       if (cancelled || reduced.matches || wantsLessData()) return;
-      setFiles(window.matchMedia(PHONE).matches ? mobile : desktop);
+      setFiles(window.matchMedia(PHONE_QUERY).matches ? mobile : desktop);
     };
     const afterLoad = () => {
       timer = setTimeout(start, START_AFTER_LOAD_MS);

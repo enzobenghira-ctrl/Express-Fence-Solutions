@@ -55,7 +55,7 @@ export default function BuildersPage() {
 
         <FeatureGrid eyebrow="What you get" title="One partner for the whole outdoor scope" items={BUILDER_BENEFITS} background="background" />
 
-        <PartnersStrip background="surface" />
+        <PartnersStrip background="surface" proofVideo />
         <section className="efs-section" style={{ background: "var(--surface)", paddingTop: 0 }}>
           <div className="efs-container" style={{ display: "grid", gap: 24, maxWidth: 980 }}>
             <CaseStudyCard study={FEATURED_CASE_STUDY} featured />

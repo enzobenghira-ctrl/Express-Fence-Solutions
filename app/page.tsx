@@ -144,7 +144,7 @@ export default function Home() {
         </section>
 
         {/* Brief §7/§8: Partners strip above "Recent installs", plus the Blanco case-study teaser. */}
-        <PartnersStrip background="surface" />
+        <PartnersStrip background="surface" proofVideo />
         <CaseStudyTeaser study={FEATURED_CASE_STUDY} />
         <ProjectGallery eyebrow="Real projects" title="Recent installs" />
         <div style={{ textAlign: "center", marginTop: -60, paddingBottom: 60 }}>

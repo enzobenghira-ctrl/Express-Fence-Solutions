@@ -1,5 +1,8 @@
 import Image from "next/image";
-import { PARTNERS, type Partner } from "@/content/partners";
+import { PARTNERS, PARTNERS_PROOF_VIDEO, type Partner } from "@/content/partners";
+import FunnelButton from "@/components/funnel/FunnelButton";
+import PartnersProofVideo from "@/components/funnel/PartnersProofVideo";
+import { FUNNEL_ENTRY } from "@/lib/site-config";
 
 /** Visual height of every logo in the strip, in CSS px (the logo itself, not its padding). */
 const LOGO_INK_HEIGHT = 44;
@@ -16,8 +19,16 @@ function Logo({ p }: { p: Partner }) {
  * dark color and matched in visual height. Muted (grayscale, 75% opacity) until hover or
  * focus. Each links to the partner's site in a new tab, with one relationship line each.
  * Live in production (permission confirmed). Data in content/partners.ts.
+ * `proofVideo` adds a looping video of partner work under the logos, with a "Send your
+ * plans" button (homepage and /builders only, not /about).
  */
-export default function PartnersStrip({ background = "background" }: { background?: "background" | "surface" }) {
+export default function PartnersStrip({
+  background = "background",
+  proofVideo = false,
+}: {
+  background?: "background" | "surface";
+  proofVideo?: boolean;
+}) {
   return (
     <section className="efs-section" style={{ background: `var(--${background})`, paddingTop: 56, paddingBottom: 56 }} aria-labelledby="partners-heading">
       <div className="efs-container" style={{ textAlign: "center" }}>
@@ -34,6 +45,14 @@ export default function PartnersStrip({ background = "background" }: { backgroun
             </li>
           ))}
         </ul>
+        {proofVideo && (
+          <div className="efs-proof">
+            <PartnersProofVideo {...PARTNERS_PROOF_VIDEO} />
+            <FunnelButton href={FUNNEL_ENTRY.builderPlans} funnel="trade">
+              Send your plans
+            </FunnelButton>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -810,3 +810,14 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 /* Hero background video (/projects): darkens every frame enough for the white copy. */
 .efs-hero-video-overlay { position: absolute; inset: 0; background: linear-gradient(105deg, rgba(10, 10, 10, 0.7) 0%, rgba(10, 10, 10, 0.5) 55%, rgba(10, 10, 10, 0.3) 100%); }
 @media (max-width: 767px) { .efs-hero-video-overlay { background: rgba(10, 10, 10, 0.56); } }
+
+/* Partners proof video (homepage and /builders): a wide band under the logos, then the button.
+   Desktop shows the full 1920x824 frame; phones get a 16:9 crop (the poster is cropped to match). */
+.efs-proof { display: grid; justify-items: center; gap: 28px; margin-top: 44px; }
+.efs-proof-frame { position: relative; width: 100%; aspect-ratio: 1920 / 824; overflow: hidden; border-radius: 14px; background: var(--dark); }
+.efs-proof-poster { object-position: 50% 50%; }
+@media (max-width: 767px) {
+  .efs-proof { margin-top: 36px; gap: 24px; }
+  .efs-proof-frame { aspect-ratio: 16 / 9; border-radius: 10px; }
+  .efs-proof-poster { object-position: 80% 50%; }
+}
