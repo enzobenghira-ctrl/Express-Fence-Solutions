@@ -5,7 +5,7 @@
 // - Never name the manufacturers anywhere on the site (or in this repo).
 // - Only WPC fence boards, pergolas and decking carry a warranty claim. Cladding, gates and
 //   the other products have none yet: don't add one without EFS confirming it.
-// - Claims go through EFS: "Contact EFS and we'll handle the claim with the manufacturer."
+// - Claims go through EFS: "Contact us and we'll handle the claim with the manufacturer."
 
 import type { Fact } from "@/lib/facts";
 
@@ -38,7 +38,7 @@ export const TRUST_WARRANTY = "10-year manufacturer warranty on WPC fences & per
 export const WARRANTY_EXCLUSIONS =
   "These are manufacturer warranties: they cover manufacturing defects. They don't cover installation workmanship or aluminum components.";
 
-export const WARRANTY_CLAIM = "Contact EFS and we'll handle the claim with the manufacturer.";
+export const WARRANTY_CLAIM = "Contact us and we'll handle the claim with the manufacturer.";
 
 /** Homeowner and builder FAQ answer. */
 export const WARRANTY_FAQ_ANSWER: Fact = [
