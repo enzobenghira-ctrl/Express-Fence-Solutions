@@ -102,3 +102,7 @@ Build everything on top of `mail-from-info`. Phase work happens on branch `efs-o
     4. Enable the Sheets and Calendar APIs in "EFS Website".
     5. Share the lead Sheet and the booking calendar with the new service account.
     6. Redeploy and send one test lead.
+
+- **Layout script trim** (deferred 2026-12-02):
+  - After Phase 5, `/` and `/trade` score about 1 Lighthouse point lower than on December 1 in the controlled A/B. The cause is ~8 kB more layout-level JavaScript: the quiz launcher, the click tracker and the page-aware WhatsApp button.
+  - The owner chose to skip it for now, since no visitor would notice. Do it later, alongside a content update, on its own branch with a preview and a re-run of the controlled A/B.
