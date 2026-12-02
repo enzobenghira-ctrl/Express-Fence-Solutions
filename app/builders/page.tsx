@@ -40,6 +40,15 @@ export default function BuildersPage() {
           primary={SEND_PLANS}
           // Same Pro form; P1/P2 builders get the calendar for a sample meeting on the final screen.
           secondary={{ label: "Book a sample meeting", href: FUNNEL_ENTRY.builderPlans, funnel: "trade" }}
+          // Owner request: a clear path near the top for contractors who only want supply.
+          note={
+            <>
+              Contractor who only needs supply?{" "}
+              <Link href={FUNNEL_ENTRY.tradeHub} className="efs-link">
+                See our trade program →
+              </Link>
+            </>
+          }
         />
         <TrustStrip />
 

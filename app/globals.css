@@ -801,3 +801,5 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .efs-case-quote cite { display: block; margin-top: 8px; font-family: var(--font-dm-sans), "DM Sans", sans-serif; font-size: 14px; font-style: normal; color: var(--text-secondary); }
 .efs-case-teaser { display: block; text-decoration: none; background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: clamp(22px, 4vw, 32px); transition: border-color 0.2s; }
 .efs-case-teaser:hover { border-color: var(--accent); }
+.efs-hero-note { margin-top: 18px; font-family: var(--font-dm-sans), "DM Sans", sans-serif; font-size: 15px; line-height: 1.5; }
+.efs-hero-note a { font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 3px; }

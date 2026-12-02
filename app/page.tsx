@@ -11,7 +11,6 @@ import FunnelSplit from "@/components/funnel/FunnelSplit";
 import FeatureGrid from "@/components/funnel/FeatureGrid";
 import SpecTable, { visibleRows } from "@/components/funnel/SpecTable";
 import ProjectGallery from "@/components/funnel/ProjectGallery";
-import ContainerScheduleCard, { SCHEDULE_CARD_VISIBLE } from "@/components/funnel/ContainerScheduleCard";
 import { isPageReady } from "@/lib/content-readiness";
 import { productsData } from "@/lib/products-data";
 import FunnelButton from "@/components/funnel/FunnelButton";
@@ -21,7 +20,7 @@ import Testimonials from "@/components/sections/Testimonials";
 import { todo } from "@/lib/facts";
 import { WHY_WPC_FLORIDA } from "@/lib/home-content";
 import { FUNNEL_ENTRY, SITE } from "@/lib/site-config";
-import { TRADE_REASONS } from "@/lib/trade-content";
+import { HOME_TRADE_REASONS } from "@/lib/trade-content";
 
 export const metadata: Metadata = {
   title: "Premium WPC Fencing, Decking & Cladding Supplier | Miami & South Florida",
@@ -47,11 +46,10 @@ export default function Home() {
           title="Premium WPC, built for Florida."
           subtitle="WPC fencing, pergolas, cladding and container pools for South Florida's builders, contractors and homeowners. Supplied, delivered and installed."
           image={{ src: "/images/fence-light-grey-decorative-patio.webp", alt: "Light grey WPC fence with a decorative laser-cut top panel around a patio lounge" }}
-          // Brief §7: three CTAs in audience order.
-          primary={{ label: "Builders & Developers", href: "/builders", funnel: "trade" }}
-          secondary={{ label: "Open a Trade Account", href: FUNNEL_ENTRY.tradeApply, funnel: "trade" }}
-          tertiary={{ label: "Get a Home Quote", href: FUNNEL_ENTRY.homeQuote, funnel: "home" }}
-          trustItems={["Trade pricing", "Container allocation", "Delivered to your job site"]}
+          // Owner decision 2026-12-01: one primary, one secondary (overrides the brief's three CTAs).
+          primary={{ label: "Get a Home Quote", href: FUNNEL_ENTRY.homeQuote, funnel: "home" }}
+          secondary={{ label: "Builders & Contractors", href: "/builders", funnel: "trade" }}
+          trustItems={["Trade pricing", "Samples brought to you", "Delivered to your job site"]}
         />
         {/* Brief §3 trust strip, under the hero. */}
         <TrustStrip />
@@ -72,7 +70,7 @@ export default function Home() {
             {
               audience: "Contractors",
               title: "Supply for your crews",
-              text: "Trade pricing, samples and a reserved share of every container.",
+              text: "Trade pricing, samples and delivery to your job site.",
               cta: { label: "Open a Trade Account", href: FUNNEL_ENTRY.tradeHub, funnel: "trade" },
             },
             {
@@ -127,7 +125,7 @@ export default function Home() {
               </FunnelButton>
             </div>
             <ul style={{ listStyle: "none", display: "grid", gap: 18 }}>
-              {TRADE_REASONS.map((r) => (
+              {HOME_TRADE_REASONS.map((r) => (
                 <li key={r.title} style={{ display: "flex", gap: 12 }}>
                   <Check size={18} aria-hidden style={{ color: "var(--accent)", flexShrink: 0, marginTop: 3 }} />
                   <p style={{ fontFamily: "var(--font-dm-sans)", fontSize: 15, lineHeight: 1.6, color: "rgba(250,250,247,0.85)" }}>
@@ -151,13 +149,6 @@ export default function Home() {
 
         <Testimonials audience="all" />
 
-        {SCHEDULE_CARD_VISIBLE && (
-          <section className="efs-section" style={{ background: "var(--background)" }}>
-            <div style={{ maxWidth: 820, margin: "0 auto" }}>
-              <ContainerScheduleCard secondary={{ label: "See the container schedule", href: "/trade/container-schedule" }} />
-            </div>
-          </section>
-        )}
 
         <HomeContact />
       </main>

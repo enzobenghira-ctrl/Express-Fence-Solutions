@@ -11,8 +11,24 @@ export const TRADE_REASONS = [
   },
   {
     title: "Reliable supply",
-    text: "In-stock items ship now, and partners reserve their share of each incoming container — so you know what's coming and when.",
+    text: "In-stock items ship now, and partners get a reserved share of every container through our allocation program.",
   },
+  {
+    title: "Support",
+    text: "Samples, spec sheets and install guides for your bids, with samples brought to your office or job site.",
+  },
+];
+
+/**
+ * The homepage's trade section: same reasons, without container allocation — owner decision
+ * 2026-12-01 keeps allocation as a program feature on /trade only.
+ */
+export const HOME_TRADE_REASONS = [
+  {
+    title: "Margin",
+    text: "Tiered trade pricing that improves as your monthly volume grows. Exact prices are shared once your account is approved.",
+  },
+  { title: "Reliable supply", text: "In-stock items ship now, delivered to your job site." },
   {
     title: "Support",
     text: "Samples, spec sheets and install guides for your bids, with samples brought to your office or job site.",
@@ -40,7 +56,7 @@ export const TRADE_TIERS: TradeTier[] = [
     name: "Standard",
     volume: "Under $5k / month",
     discount: todo("Standard discount %"),
-    benefits: ["Trade pricing on every order", "Container arrival updates by email", todo("other Standard benefits")],
+    benefits: ["Trade pricing on every order", todo("other Standard benefits")],
   },
   {
     name: "Partner",
@@ -88,9 +104,7 @@ export const TRADE_FAQS: FAQItem[] = [
   },
   {
     question: "What are your lead times?",
-    answer:
-      "In-stock items ship now. Larger orders ship on the next container — partners reserve pallets ahead of arrival.",
-    link: { label: "See the container schedule", href: "/trade/container-schedule" },
+    answer: ["In-stock items ship now.", todo("lead times for larger orders (no container dates — owner decision)")],
   },
   { question: "What are the payment terms?", answer: todo("payment terms") },
   { question: "When do I see trade prices?", answer: "Exact prices are shared once your trade account is approved." },

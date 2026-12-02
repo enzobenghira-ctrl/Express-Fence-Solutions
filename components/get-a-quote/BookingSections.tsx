@@ -24,7 +24,7 @@ export function WhyInPerson({ items }: { items: { title: string; text: string }[
   );
 }
 
-/** Closing block: call, WhatsApp, or back up to the request form. */
+/** Closing block: call, WhatsApp, or back up to the quiz. */
 export function ClosingCta({ projectType }: { projectType?: string }) {
   return (
     <section className="efs-section" style={{ background: "var(--dark)", textAlign: "center" }}>
@@ -37,7 +37,7 @@ export function ClosingCta({ projectType }: { projectType?: string }) {
           <WhatsAppButton placement="closing" projectType={projectType} className="efs-btn efs-btn--outline-light" />
         </div>
         <a href="#book" className="efs-booking-hero-link" style={{ display: "inline-block", marginTop: 24 }}>
-          Request a visit online →
+          Start your quote online →
         </a>
       </div>
     </section>

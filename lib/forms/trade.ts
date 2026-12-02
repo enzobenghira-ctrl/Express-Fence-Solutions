@@ -83,7 +83,7 @@ export const SAMPLE_REQUEST_STEPS: FormStep[] = [
 export const PALLET_RESERVATION_STEPS: FormStep[] = [
   {
     label: "Reservation",
-    title: "Reserve pallets on the next container",
+    title: "Reserve pallets",
     fields: [
       { name: "company", label: "Company", type: "text", required: true, autoComplete: "organization" },
       { name: "contactName", label: "Contact name", type: "text", required: true, autoComplete: "name" },

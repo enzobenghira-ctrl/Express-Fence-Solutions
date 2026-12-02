@@ -82,7 +82,7 @@ export default function AboutPage() {
               <h2 className="efs-h2" style={h2}>
                 Stock you can count on
               </h2>
-              <p style={body}>In-stock items ship now, and our trade partners reserve their share of each incoming container.</p>
+              <p style={body}>In-stock items ship now, delivered to your job site.</p>
             </div>
           </div>
         </section>
@@ -109,7 +109,7 @@ export default function AboutPage() {
             {
               audience: "Contractors",
               title: "Open a trade account",
-              text: "Trade pricing, samples and container allocation.",
+              text: "Trade pricing, samples and delivery to your job site.",
               cta: { label: "Open a Trade Account", href: FUNNEL_ENTRY.tradeHub, funnel: "trade" },
             },
           ]}

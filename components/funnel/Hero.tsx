@@ -9,9 +9,10 @@ interface Props {
   /** Shown full-bleed behind the copy with a dark overlay. Real photos only on funnel pages. */
   image?: { src: string; alt: string; position?: string };
   primary?: FunnelCTA;
+  /** At most one primary and one secondary CTA (owner rule, 2026-12-01). */
   secondary?: FunnelCTA;
-  /** A third, outlined CTA (e.g. the homepage's three audiences, brief §7). */
-  tertiary?: FunnelCTA;
+  /** A short text link under the CTAs (not a button), e.g. /builders → trade program. */
+  note?: ReactNode;
   trustItems?: string[];
   /** Beside the copy on desktop, below it on mobile — e.g. the landing-page form, above the fold. */
   aside?: ReactNode;
@@ -26,7 +27,7 @@ export default function Hero({
   image,
   primary,
   secondary,
-  tertiary,
+  note,
   trustItems,
   aside,
   offsetForHeader = true,
@@ -84,14 +85,14 @@ export default function Hero({
             lineHeight: 1.65,
             color: mutedColor,
             maxWidth: 500,
-            marginBottom: primary || secondary || tertiary ? 36 : 0,
+            marginBottom: primary || secondary ? 36 : 0,
           }}
         >
           {subtitle}
         </p>
       )}
 
-      {(primary || secondary || tertiary) && (
+      {(primary || secondary) && (
         <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
           {primary && (
             <FunnelButton href={primary.href} funnel={primary.funnel} variant={onImage ? "light" : "primary"}>
@@ -103,12 +104,13 @@ export default function Hero({
               {secondary.label}
             </FunnelButton>
           )}
-          {tertiary && (
-            <FunnelButton href={tertiary.href} funnel={tertiary.funnel} variant={onImage ? "outline-light" : "secondary"}>
-              {tertiary.label}
-            </FunnelButton>
-          )}
         </div>
+      )}
+
+      {note && (
+        <p className="efs-hero-note" style={{ color: textColor }}>
+          {note}
+        </p>
       )}
 
       {trustItems && trustItems.length > 0 && (

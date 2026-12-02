@@ -16,17 +16,15 @@ export const BUILDER_STEPS = [
   { title: "Send plans", text: "Share your plans or renderings." },
   { title: "Takeoff and quote", text: "We return a takeoff and package quote." },
   { title: "Samples and approval", text: "Samples at your office or job site; you approve the package." },
-  { title: "Container slot reserved", text: "We reserve a container slot for your project." },
+  { title: "Order confirmed", text: "We confirm your order and schedule delivery around your build." },
   { title: "Delivery and install", text: "Delivered and installed on your build schedule." },
 ];
 
 export const BUILDER_FAQS: FAQItem[] = [
   {
-    question: "What are your lead times, and how does container allocation work?",
-    answer: [
-      "In-stock items ship now. Larger orders ship on the next container, and once your package is approved we reserve a container slot for your project.",
-      todo("typical lead times from approval to delivery"),
-    ],
+    // Owner decision 2026-12-01: no container timing or allocation here (allocation stays on /trade only).
+    question: "What are your lead times?",
+    answer: ["In-stock items ship now.", todo("typical lead times from approval to delivery")],
   },
   {
     question: "Can you supply only, or supply and install?",

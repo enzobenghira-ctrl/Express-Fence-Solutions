@@ -5,7 +5,6 @@ import SiteShell from "@/components/funnel/SiteShell";
 import Hero from "@/components/funnel/Hero";
 import TrustStrip from "@/components/funnel/TrustStrip";
 import ProcessSteps from "@/components/funnel/ProcessSteps";
-import ContainerScheduleCard from "@/components/funnel/ContainerScheduleCard";
 import TestimonialBlock from "@/components/funnel/TestimonialBlock";
 import FAQ from "@/components/funnel/FAQ";
 import FunnelButton from "@/components/funnel/FunnelButton";
@@ -126,11 +125,9 @@ export default function TradePage() {
           </div>
         </section>
 
-        {/* 5. Container schedule preview + 6. product lines */}
+        {/* Product lines. (Owner decision 2026-12-01: no container schedule or arrival dates anywhere public.) */}
         <section className="efs-section" style={{ background: "var(--surface)" }}>
           <div className="efs-container" style={{ display: "grid", gap: 48 }}>
-            <ContainerScheduleCard secondary={{ label: "See the container schedule", href: "/trade/container-schedule" }} />
-
             <div>
               <div style={{ textAlign: "center", marginBottom: 40 }}>
                 <span className="efs-eyebrow">Product lines</span>

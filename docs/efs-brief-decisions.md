@@ -76,6 +76,17 @@ Build everything on top of `mail-from-info`. Phase work happens on branch `efs-o
 - **Prices**: the owner adds them in Vercel later. Budget-based scoring is fine until then.
 - **Phase 0** confirmed 2026-12-01: the test lead arrived in the info@ inbox.
 
+- **No container arrival timing in public** (2026-12-01). These are all removed, including from emails and auto-emails:
+  - next-container dates, arrival schedules, countdowns and "arriving" badges
+  - the container schedule page (301 to /trade) and every link to it
+
+  "Container allocation" stays only as a program feature on /trade, with no dates. It's removed from the homepage, /about and /builders. This overrides the brief's "Container allocation" hero bullet and the "lead times and container allocation" /builders FAQ.
+- **Buttons** (2026-12-01): one primary and at most one secondary button per group, sitewide.
+  - Homepage hero: primary "Get a Home Quote" (quiz), secondary outline "Builders & Contractors" (/builders). This overrides the brief's three hero CTAs.
+  - Hero bullets: Trade pricing · Samples brought to you · Delivered to your job site.
+  - /builders has a trade-program link near the top for contractors who only want supply.
+  - The "How can we help?" cards stay as they are.
+
 ## Parked
 
 - **Lead Google Sheet** (parked 2026-12-01):

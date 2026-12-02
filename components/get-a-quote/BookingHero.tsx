@@ -39,7 +39,7 @@ export default function BookingHero({ projectType, callHours }: Props) {
           </div>
           <WhatsAppButton placement="hero" projectType={projectType} className="efs-btn efs-btn--outline-light" />
           <a href="#book" className="efs-booking-hero-link">
-            Prefer to pick a time online? Request an appointment →
+            Prefer to do it online? Start your quote →
           </a>
         </div>
 

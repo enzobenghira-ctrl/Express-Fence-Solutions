@@ -23,6 +23,8 @@ const REDIRECTS = [
   ["/container-pools", "/products/container-pools"],
   // Packages now live on /projects
   ["/outdoor-living-packages", "/projects#packages"],
+  // Owner decision 2026-12-01: no public container arrival timing; the schedule page is gone.
+  ["/trade/container-schedule", "/trade"],
 ];
 
 // Brief §7 / decisions file: the 3-step trade application became the Pro form. Query-specific
