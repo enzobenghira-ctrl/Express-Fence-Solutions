@@ -75,9 +75,10 @@ export default function SiteHeader({ transparent = false, productNav: PRODUCT_NA
           aria-label="Main"
           style={{
             height: "var(--nav-h)",
-            // No backdrop-filter blur: at 97% opacity it's invisible, and blurring the hero
-            // photo underneath delayed first paint by ~1s in Lighthouse's mobile emulation.
-            background: solid ? "rgba(250,250,247,0.97)" : "rgba(250,250,247,0)",
+            // Fully opaque once solid: at 97% the dark hero photo and its white text showed
+            // through while scrolling. (No backdrop-filter blur either: blurring the hero photo
+            // delayed first paint by ~1s in Lighthouse's mobile emulation.)
+            background: solid ? "rgba(250,250,247,1)" : "rgba(250,250,247,0)",
             borderBottom: solid ? "1px solid var(--border)" : "1px solid transparent",
             transition: "background 0.35s ease, border-color 0.35s ease",
             display: "flex",
