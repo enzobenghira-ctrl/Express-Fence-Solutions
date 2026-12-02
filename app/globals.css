@@ -803,3 +803,9 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .efs-case-teaser:hover { border-color: var(--accent); }
 .efs-hero-note { margin-top: 18px; font-family: var(--font-dm-sans), "DM Sans", sans-serif; font-size: 15px; line-height: 1.5; }
 .efs-hero-note a { font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Sticky mobile bar (components/ui/MobileCTABar.tsx): one solid primary + two compact quick contacts. */
+.efs-mobile-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: 68px; align-items: center; gap: 8px; padding: 8px 10px; background: var(--background); border-top: 1px solid var(--border); }
+.efs-mobile-bar-quick { flex: 0 0 64px; height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--white); text-decoration: none; font-family: var(--font-dm-sans), "DM Sans", sans-serif; font-size: 11px; font-weight: 600; color: var(--dark); }
+.efs-mobile-bar-primary { flex: 1; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: var(--dark); color: var(--white); text-decoration: none; font-family: var(--font-dm-sans), "DM Sans", sans-serif; font-size: 16px; font-weight: 700; }
+.efs-mobile-bar-primary:active { background: var(--accent); }

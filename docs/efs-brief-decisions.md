@@ -86,6 +86,7 @@ Build everything on top of `mail-from-info`. Phase work happens on branch `efs-o
   - Hero bullets: Trade pricing · Samples brought to you · Delivered to your job site.
   - /builders has a trade-program link near the top for contractors who only want supply.
   - The "How can we help?" cards stay as they are.
+  - **Exception: the sticky mobile bar keeps all three.** "Get a Quote" is the solid primary button; Call and WhatsApp are compact icon buttons with short labels, so the bar reads as one main action plus two quick contacts. (The floating WhatsApp bubble is hidden on phones, so this bar is WhatsApp's only place there.)
 
 ## Parked
 
