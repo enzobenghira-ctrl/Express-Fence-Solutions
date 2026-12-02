@@ -48,8 +48,16 @@ export function deliveryAttempt(channel: string, error?: string | null, retry = 
   return attempt;
 }
 
+/**
+ * Preview deployments share the production Blob store, but have no email settings, so every
+ * test lead there "fails". Their files go under preview/ instead: the production retry job
+ * lists only leads-failed/, so it never emails preview test leads to info@.
+ */
+const ENV_PREFIX = process.env.VERCEL_ENV === "preview" ? "preview/" : "";
+
 /** Writes a private file and returns its URL, or null (logged) if it couldn't. */
-export async function storePrivate(path: string, body: string | Buffer, contentType: string): Promise<string | null> {
+export async function storePrivate(rawPath: string, body: string | Buffer, contentType: string): Promise<string | null> {
+  const path = ENV_PREFIX + rawPath;
   if (!blobConfigured()) {
     console.error(`[lead-store] No Blob store connected (BLOB_STORE_ID / BLOB_READ_WRITE_TOKEN not set) — couldn't save ${path}`);
     return null;

@@ -1,7 +1,9 @@
 import Script from "next/script";
+import { TRACKING_ENABLED } from "@/lib/tracking-env";
 
-const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID;
-const ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
+// Production deployment only (lib/tracking-env.ts).
+const GA4_ID = TRACKING_ENABLED ? process.env.NEXT_PUBLIC_GA4_ID : undefined;
+const ADS_ID = TRACKING_ENABLED ? process.env.NEXT_PUBLIC_GOOGLE_ADS_ID : undefined;
 
 /** gtag.js for GA4 and Google Ads. Renders nothing until at least one ID is configured. */
 export default function GoogleTag() {

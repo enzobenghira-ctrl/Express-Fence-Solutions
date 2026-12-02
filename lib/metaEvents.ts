@@ -26,6 +26,8 @@
  *   those events to Test Events instead of counting them toward ad optimization.
  */
 
+import { TRACKING_ENABLED } from "@/lib/tracking-env";
+
 export interface MetaEventParams {
   content_name?: string;
   content_category?: string;
@@ -66,6 +68,9 @@ export function trackEvent(
   /** Pass a known id to tie this event to others (e.g. the lead id sent to the CRM). */
   eventIdOverride?: string
 ): void {
+  // Previews and local builds: no pixel and no Conversions API (lib/tracking-env.ts).
+  if (!TRACKING_ENABLED) return;
+
   const eventId =
     eventIdOverride ||
     (typeof crypto !== "undefined" && "randomUUID" in crypto

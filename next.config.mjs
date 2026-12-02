@@ -40,9 +40,14 @@ const PRODUCTION_VIEW =
   process.env.VERCEL_ENV === "production" || (process.env.VERCEL_GIT_COMMIT_REF ?? "").endsWith("-prodview");
 const SHOW_TODOS = process.env.SHOW_TODOS ?? (PRODUCTION_VIEW ? "0" : "1");
 
+// Meta pixel, Conversions API and Google tags run on the production deployment only, so
+// preview and local testing never sends events to the live ad accounts (owner rule).
+// The server-side checks use VERCEL_ENV at runtime (lib/tracking-env.ts).
+const TRACKING = process.env.VERCEL_ENV === "production" ? "1" : "0";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  env: { NEXT_PUBLIC_SHOW_TODOS: SHOW_TODOS },
+  env: { NEXT_PUBLIC_SHOW_TODOS: SHOW_TODOS, NEXT_PUBLIC_TRACKING: TRACKING },
   images: {
     remotePatterns: [],
   },

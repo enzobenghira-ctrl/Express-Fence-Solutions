@@ -1,5 +1,6 @@
 import "server-only";
 import { createHash } from "crypto";
+import { serverTrackingEnabled } from "@/lib/tracking-env";
 
 // Server-side Meta Conversions API event for the Qualified lead events (brief §6). The
 // browser fires the same event name with the same eventId on the pixel, so Meta counts it
@@ -44,6 +45,7 @@ export async function sendCapiEvent(
 ): Promise<{ ok: true } | { ok: false; error: string; skipped?: true }> {
   const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
   const token = process.env.META_CAPI_ACCESS_TOKEN;
+  if (!serverTrackingEnabled()) return { ok: false, skipped: true, error: "not the production deployment" };
   if (!pixelId || !token) return { ok: false, skipped: true, error: "Meta CAPI not configured" };
 
   const userData: Record<string, string> = {};

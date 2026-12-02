@@ -4,6 +4,7 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { trackEvent } from "@/lib/metaEvents";
+import { TRACKING_ENABLED } from "@/lib/tracking-env";
 
 declare global {
   interface Window {
@@ -12,7 +13,8 @@ declare global {
   }
 }
 
-const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+// Production deployment only (lib/tracking-env.ts).
+const PIXEL_ID = TRACKING_ENABLED ? process.env.NEXT_PUBLIC_META_PIXEL_ID : undefined;
 
 export default function MetaPixel() {
   const pathname = usePathname();

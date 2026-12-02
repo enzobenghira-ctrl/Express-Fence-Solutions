@@ -75,3 +75,18 @@ Build everything on top of `mail-from-info`. Phase work happens on branch `efs-o
 - **Instant alert** (2026-12-01): skip Twilio for now; use Gmail notifications. The alert code stays in, off while the TWILIO_* vars are unset.
 - **Prices**: the owner adds them in Vercel later. Budget-based scoring is fine until then.
 - **Phase 0** confirmed 2026-12-01: the test lead arrived in the info@ inbox.
+
+## Parked
+
+- **Lead Google Sheet** (parked 2026-12-01):
+  - Leads keep going to info@ and Blob in the meantime.
+  - `GOOGLE_SHEET_ID` stays set in Production. A failed Sheet write never blocks delivery and never triggers the retry job; it's only logged.
+  - **Today:** the live service account (`express-fence-solutions@midyear-bivouac-500615-p2.iam.gserviceaccount.com`, Google Cloud project 1069011296386) can't write rows. The Sheets API is disabled in that project, and the owner can't open it.
+  - **Replacement in progress:** a new Google Cloud project "EFS Website" (owned by info@) and a service account `efs-website` exist. Creating its key is blocked by an organization policy.
+  - **Next steps:**
+    1. Grant info@ the **Organization Policy Administrator** role.
+    2. Override the service-account key policy on the "EFS Website" project only, not the whole organization.
+    3. Run the key script. It creates the key and sets `GOOGLE_SERVICE_ACCOUNT_EMAIL` and `GOOGLE_PRIVATE_KEY` in Vercel.
+    4. Enable the Sheets and Calendar APIs in "EFS Website".
+    5. Share the lead Sheet and the booking calendar with the new service account.
+    6. Redeploy and send one test lead.

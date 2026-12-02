@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createHash } from "crypto";
+import { serverTrackingEnabled } from "@/lib/tracking-env";
 
 const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 const ACCESS_TOKEN = process.env.META_CAPI_ACCESS_TOKEN;
@@ -38,6 +39,8 @@ function hashText(text: string): string {
 }
 
 export async function POST(request: NextRequest) {
+  // Production deployment only: previews and local builds never reach the live pixel.
+  if (!serverTrackingEnabled()) return NextResponse.json({ success: true, skipped: "not production" });
   try {
     if (!PIXEL_ID || !ACCESS_TOKEN) {
       console.error("Meta CAPI: missing NEXT_PUBLIC_META_PIXEL_ID or META_CAPI_ACCESS_TOKEN env vars");
