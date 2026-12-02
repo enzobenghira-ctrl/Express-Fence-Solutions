@@ -14,10 +14,13 @@ export interface Partner {
   href: string;
   /** One short line under the logo (brief §8, confirmed by EFS). */
   relationship: string;
-  /** Logo file in public/partners/. Shown beside the name. Official SVG/PNG files preferred. */
-  logo?: { src: string; width: number; height: number };
-  /** Text wordmark for partners without a logo file; `italic` is set in italics. */
-  wordmark?: { before: string; italic: string; after: string };
+  /**
+   * Strip logo in public/partners/: a transparent PNG in the site's dark color, made from the
+   * partner's official file by scripts/make-strip-logos.cjs (background and color only; shapes
+   * untouched). width/height are the file's pixels; inkHeight is the height of the logo itself
+   * inside the 2 px transparent padding, used to match the logos' visual height in the strip.
+   */
+  logo: { src: string; width: number; height: number; inkHeight: number };
 }
 
 export const PARTNERS: Partner[] = [
@@ -26,21 +29,20 @@ export const PARTNERS: Partner[] = [
     name: "Blanco Design + Build",
     href: "https://blancodesignbuild.com",
     relationship: "WPC in their new luxury homes",
-    // From blancodesignbuild.com (brand icon), until the official file arrives. [TODO: request SVG/PNG]
-    logo: { src: "/partners/blanco-b-icon.png", width: 100, height: 100 },
+    // Official logo from EFS (original: blanco-logo.jpg, 200×200).
+    logo: { src: "/partners/blanco-logo-strip.png", width: 204, height: 69, inkHeight: 65 },
   },
   {
     slug: "coastal-signature-homes",
     name: "Coastal Signature Homes",
     href: "https://coastalsignaturehomes.net",
     relationship: "WPC upgrades in renovated homes",
-    // Their brand is a text wordmark (no logo file on their site).
-    wordmark: { before: "Coastal ", italic: "Signature", after: " Homes" },
+    // Official logo from EFS (original: coastal-signature-homes-logo.jpg, 150×150, low resolution).
+    // Only 88 px of logo height, so it's shown at 44 px: pixel for pixel on 2x phone screens.
+    // Don't enlarge it until a higher-resolution file arrives.
+    logo: { src: "/partners/coastal-signature-homes-logo-strip.png", width: 108, height: 92, inkHeight: 88 },
   },
 ];
-
-/** Placeholder until EFS requests the official logo files from both partners. */
-export const PARTNER_LOGO_TODO = todo("request official SVG/PNG logos from both partners");
 
 export interface CaseStudy {
   partner: string;

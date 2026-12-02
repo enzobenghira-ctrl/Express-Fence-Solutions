@@ -29,7 +29,8 @@ Today the trust strip under each hero shows only "Family-owned".
 - [ ] **Typical lead time** from approval to delivery. Unlocks: the full lead-times answer in the builder FAQ.
 - [ ] **Coastal Signature Homes:** one project, with before/after photos if available. Unlocks: the secondary case-study card.
 - [ ] **Spec sheet PDFs** (see section 5). Unlocks: the "Get the spec sheets" link under "Built for South Florida".
-- [ ] **Official logo files (SVG or PNG) from Blanco and Coastal Signature Homes.** Unlocks: real logos in the "Trusted by South Florida builders" strip. Until then it uses Blanco's icon and Coastal's wordmark set as text.
+- [x] **Official logos from Blanco and Coastal Signature Homes.** Received 2026-12-02 and now in the partners strip.
+- [ ] **A larger Coastal Signature Homes logo** (SVG, or a PNG at least 300 px tall). Unlocks: a sharper Coastal logo on 3x phone screens. The file we have is 150×150 px, so it's shown small and is slightly soft on iPhones.
 
 ## 3. Google reviews (every page with testimonials)
 

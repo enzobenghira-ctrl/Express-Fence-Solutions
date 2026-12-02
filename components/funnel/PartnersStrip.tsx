@@ -1,28 +1,20 @@
 import Image from "next/image";
-import { PARTNERS, PARTNER_LOGO_TODO, type Partner } from "@/content/partners";
-import FactText from "@/components/funnel/FactText";
-import { isVisible } from "@/lib/facts";
+import { PARTNERS, type Partner } from "@/content/partners";
 
-function Mark({ p }: { p: Partner }) {
-  return (
-    <span className="efs-partner-mark">
-      {p.logo && <Image src={p.logo.src} alt="" width={p.logo.width} height={p.logo.height} style={{ width: 34, height: 34 }} />}
-      {p.wordmark ? (
-        <span>
-          {p.wordmark.before}
-          <em>{p.wordmark.italic}</em>
-          {p.wordmark.after}
-        </span>
-      ) : (
-        <span>{p.name}</span>
-      )}
-    </span>
-  );
+/** Visual height of every logo in the strip, in CSS px (the logo itself, not its padding). */
+const LOGO_INK_HEIGHT = 44;
+
+function Logo({ p }: { p: Partner }) {
+  const { src, width, height, inkHeight } = p.logo;
+  const h = (LOGO_INK_HEIGHT * height) / inkHeight;
+  // unoptimized: serve the small PNG as is (no resampling or re-encoding of the logo).
+  return <Image src={src} alt="" width={width} height={height} unoptimized style={{ height: h, width: (h * width) / height }} />;
 }
 
 /**
- * "Trusted by South Florida builders" (brief §8): grayscale logos that turn to color on
- * hover, each linking to the partner's site in a new tab, with one relationship line each.
+ * "Trusted by South Florida builders" (brief §8): official partner logos, all in the site's
+ * dark color and matched in visual height. Muted (grayscale, 75% opacity) until hover or
+ * focus. Each links to the partner's site in a new tab, with one relationship line each.
  * Live in production (permission confirmed). Data in content/partners.ts.
  */
 export default function PartnersStrip({ background = "background" }: { background?: "background" | "surface" }) {
@@ -36,17 +28,12 @@ export default function PartnersStrip({ background = "background" }: { backgroun
           {PARTNERS.map((p) => (
             <li key={p.slug}>
               <a href={p.href} target="_blank" rel="noopener" className="efs-partner" aria-label={`${p.name} (opens their website)`}>
-                <Mark p={p} />
+                <Logo p={p} />
               </a>
               <p>{p.relationship}</p>
             </li>
           ))}
         </ul>
-        {isVisible(PARTNER_LOGO_TODO) && (
-          <p style={{ marginTop: 16 }}>
-            <FactText value={PARTNER_LOGO_TODO} />
-          </p>
-        )}
       </div>
     </section>
   );
