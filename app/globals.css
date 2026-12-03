@@ -785,10 +785,13 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .efs-proj-grid[data-filter="builder"] > article:not([data-cats~="builder"]) { display: none; }
 
 /* Phase 4 — Partners strip + case studies (components/funnel/PartnersStrip.tsx, CaseStudy.tsx) */
-.efs-partners { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 56px; }
-.efs-partners li { display: grid; justify-items: center; gap: 10px; }
+/* Partners strip: 2 columns on phones, two balanced rows of 3 from tablet up. Each logo sits
+   centered in a same-height box so logos of different shapes line up across a row. */
+.efs-partners { list-style: none; padding: 0; margin: 0 auto; max-width: 920px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+@media (min-width: 768px) { .efs-partners { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 48px; } }
+.efs-partners li { display: grid; grid-template-rows: 52px auto; justify-items: center; align-content: start; gap: 10px; min-width: 0; }
 .efs-partners li p { font-family: var(--font-dm-sans), "DM Sans", sans-serif; font-size: 14px; color: var(--text-secondary); }
-.efs-partner { display: inline-flex; text-decoration: none; filter: grayscale(1); opacity: 0.75; transition: filter 0.2s, opacity 0.2s; }
+.efs-partner { display: inline-flex; align-self: center; max-width: 100%; text-decoration: none; filter: grayscale(1); opacity: 0.75; transition: filter 0.2s, opacity 0.2s; }
 .efs-partner:hover, .efs-partner:focus-visible { filter: none; opacity: 1; }
 .efs-case-study { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: clamp(24px, 4vw, 36px); }
 .efs-case-study[data-featured] { border-color: var(--accent-border); }

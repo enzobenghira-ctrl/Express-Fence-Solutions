@@ -10,14 +10,26 @@ const LOGO_INK_HEIGHT = 44;
 function Logo({ p }: { p: Partner }) {
   const { src, width, height, inkHeight } = p.logo;
   const h = (LOGO_INK_HEIGHT * height) / inkHeight;
-  // unoptimized: serve the small PNG as is (no resampling or re-encoding of the logo).
-  return <Image src={src} alt="" width={width} height={height} unoptimized style={{ height: h, width: (h * width) / height }} />;
+  // unoptimized: serve the PNG as is (no resampling or re-encoding of the logo).
+  // max-width + height:auto: a wide logo shrinks (keeping its proportions) to fit a narrow
+  // phone column instead of overflowing it.
+  return (
+    <Image
+      src={src}
+      alt=""
+      width={width}
+      height={height}
+      unoptimized
+      style={{ width: (h * width) / height, maxWidth: "100%", height: "auto" }}
+    />
+  );
 }
 
 /**
  * "Trusted by South Florida builders" (brief §8): official partner logos, all in the site's
  * dark color and matched in visual height. Muted (grayscale, 75% opacity) until hover or
- * focus. Each links to the partner's site in a new tab, with one relationship line each.
+ * focus. Each links to the partner's site in a new tab, with a relationship line where EFS
+ * has supplied one. Layout: 2 columns on phones, 3 (two rows of three) from tablet up.
  * Live in production (permission confirmed). Data in content/partners.ts.
  * `proofVideo` adds a looping video of partner work under the logos, with a "Send your
  * plans" button (homepage and /builders only, not /about).
@@ -41,7 +53,7 @@ export default function PartnersStrip({
               <a href={p.href} target="_blank" rel="noopener" className="efs-partner" aria-label={`${p.name} (opens their website)`}>
                 <Logo p={p} />
               </a>
-              <p>{p.relationship}</p>
+              {p.relationship && <p>{p.relationship}</p>}
             </li>
           ))}
         </ul>

@@ -12,12 +12,12 @@ export interface Partner {
   slug: string;
   name: string;
   href: string;
-  /** One short line under the logo (brief §8, confirmed by EFS). */
-  relationship: string;
+  /** One short line under the logo (brief §8, confirmed by EFS). null: no line until EFS supplies one. */
+  relationship: string | null;
   /**
    * Strip logo in public/partners/: a transparent PNG in the site's dark color, made from the
-   * partner's official file by scripts/make-strip-logos.cjs (background and color only; shapes
-   * untouched). width/height are the file's pixels; inkHeight is the height of the logo itself
+   * partner's official file by scripts/make-strip-logos.cjs or scripts/make-partner-strip-logos.cjs
+   * (background and color only; shapes untouched). width/height are the file's pixels; inkHeight is the height of the logo itself
    * inside the 2 px transparent padding, used to match the logos' visual height in the strip.
    */
   logo: { src: string; width: number; height: number; inkHeight: number };
@@ -41,6 +41,40 @@ export const PARTNERS: Partner[] = [
     // Only 88 px of logo height, so it's shown at 44 px: pixel for pixel on 2x phone screens.
     // Don't enlarge it until a higher-resolution file arrives.
     logo: { src: "/partners/coastal-signature-homes-logo-strip.png", width: 108, height: 92, inkHeight: 88 },
+  },
+  // The four below: official files from each partner's own website (originals kept next to the
+  // strip files in public/partners/). No relationship lines yet: EFS hasn't supplied them.
+  {
+    slug: "south-florida-contractors",
+    name: "South Florida Contractors",
+    href: "https://www.southfloridacontractors.com/",
+    relationship: null,
+    // Official SVG from their site (sfc-logo-classic.svg), rasterized at 2x.
+    logo: { src: "/partners/south-florida-contractors-logo-strip.png", width: 1164, height: 194, inkHeight: 190 },
+  },
+  {
+    slug: "anc-america",
+    name: "ANC America",
+    href: "https://www.ancamerica.com/",
+    relationship: null,
+    // Official header logo from their site: the full-size original, 895×280.
+    logo: { src: "/partners/anc-america-logo-strip.png", width: 890, height: 271, inkHeight: 267 },
+  },
+  {
+    slug: "jp-general-construction",
+    name: "JP General Construction",
+    href: "https://jpgconstruction.us/",
+    relationship: null,
+    // Official logo from their site: 300×184 transparent PNG, the largest version they publish.
+    logo: { src: "/partners/jp-general-construction-logo-strip.png", width: 304, height: 188, inkHeight: 184 },
+  },
+  {
+    slug: "living-earth-remodelers",
+    name: "Living Earth Remodelers",
+    href: "https://www.livingearthremodelers.com/",
+    relationship: null,
+    // Official logo from their site: 1080×1080 transparent PNG ("…_noback.png").
+    logo: { src: "/partners/living-earth-remodelers-logo-strip.png", width: 732, height: 649, inkHeight: 645 },
   },
 ];
 
