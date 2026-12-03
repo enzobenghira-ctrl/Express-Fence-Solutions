@@ -8,8 +8,8 @@ import { FUNNEL_ENTRY } from "@/lib/site-config";
 const LOGO_INK_HEIGHT = 44;
 
 function Logo({ p }: { p: Partner }) {
-  const { src, width, height, inkHeight } = p.logo;
-  const h = (LOGO_INK_HEIGHT * height) / inkHeight;
+  const { src, width, height, inkHeight, opticalScale = 1 } = p.logo;
+  const h = (LOGO_INK_HEIGHT * opticalScale * height) / inkHeight;
   // unoptimized: serve the PNG as is (no resampling or re-encoding of the logo).
   // max-width + height:auto: a wide logo shrinks (keeping its proportions) to fit a narrow
   // phone column instead of overflowing it.

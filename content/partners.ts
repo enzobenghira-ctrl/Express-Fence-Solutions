@@ -20,8 +20,11 @@ export interface Partner {
    * (background and color only; shapes untouched). width/height are the file's pixels; inkHeight is the height of the logo itself
    * inside the 2 px transparent padding, used to match the logos' visual height in the strip.
    */
-  logo: { src: string; width: number; height: number; inkHeight: number };
+  logo: { src: string; width: number; height: number; inkHeight: number; opticalScale?: number };
 }
+// opticalScale (default 1): shrinks a logo whose heavy, wide lettering looks bigger than the
+// others at the same height, so all six read as the same size. Display size only; the file
+// and its shapes are untouched.
 
 export const PARTNERS: Partner[] = [
   {
@@ -50,7 +53,7 @@ export const PARTNERS: Partner[] = [
     href: "https://www.southfloridacontractors.com/",
     relationship: null,
     // Official SVG from their site (sfc-logo-classic.svg), rasterized at 2x.
-    logo: { src: "/partners/south-florida-contractors-logo-strip.png", width: 1164, height: 194, inkHeight: 190 },
+    logo: { src: "/partners/south-florida-contractors-logo-strip.png", width: 1164, height: 194, inkHeight: 190, opticalScale: 0.8 },
   },
   {
     slug: "anc-america",
@@ -58,7 +61,7 @@ export const PARTNERS: Partner[] = [
     href: "https://www.ancamerica.com/",
     relationship: null,
     // Official header logo from their site: the full-size original, 895×280.
-    logo: { src: "/partners/anc-america-logo-strip.png", width: 890, height: 271, inkHeight: 267 },
+    logo: { src: "/partners/anc-america-logo-strip.png", width: 890, height: 271, inkHeight: 267, opticalScale: 0.75 },
   },
   {
     slug: "jp-general-construction",
