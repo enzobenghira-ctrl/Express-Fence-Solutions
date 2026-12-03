@@ -190,10 +190,10 @@ export function proBucket(a: ProAnswers, verifyReason: string | null): { bucket:
   const branch = proBranch(a.role);
   let underlying: Exclude<ProBucket, "VERIFY">;
   if (branch === "A" && ["permitting", "construction", "finishing"].includes(a.stage ?? "")) underlying = "P1";
-  else if ((branch === "A" && ["2_5", "6_plus"].includes(a.frequency ?? "")) || (branch === "B" && ["5k_30k", "30k_plus"].includes(a.monthlySpend ?? "")))
+  else if ((branch === "A" && ["2_5", "6_plus"].includes(a.frequency ?? "")) || (branch === "B" && ["35k_50k", "50k_plus"].includes(a.monthlySpend ?? "")))
     underlying = "P2";
   else if ((branch === "A" && a.stage === "design") || (branch === "C" && a.currentProject === "yes")) underlying = "P3";
-  else if (branch === "B") underlying = "P4"; // spend under $5k/month
+  else if (branch === "B") underlying = "P4"; // Standard tier: spend $20k–$35k/month
   else underlying = "P5"; // architect, no current project
   return { bucket: verifyReason ? "VERIFY" : underlying, underlying };
 }

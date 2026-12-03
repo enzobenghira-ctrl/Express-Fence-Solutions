@@ -21,10 +21,9 @@ export const TRADE_PRODUCTS: FormOption[] = [
 ];
 
 export const MONTHLY_VOLUMES: FormOption[] = [
-  { value: "under-5k", label: "Under $5k" },
-  { value: "5k-15k", label: "$5k–$15k" },
-  { value: "15k-30k", label: "$15k–$30k" },
-  { value: "30k-plus", label: "$30k+" },
+  { value: "20k-35k", label: "$20k–$35k" },
+  { value: "35k-50k", label: "$35k–$50k" },
+  { value: "50k-plus", label: "$50k+" },
 ];
 
 export const TRADE_APPLICATION_STEPS: FormStep[] = [
@@ -38,7 +37,7 @@ export const TRADE_APPLICATION_STEPS: FormStep[] = [
     title: "What would you buy from us?",
     fields: [
       { name: "products", label: "Products of interest", type: "multichoice", required: true, options: TRADE_PRODUCTS },
-      { name: "monthlyVolume", label: "Estimated monthly volume", type: "choice", required: true, options: MONTHLY_VOLUMES },
+      { name: "monthlyVolume", label: "Estimated monthly volume", type: "choice", required: true, options: MONTHLY_VOLUMES, hint: "Trade accounts start at $20k a month." },
     ],
   },
   {

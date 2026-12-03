@@ -85,7 +85,7 @@ function steps(a: Answers): StepDef[] {
     s.push(
       { id: "serviceCounties", title: "Where do you work?", fields: [{ name: "serviceCounties", type: "multi", options: SERVICE_COUNTIES, required: true }] },
       { id: "products", title: "What would you buy from us?", fields: [{ name: "products", type: "multi", options: PRO_PRODUCTS, required: true }] },
-      { id: "monthlySpend", title: "Estimated monthly material spend", fields: [{ name: "monthlySpend", type: "single", options: MONTHLY_SPEND, required: true }] },
+      { id: "monthlySpend", title: "Estimated monthly material spend", helper: "Trade accounts start at $20k a month.", fields: [{ name: "monthlySpend", type: "single", options: MONTHLY_SPEND, required: true }] },
       { id: "installsNow", title: "What do you install now?", fields: [{ name: "installsNow", type: "multi", options: INSTALLS_NOW, required: true }] },
       { id: "delivery", title: "Delivery or pickup?", fields: [{ name: "delivery", type: "single", options: PRO_DELIVERY, required: true }] },
       {

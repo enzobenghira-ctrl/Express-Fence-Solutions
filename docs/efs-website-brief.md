@@ -137,7 +137,7 @@ One form with three branches replaces /trade/apply. It lives at **/pro** and ope
 
 1. Service area (counties, multi-select)
 2. Products you'd buy, multi-select
-3. Estimated monthly material spend: Under $5k · $5k–$30k · $30k+ (maps to the Standard, Partner and Anchor tiers on /trade)
+3. Estimated monthly material spend: $20k–$35k · $35k–$50k · $50k+ (maps to the Standard, Partner and Anchor tiers on /trade). Helper: "Trade accounts start at $20k a month." $20k/month is the minimum to be approved for a trade account, so there is no lower option.
 4. What do you install now? Multi-select: Composite · Vinyl/PVC · Aluminum · Wood · Other
 5. Delivery or pickup?
 6. Company name (required) · License # (optional) · Website or Instagram (required) · Name · Phone · Email
@@ -199,9 +199,9 @@ Every submission is scored server-side into one bucket, then stored, emailed and
 | Bucket | Rule | Team action |
 |---|---|---|
 | P1: Hot project | Developer/builder/GC + stage = permitting, under construction or finishing | Same-day call from Marcelo. Book a site meeting or sample drop within the week. |
-| P2: Pipeline partner | Builds 2+ projects a year, or contractor spend ≥ $5k/month | In-person meeting: office sample drop or a job-site visit. |
+| P2: Pipeline partner | Builds 2+ projects a year, or contractor spend ≥ $35k/month (Partner and Anchor tiers) | In-person meeting: office sample drop or a job-site visit. |
 | P3: Early stage | Developer/builder in design stage, or architect with a current project | Send spec package. Calendar reminder for bid time. |
-| P4: Standard trade | Contractor spend < $5k/month | Approve the account after a short call; pricing sheet after approval. |
+| P4: Standard trade | Contractor spend $20k–$35k/month (Standard tier) | Approve the account after a short call; pricing sheet after approval. |
 | P5: Spec only | Architect, no current project | Auto email with spec sheets; quarterly check-in. |
 | Verify | Website/Instagram missing or doesn't resolve, or a free email domain with no website | Team checks the company before anyone quotes. |
 

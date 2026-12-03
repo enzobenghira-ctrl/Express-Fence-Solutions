@@ -137,10 +137,11 @@ describe("pro buckets (first match wins)", () => {
   it("P1: developer in permitting", () => expect(pro({ stage: "permitting", frequency: "this_project" }).bucket).toBe("P1"));
   it("P1: GC under construction", () => expect(pro({ role: "gc", stage: "construction", frequency: "this_project" }).bucket).toBe("P1"));
   it("P2: builds 2+ projects a year (design stage)", () => expect(pro({ stage: "design", frequency: "6_plus" }).bucket).toBe("P2"));
-  it("P2: contractor spend ≥ $5k/month", () => expect(pro({ role: "trade_contractor", monthlySpend: "5k_30k" }).bucket).toBe("P2"));
+  it("P2: contractor spend ≥ $35k/month", () => expect(pro({ role: "trade_contractor", monthlySpend: "35k_50k" }).bucket).toBe("P2"));
+  it("P2: contractor spend $50k+/month", () => expect(pro({ role: "trade_contractor", monthlySpend: "50k_plus" }).bucket).toBe("P2"));
   it("P3: developer in design, this project only", () => expect(pro({ stage: "design", frequency: "this_project" }).bucket).toBe("P3"));
   it("P3: architect with a current project", () => expect(pro({ role: "architect", currentProject: "yes" }).bucket).toBe("P3"));
-  it("P4: contractor spend under $5k/month", () => expect(pro({ role: "trade_contractor", monthlySpend: "under_5k" }).bucket).toBe("P4"));
+  it("P4: contractor spend $20k–$35k/month (Standard tier)", () => expect(pro({ role: "trade_contractor", monthlySpend: "20k_35k" }).bucket).toBe("P4"));
   it("P5: architect, no current project", () => expect(pro({ role: "architect", currentProject: "no" }).bucket).toBe("P5"));
   it("VERIFY overrides and keeps the underlying bucket", () =>
     expect(pro({ stage: "finishing" }, "Website doesn't resolve")).toEqual({ bucket: "VERIFY", underlying: "P1" }));

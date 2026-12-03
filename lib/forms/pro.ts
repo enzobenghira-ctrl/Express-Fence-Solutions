@@ -92,11 +92,11 @@ export const PRO_PRODUCTS = [
   { value: "container_pool", label: "Container pools" },
 ] as const satisfies readonly Option[];
 
-/** Maps to the Standard, Partner and Anchor tiers on /trade. */
+/** Maps to the Standard, Partner and Anchor tiers on /trade. $20k/month is the trade-account minimum. */
 export const MONTHLY_SPEND = [
-  { value: "under_5k", label: "Under $5k" },
-  { value: "5k_30k", label: "$5k–$30k" },
-  { value: "30k_plus", label: "$30k+" },
+  { value: "20k_35k", label: "$20k–$35k" },
+  { value: "35k_50k", label: "$35k–$50k" },
+  { value: "50k_plus", label: "$50k+" },
 ] as const satisfies readonly Option[];
 
 export const INSTALLS_NOW = [

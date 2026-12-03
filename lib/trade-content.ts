@@ -54,20 +54,20 @@ export interface TradeTier {
 export const TRADE_TIERS: TradeTier[] = [
   {
     name: "Standard",
-    volume: "Under $5k / month",
+    volume: "$20k–$35k / month",
     discount: todo("Standard discount %"),
     benefits: ["Trade pricing on every order", todo("other Standard benefits")],
   },
   {
     name: "Partner",
-    volume: "$5k–$30k / month",
+    volume: "$35k–$50k / month",
     discount: todo("Partner discount %"),
     benefits: ["A reserved share of every container", "Monthly reorder check-ins", todo("other Partner benefits")],
     featured: true,
   },
   {
     name: "Anchor",
-    volume: "$30k+ / month",
+    volume: "$50k+ / month",
     discount: todo("Anchor discount %"),
     benefits: ["Account managed directly by the owner", todo("other Anchor benefits")],
   },
