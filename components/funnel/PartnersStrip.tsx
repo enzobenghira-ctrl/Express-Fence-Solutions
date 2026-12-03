@@ -28,8 +28,9 @@ function Logo({ p }: { p: Partner }) {
 /**
  * "Trusted by South Florida builders" (brief §8): official partner logos, all in the site's
  * dark color and matched in visual height. Muted (grayscale, 75% opacity) until hover or
- * focus. Each links to the partner's site in a new tab, with a relationship line where EFS
- * has supplied one. Layout: 2 columns on phones, 3 (two rows of three) from tablet up.
+ * focus. Each links to the partner's site in a new tab. Logos only, no relationship lines
+ * (owner's choice, 2026-12-03, for a uniform strip). Layout: 2 columns on phones, 3 (two rows
+ * of three) from tablet up.
  * Live in production (permission confirmed). Data in content/partners.ts.
  * `proofVideo` adds a looping video of partner work under the logos, with a "Send your
  * plans" button (homepage and /builders only, not /about).
@@ -53,7 +54,6 @@ export default function PartnersStrip({
               <a href={p.href} target="_blank" rel="noopener" className="efs-partner" aria-label={`${p.name} (opens their website)`}>
                 <Logo p={p} />
               </a>
-              {p.relationship && <p>{p.relationship}</p>}
             </li>
           ))}
         </ul>

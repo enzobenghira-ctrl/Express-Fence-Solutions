@@ -12,7 +12,10 @@ export interface Partner {
   slug: string;
   name: string;
   href: string;
-  /** One short line under the logo (brief §8, confirmed by EFS). null: no line until EFS supplies one. */
+  /**
+   * Confirmed relationship line (brief §8). Not shown in the strip since 2026-12-03 (owner chose
+   * logos only, for a uniform look); kept as a record. null: EFS hasn't supplied one.
+   */
   relationship: string | null;
   /**
    * Strip logo in public/partners/: a transparent PNG in the site's dark color, made from the
